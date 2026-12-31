@@ -1,397 +1,3 @@
-/* New session and first era. Keep the synthetic world out of the way. */
-body:not(.playing),
-body[data-era='1'] {
-  background: #fff;
-  color: #1c1c20;
-}
-body:not(.playing) #sky,
-body[data-era='1'] #sky,
-body[data-era='2'] #sky *,
-body:not(.playing) #meter,
-body:not(.playing) #subtitle,
-body:not(.playing) #prompt-box > span,
-body:not(.playing) #dice,
-body:not(.playing) #digits,
-body:not(.playing) .balance,
-body:not(.playing) #language svg,
-body:not(.playing) #sound,
-body:not(.playing) #settings,
-body[data-era='1'] #phase,
-body[data-era='1']:not(.upgraded) #meter {
-  display: none;
-}
-body:not(.playing) h1,
-body[data-era='1'] h1 {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  pointer-events: none;
-}
-body:not(.playing) #workspace {
-  width: min(100%, 580px);
-}
-body:not(.playing) #generator {
-  display: block;
-}
-body:not(.playing) main {
-  padding-block: 52px 15px;
-}
-body:not(.playing) header {
-  position: absolute;
-  padding: 0;
-  right: 20px;
-  bottom: max(15px, env(safe-area-inset-bottom));
-  z-index: 6;
-}
-body:not(.playing) #language {
-  display: none;
-}
-body:not(.playing) footer {
-  font-size: 12px;
-  font-weight: 450;
-  color: #747478;
-  gap: 20px;
-  padding: 12px 8px max(16px, env(safe-area-inset-bottom));
-}
-body:not(.playing) footer svg {
-  display: none;
-}
-body:not(.playing) form {
-  padding: 21px 17px 15px 23px;
-  border: 1px solid #dcdce0;
-  border-radius: 26px;
-  box-shadow:
-    0 4px 15px #16161f0b,
-    0 1px 3px #16161f06;
-  gap: 24px;
-  align-items: stretch;
-}
-body:not(.playing) form:focus-within {
-  border-color: #a7a7ac;
-}
-body:not(.playing) #prompt-box {
-  border: none;
-  background: none;
-  box-shadow: none;
-  padding: 0;
-  min-height: 0;
-  outline: 0;
-}
-body:not(.playing) #prompt {
-  font:
-    450 18px/1.45 DM,
-    system-ui,
-    sans-serif;
-  letter-spacing: -0.012em;
-  padding: 0;
-  min-height: 29px;
-  height: 29px;
-  align-content: start;
-}
-body:not(.playing) #generate {
-  align-self: flex-end;
-  background: #19191b;
-  color: white;
-  box-shadow: none;
-  border: 0;
-  border-radius: 30px;
-  font:
-    600 16px DM,
-    system-ui,
-    sans-serif;
-  min-height: 46px;
-  padding: 0 21px;
-  gap: 9px;
-}
-body:not(.playing) #generate svg {
-  width: 18px;
-  height: 18px;
-}
-body:not(.playing) #generate:hover {
-  background: #343435;
-  transform: none;
-}
-body:not(.playing) #generate:active {
-  scale: 0.97;
-}
-body:not(.playing) #prompt-box:focus-within {
-  outline: 0;
-}
-body:not(.playing) #prompt:focus {
-  outline: none;
-}
-@media (max-width: 600px) {
-  body:not(.playing) form {
-    padding: 18px 14px 14px 18px;
-    gap: 15px;
-    border-radius: 22px;
-  }
-  body:not(.playing) #prompt {
-    font-size: 17px;
-    height: 48px;
-  }
-  body:not(.playing) #generate {
-    font-size: 15px;
-  }
-  body:not(.playing) footer {
-    gap: 16px;
-  }
-}
-
-/* Phase one retains the composer. The first upgrade introduces the game UI. */
-body.playing[data-era='1'] {
-  --border: 1px solid #dedde3;
-  --shadow: 0 2px 6px #15132008;
-  --paper: #fff;
-}
-[data-era='1'] :is(.chip, #shop-toggle, #items button, .minor) {
-  font:
-    600 15px DM,
-    sans-serif;
-  border: 1px solid #dedde3;
-  box-shadow: none;
-  background: white;
-  color: #282730;
-}
-[data-era='1'] .chip {
-  gap: 7px;
-  min-height: 40px;
-}
-[data-era='1'] .chip svg {
-  width: 17px;
-  height: 17px;
-}
-[data-era='1'] #likes {
-  font:
-    650 16px DM,
-    sans-serif;
-}
-[data-era='1'] #rate {
-  font:
-    600 13px DM,
-    sans-serif;
-}
-[data-era='1'] #output .bar,
-[data-era='1']:not(.upgraded) #yield,
-[data-era='1']:not(.upgraded) #caption,
-[data-era='1'] #prompt-box > span {
-  display: none;
-}
-[data-era='1'] #frame {
-  background: white;
-}
-[data-era='1'] #frame::before {
-  display: none;
-}
-[data-era='1'] #output {
-  width: 100%;
-  max-width: 100%;
-  margin: auto;
-  border-radius: 17px;
-  border: none;
-  box-shadow: none;
-}
-[data-era='1'] #frame img {
-  position: static;
-  width: auto;
-  max-width: 100%;
-  margin: auto;
-  border-radius: 16px;
-}
-[data-era='1'] #caption {
-  font-size: 13px;
-  font-weight: 450;
-  margin-inline: 0;
-  color: #575761;
-}
-[data-era='1'] form {
-  background: white;
-  border: 1px solid #dcdce0;
-  border-radius: 23px;
-  padding: 12px 14px;
-  box-shadow:
-    0 4px 15px #16161f0b,
-    0 1px 3px #16161f06;
-  gap: 12px;
-}
-[data-era='1'] #prompt-box {
-  min-height: 0;
-  border: none;
-  box-shadow: none;
-  background: none;
-  padding: 0 0 0 5px;
-}
-[data-era='1'] #prompt-box:focus-within {
-  outline: 0;
-}
-[data-era='1'] #dice {
-  height: 36px;
-  width: 36px;
-  font-size: 19px;
-  color: #625f6e;
-}
-[data-era='1'] #generate {
-  background: #19191b;
-  color: white;
-  box-shadow: none;
-  border: 0;
-  border-radius: 30px;
-  font:
-    600 16px DM,
-    sans-serif;
-  min-height: 46px;
-  padding: 0 20px;
-  align-self: flex-end;
-  gap: 9px;
-}
-[data-era='1'] #generate svg {
-  width: 18px;
-  height: 18px;
-}
-[data-era='1'] #yield {
-  font:
-    600 14px DM,
-    sans-serif;
-  border-color: #aaa;
-}
-[data-era='1'] .gain {
-  color: #282730;
-}
-[data-era='1'] #shop-toggle.ready,
-[data-era='1'] #items button:enabled {
-  background: #efebff;
-  border-color: #aca1e3;
-}
-[data-era='1'] .bar,
-[data-era='1'] #shop .bar {
-  background: #f7f6fb;
-  font:
-    650 16px DM,
-    sans-serif;
-}
-[data-era='1'] #meter {
-  font:
-    600 13px DM,
-    sans-serif;
-}
-[data-era='1'] .track {
-  height: 9px;
-  box-shadow: none;
-  background: #f1f0f3;
-  border: 0;
-}
-[data-era='1'] .track::after {
-  display: none;
-}
-[data-era='1'] footer {
-  font-weight: 500;
-  color: #696871;
-}
-[data-era='1'] #toast:not(:empty) {
-  font-size: 13px;
-  background: #282730;
-}
-body[data-era='2'] #sky {
-  background:
-    radial-gradient(ellipse at 18% 0%, #e0e6ff, transparent 65%),
-    radial-gradient(ellipse at 90% 90%, #ffdbed, transparent 64%), #fff;
-}
-body[data-era='2'] #generate {
-  background: var(--spectrum);
-  box-shadow:
-    0 4px var(--ink),
-    inset 0 4px #ffffff66;
-}
-body.ended {
-  color: #1c1c20;
-}
-body.ended #results {
-  border: 1px solid #dcdce0;
-  border-radius: 24px;
-  box-shadow: 0 4px 15px #16161f0b;
-  background: white;
-}
-body.ended #results h2 {
-  font:
-    700 25px/1.2 DM,
-    sans-serif;
-  letter-spacing: -0.03em;
-}
-body.ended #results p {
-  margin-top: 5px;
-}
-body.ended #results button {
-  border: 1px solid #dcdce0;
-  border-radius: 24px;
-  font:
-    600 15px DM,
-    sans-serif;
-  background: white;
-  box-shadow: none;
-}
-body.ended #results #again {
-  background: #19191b;
-  color: white;
-  min-height: 48px;
-}
-body.ended #results img {
-  display: none;
-}
-body.ended .chip {
-  box-shadow: none;
-  border: 1px solid #dcdce0;
-  background: white;
-}
-body.ended #results dl div {
-  border-top-style: solid;
-  border-color: #edecf0;
-}
-@media (max-height: 610px) and (orientation: landscape) {
-  [data-era='1'] #generator {
-    grid-template-rows: auto auto auto;
-    gap: 6px 4%;
-  }
-  [data-era='1'] form {
-    padding: 7px 10px;
-    gap: 5px;
-  }
-  [data-era='1'] #generate {
-    min-height: 39px;
-  }
-  [data-era='1'] #frame {
-    height: min(49dvh, 240px);
-  }
-  [data-era='1'] #caption {
-    display: none;
-  }
-}
-@media (max-width: 720px) and (min-height: 611px) {
-  .playing:is([data-era='2'], [data-era='3']) h1 {
-    display: block;
-    position: static;
-    transform: none;
-    width: 87px;
-    margin: 0 auto 10px;
-  }
-  .playing:is([data-era='2'], [data-era='3']) main {
-    padding-top: 12px;
-  }
-}
-@media (max-width: 370px) {
-  [data-era='1'] #likes {
-    font-size: 13px;
-  }
-  [data-era='1'] .chip {
-    font-size: 14px;
-    gap: 4px;
-  }
-  [data-era='1'] #rate {
-    font-size: 12px;
-  }
-}
-
 /* Late-stage recommendation layers */
 #takeover {
   position: fixed;
@@ -497,7 +103,7 @@ body.ended #results dl div {
   left: 15%;
   top: 20%;
 }
-.comment {
+.intrusion.comment {
   --angle: -5deg;
   --tint: #fff7bf;
   top: 61%;
@@ -598,7 +204,7 @@ body[data-era='5'] .reply {
   top: 12%;
   left: 50%;
 }
-body[data-era='5'] .comment {
+body[data-era='5'] .intrusion.comment {
   top: 70%;
   left: 24%;
 }
@@ -624,7 +230,7 @@ body:is([data-era='4'], [data-era='5']) #generate {
   .review {
     left: 15%;
   }
-  body[data-era='5'] .comment {
+  body[data-era='5'] .intrusion.comment {
     left: 5%;
   }
   .recommended {
@@ -664,7 +270,7 @@ body:is([data-era='4'], [data-era='5']) #generate {
     top: 29%;
     width: 54%;
   }
-  .comment {
+  .intrusion.comment {
     top: 52%;
     left: 2%;
   }
@@ -728,7 +334,7 @@ body:is([data-era='4'], [data-era='5']) #generate {
     right: 1%;
     top: 49%;
   }
-  body[data-era='5'] .comment {
+  body[data-era='5'] .intrusion.comment {
     left: -2%;
     top: 60%;
     width: 37%;
@@ -773,7 +379,7 @@ body:is([data-era='4'], [data-era='5']) #generate {
     left: 18%;
     bottom: 7%;
   }
-  body[data-era='5'] .comment {
+  body[data-era='5'] .intrusion.comment {
     left: 26%;
     top: 65%;
   }

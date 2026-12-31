@@ -14,7 +14,7 @@ const german = [
     'Generate slop. Collect likes. Take over the internet.',
     'Generiere Slop. Sammle Likes. Übernimm das Internet.',
   ],
-  ['A cat with five legs', 'Eine Katze mit fünf Beinen'],
+  ['Take a photo of a cat for me.', 'Mach mir ein Foto von einer Katze.'],
   ['>Generate<', '>Generieren<'],
   ['>EN<', '>DE<'],
   ['Internet slop', 'Internet-Slop'],

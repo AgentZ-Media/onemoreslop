@@ -1,0 +1,366 @@
+.oms-check {
+  --vc-ink: #251e34;
+  --vc-purple: #6337cf;
+  --vc-pale: #f2effc;
+  --vc-good: #126848;
+  color: var(--vc-ink);
+  font:
+    500 14px/1.35 DM,
+    system-ui,
+    sans-serif;
+  container-type: inline-size;
+  text-align: left;
+  padding: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.oms-check h3 {
+  margin: 0;
+  font:
+    780 20px/1.13 DM,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+.oms-check .vc-instruction {
+  color: #675f76;
+  margin: 6px 0 15px;
+}
+.oms-check .vc-hint:not(:empty) {
+  margin-top: 12px;
+  background: #fff1dc;
+  color: #7d370d;
+  padding: 9px 11px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.oms-check .vc-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+}
+.oms-check button {
+  padding: 8px 11px;
+  background: var(--vc-pale);
+  border: none;
+  border-radius: 12px;
+  line-height: 1.2;
+  font-weight: 720;
+  font-size: 14px;
+  min-height: 42px;
+  min-width: 0;
+  color: var(--vc-ink);
+  box-shadow: none;
+  transition:
+    background 0.16s,
+    color 0.16s;
+}
+.oms-check button:focus-visible,
+.oms-check input:focus-visible {
+  outline: 3px solid #6c48d6;
+  outline-offset: 2px;
+  z-index: 1;
+}
+.oms-check .vc-skip {
+  padding-inline: 4px;
+  color: #6a6379;
+  background: transparent;
+  font-weight: 600;
+}
+.oms-check .vc-skip:hover {
+  text-decoration: underline;
+}
+.oms-check button[aria-pressed='true'],
+.oms-check .vc-confirm {
+  background: var(--vc-purple);
+  color: white;
+}
+.oms-check .vc-confirm {
+  border-radius: 28px;
+  padding-inline: 21px;
+  min-height: 44px;
+  font-size: 15px;
+}
+.oms-check .vc-confirm:hover {
+  background: #5024b3;
+}
+.oms-check .vc-confirm svg {
+  font-size: 18px;
+}
+.oms-check .vc-grid,
+.oms-check .vc-mosaic {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.oms-check .vc-grid button,
+.oms-check .vc-mosaic button {
+  position: relative;
+  padding: 0;
+  aspect-ratio: 1.08;
+  overflow: hidden;
+  border-radius: 10px;
+  width: 100%;
+}
+.oms-check .vc-grid img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.18s;
+}
+.oms-check .vc-grid button[aria-pressed='true'] img {
+  transform: scale(0.9);
+}
+.oms-check .vc-grid span,
+.oms-check .vc-mosaic b {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 100%;
+  color: white;
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  background: #271a3fbf;
+  box-shadow: 0 0 0 1.5px #fff;
+}
+.oms-check .vc-grid span {
+  opacity: 0;
+  background: var(--vc-purple);
+}
+.oms-check .vc-grid button[aria-pressed='true'] span {
+  opacity: 1;
+}
+.oms-check .vc-mosaic {
+  grid-template-columns: 1fr 1fr;
+  max-width: 266px;
+  margin: auto;
+  gap: 3px;
+}
+.oms-check .vc-mosaic button {
+  aspect-ratio: 1;
+}
+.oms-check .vc-mosaic button > span {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.22s;
+}
+.oms-check .vc-mosaic img {
+  width: 200%;
+  max-width: none;
+  height: 200%;
+  object-fit: cover;
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.oms-check .vc-mosaic button:nth-child(even) img {
+  left: -100%;
+}
+.oms-check .vc-mosaic button:nth-child(n + 3) img {
+  top: -100%;
+}
+.oms-check .vc-mosaic .vc-aligned b {
+  background: var(--vc-good);
+}
+.oms-check .vc-pasta {
+  background: #fff4dc;
+  padding: 8px 4px;
+  border-radius: 15px;
+}
+.oms-check .vc-pasta > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+  align-items: center;
+}
+.oms-check .vc-pasta img {
+  width: 85%;
+  aspect-ratio: 1.25;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px white;
+}
+.oms-check .vc-pasta button {
+  width: 85%;
+  border-radius: 10px;
+}
+.oms-check .vc-pasta button[aria-pressed='false'] {
+  background: white;
+}
+.oms-check .vc-pasta button svg {
+  font-size: 20px;
+}
+.oms-check .vc-noodles {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.oms-check .vc-noodles path {
+  stroke: #ad581c;
+  stroke-width: 8px;
+  fill: none;
+}
+.oms-check .vc-noodles path + path {
+  stroke: #ffc649;
+  stroke-width: 5px;
+}
+.oms-check .vc-noodles .vc-traced path {
+  stroke: var(--vc-purple);
+}
+.oms-check .vc-noodles .vc-traced path + path {
+  stroke: #ceaeff;
+}
+.oms-check .vc-thread {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: stretch;
+  gap: 10px;
+  padding: 7px;
+  background: #f5f4fa;
+  border-radius: 12px;
+}
+.oms-check .vc-thread > img {
+  width: 100%;
+  height: 100%;
+  min-height: 76px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.oms-check .vc-thread > div {
+  align-self: center;
+}
+.oms-check .vc-thread > div > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.oms-check .vc-thread > div > div + div {
+  margin-top: 10px;
+}
+.oms-check .vc-thread > div img {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+}
+.oms-check .vc-thread b {
+  display: block;
+  font-size: 11px;
+}
+.oms-check .vc-answer {
+  margin-top: 10px;
+  min-height: 42px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px dashed #9f8cce;
+  color: #62419c;
+}
+.oms-check .vc-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.oms-check .vc-bank button {
+  font-size: 13px;
+  padding-inline: 10px;
+}
+.oms-check .vc-samples {
+  display: flex;
+  padding: 7px;
+  gap: 3px;
+  background: linear-gradient(120deg, #a4d5ff, #d0abff, #ffbad9);
+  border-radius: 12px;
+}
+.oms-check .vc-samples img {
+  flex: 1;
+  min-width: 0;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.oms-check .vc-scale label {
+  display: block;
+  min-height: 0;
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  font-weight: 650;
+}
+.oms-check .vc-scale label span {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.oms-check .vc-scale b {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--vc-purple);
+}
+.oms-check .vc-scale input[type='range'] {
+  display: block;
+  width: 100%;
+  height: 32px;
+  min-width: 0;
+  appearance: auto;
+  accent-color: var(--vc-purple);
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+.oms-check .vc-scale input[type='range']::before {
+  content: none;
+}
+.oms-check .vc-scale.vc-aligned b {
+  color: var(--vc-good);
+}
+.oms-check .vc-scale.vc-aligned input[type='range'] {
+  accent-color: var(--vc-good);
+}
+.oms-check .vc-seal {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 8px auto 18px;
+  color: var(--vc-good);
+  font-size: 34px;
+  border-radius: 50%;
+  background: #d3f8dc;
+  box-shadow: 0 0 0 6px #ecfff3;
+}
+.oms-check .vc-receipt {
+  text-align: center;
+}
+.oms-check > .vc-confirm {
+  width: 100%;
+}
+@container (max-width: 295px) {
+  .oms-check .vc-thread {
+    grid-template-columns: 26% 1fr;
+    gap: 6px;
+  }
+  .oms-check .vc-thread > div img {
+    width: 23px;
+    height: 23px;
+  }
+  .oms-check .vc-thread > div > div {
+    font-size: 11px;
+  }
+  .oms-check .vc-grid button {
+    aspect-ratio: 0.94;
+  }
+  .oms-check .vc-confirm {
+    padding-inline: 14px;
+  }
+}
