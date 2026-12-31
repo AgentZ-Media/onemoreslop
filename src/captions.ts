@@ -1,0 +1,86 @@
+// Each pair of indices maps to /feed/{phase + 1}-{index}.webp.
+export const captions: string[][] = [
+  [
+    'Eine Katze mit fünf Beinen',
+    'Schäfchenwolken, aber mit Hunden',
+    'Ein Gebirge, das zurückschaut',
+    'Ein Pfau mit echten Augen im Gefieder',
+    'Ein Welpe mit besonders treuen Augen',
+    'Ein Marktplatz voller Hundeträume',
+  ],
+  [
+    'Ein Pariser Café aus Blätterteig',
+    'Spaghetti mit frisch gepflanzten Gabeln',
+    'Ein Corgi mit sechs Fingern im Vertrieb',
+    'Eine Kuckucksuhr für zwei Zeitzonen',
+    'Ein besonders fester Händedruck',
+    'Ein Bananenbus im Berufsverkehr',
+  ],
+  [
+    'Ein Mann isst seinen Spaghettibart',
+    'Eine Katze mit besten Tischmanieren',
+    'Handgemachte Pasta vom Chef persönlich',
+    'Eine Joggerin im Nudeltornado',
+    'Ein Roboter mit Pasta im Kopf',
+    'Ein Tomatenboot auf hoher Nudel',
+  ],
+  [
+    'Eine Garnele steigt zum Himmel auf',
+    'Oma mit ihrer ersten Garnelentorte',
+    'Eine Garnele erklärt Umsatzwachstum',
+    'Ein Hund adoptiert eine Babygarnele',
+    'Opa schnitzt ein Garnelenmotorrad',
+    'Zwei Garnelen geben sich das Jawort',
+  ],
+  [
+    'Eine perfekte Katze in Roségold',
+    'Eine perfekte Garnele in Roségold',
+    'Ein perfekter Flakon in Roségold',
+    'Ein perfekter Donut in Roségold',
+    'Ein perfekter Hund in Roségold',
+    'Ein perfektes Herz in Roségold',
+  ],
+]
+
+export const captionsEn: string[][] = [
+  [
+    'A cat with five legs',
+    'Fluffy clouds made of puppies',
+    'A mountain range that stares back',
+    'A peacock with real eyes in its tail',
+    'A puppy with extra puppy eyes',
+    'A market square in a dog’s dream',
+  ],
+  [
+    'A Parisian café made of puff pastry',
+    'Spaghetti with freshly planted forks',
+    'A six-fingered corgi who works in sales',
+    'A cuckoo clock for two time zones',
+    'An especially firm handshake',
+    'A banana bus in rush hour traffic',
+  ],
+  [
+    'A man eating his spaghetti beard',
+    'A cat with impeccable table manners',
+    'Pasta made by the chef’s own hand',
+    'A jogger in a pasta tornado',
+    'A robot with pasta on its mind',
+    'A tomato boat on a sea of spaghetti',
+  ],
+  [
+    'A shrimp ascending to heaven',
+    'Grandma with her very first shrimp cake',
+    'A shrimp explaining revenue growth',
+    'A dog adopting a baby shrimp',
+    'Grandpa carving a shrimp motorcycle',
+    'Two shrimp tying the knot',
+  ],
+  [
+    'A perfect cat in rose gold',
+    'A perfect shrimp in rose gold',
+    'A perfect perfume bottle in rose gold',
+    'A perfect donut in rose gold',
+    'A perfect dog in rose gold',
+    'A perfect heart in rose gold',
+  ],
+]

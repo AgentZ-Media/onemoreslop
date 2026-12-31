@@ -1,0 +1,24 @@
+{
+  "name": "onemoreslop",
+  "version": "1.0.0",
+  "description": "One More Slop — a bilingual incremental browser game",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "art": "node scripts/art.mjs",
+    "preview": "vite preview",
+    "test:ui": "node tests/mobile.mjs"
+  },
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.2",
+    "@fontsource/jersey-10": "^6.0.1",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "private": true
+}
