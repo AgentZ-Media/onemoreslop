@@ -40,7 +40,7 @@ Pictures, voices and sounds were generated beforehand and are part of the reposi
 
 ## Hosting
 
-Static files on Cloudflare Workers, see `wrangler.jsonc`. `npm run deploy` builds and publishes.
+Static files on Cloudflare Workers, see `wrangler.jsonc`. `server/index.js` only redirects to one address and serves videos in pieces for Safari. `npm run deploy` builds and publishes.
 
 ## Licenses
 
