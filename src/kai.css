@@ -1,0 +1,62 @@
+/* prefix ka-. Kai himself is a photo, everything he writes is polished software: indigo to violet, a four-pointed star, rounded corners. Nothing else on the page looks like that. */
+#ka-back { position: fixed; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
+#ka-middle { position: fixed; z-index: 8; inset: 0; overflow: hidden; pointer-events: none; }
+#ka-back.ka-near, #ka-middle.ka-near { z-index: 22; clip-path: none !important; }
+/* Below the big reveals (#pop, 12): he has a lot to say, but not then. */
+#ka-front { position: fixed; z-index: 11; inset: 0; pointer-events: none; --ka: linear-gradient(100deg, #5b5bf0, #a04df0); }
+#ka-front .ka-say, #ka-front .ka-tip { pointer-events: auto; }
+
+/* the thumb */
+.ka-kai { position: absolute; aspect-ratio: 789 / 900; translate: -50% -50%; transform-origin: 50% 60%; animation: ka-in .5s var(--d) cubic-bezier(.2, 1.5, .4, 1) backwards; transition: transform .28s cubic-bezier(.6, -.3, .8, .4); }
+@keyframes ka-in { from { transform: translate(var(--ox), var(--oy)) } }
+.ka-kai { --hide: translate(var(--ox), var(--oy)); } .ka-kai.ka-off { opacity: 0; transition: transform .28s cubic-bezier(.6, -.3, .8, .4), opacity .06s .25s; }
+.ka-kai > div { position: relative; height: 100%; transform-origin: 50% 100%; animation: ka-sway 3.4s var(--d) ease-in-out infinite; } .ka-kai img { width: 100%; height: 100%; filter: drop-shadow(0 3px 5px #17131a52); }
+@keyframes ka-sway { 0%, 100% { transform: rotate(-2deg) } 50% { transform: rotate(3deg) scaleY(1.02) } }
+.ka-kai.ka-yay > div { animation: ka-yay .24s 3; } @keyframes ka-yay { 50% { transform: scale(1.12, .88) } }
+.ka-kai.ka-hm > div { animation: ka-hm .7s; } @keyframes ka-hm { 40%, 70% { transform: rotate(-9deg) scaleY(.95) } }
+.ka-kai.ka-hug { left: 50% !important; top: 54% !important; rotate: 0deg !important; height: min(96vh, 104vw) !important; transition: left .45s cubic-bezier(.3, 0, .2, 1), top .45s cubic-bezier(.3, 0, .2, 1), height .45s cubic-bezier(.3, 0, .2, 1), rotate .3s; }
+/* Real eyeballs behind lids of skin. */
+ka-eye { display: block; position: absolute; width: 17.5%; aspect-ratio: 1; left: 31.5%; top: 17%; border-radius: 50%; overflow: hidden; background: url(/cut/eye.webp) calc(50% - var(--gx, 0) * 34%) calc(50% - var(--gy, 0) * 34%) / 142% no-repeat #efe6e0; box-shadow: 0 0 0 .5px #7d452f, 0 2px 3px #6b341f80, 0 -1px 2px #6b341f99; transition: background-position .16s; }
+ka-eye + ka-eye { left: 51%; top: 16%; width: 19%; }
+ka-eye::after { content: ""; position: absolute; inset: -4% -4% auto; height: 28%; background: linear-gradient(#6b341f40, transparent 30% 70%, #6b341f8c), url(/cut/kai.webp) 50% 26% / 480%; border-radius: 0 0 50% 50% / 0 0 34% 34%; animation: ka-blink 4.3s var(--d, 0s) infinite; }
+@keyframes ka-blink { 0%, 93%, 100% { height: 28% } 95.5%, 97% { height: 110% } }
+.ka-hug ka-eye::after { animation: none; height: 78%; transition: height .3s .3s; }
+
+/* what he writes */
+.ka-say { position: absolute; width: min(300px, 100vw - 28px); background: #fff; border-radius: 20px; padding: 10px 15px 13px; box-shadow: 0 0 0 1.5px #8a55f03d, 0 10px 30px #2a1a6038; font: 15px/1.36 "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif; color: #17131a; animation: ka-pop .28s .12s cubic-bezier(.2, 1.3, .4, 1) backwards; transition: opacity .15s, transform .2s; }
+@keyframes ka-pop { from { transform: scale(.7); opacity: 0 } }
+.ka-say.ka-off { opacity: 0; transform: scale(.9); } .ka-say.ka-gone { opacity: 0; pointer-events: none !important; }
+.ka-say header { display: flex; align-items: center; gap: 5px; font-size: 13px; margin-bottom: 3px; } .ka-say header b { flex: 1; font-weight: 700; background: var(--ka); background-clip: text; -webkit-background-clip: text; color: transparent; } .ka-star { width: 14px; height: 14px; flex: none; color: #8152f0; }
+.ka-say header button { position: relative; width: 26px; height: 26px; margin: -4px -7px -4px 0; border-radius: 50%; font-size: 20px; line-height: 22px; color: #77717f; } .ka-say header button::after { content: ""; position: absolute; inset: -8px; } .ka-say header button:hover { background: #f0eef4; color: #17131a; } .ka-say header button:active { background: #dfdbe6; }
+.ka-say.ka-new > p { animation: fade .2s; } .ka-say footer { display: flex; flex-wrap: wrap; gap: 7px; } .ka-say footer:not(:empty) { margin-top: 10px; }
+.ka-say footer > button { flex: 1 1 auto; border-radius: 99px; padding: 8px 14px 9px; font-weight: 600; line-height: 1.2; background: #f0eef6; transition: filter .12s, scale .1s; } .ka-say footer > button:hover { filter: brightness(.95); } .ka-say footer > button:active { scale: .95; } .ka-say footer .ka-yes { background: var(--ka); color: #fff; } .ka-say footer .ka-yes:hover { filter: brightness(1.12); }
+.ka-dots { display: flex; gap: 4px; height: 20px; align-items: center; } .ka-dots i { width: 7px; height: 7px; border-radius: 50%; background: #b9a6ea; animation: dots .9s infinite; } .ka-dots i:nth-child(2) { animation-delay: .15s; } .ka-dots i:nth-child(3) { animation-delay: .3s; }
+.ka-list { display: flex; align-items: center; gap: 9px; margin-top: 10px; background: #f6f3fd; border-radius: 13px; padding: 7px 11px; animation: say .3s; } .ka-list small { font-size: 12.5px; color: #6c6470; margin-right: auto; } .ka-list img { height: 30px; max-width: 36px; object-fit: contain; } .ka-list img:last-child { animation: slap .3s .2s backwards; }
+.ka-set { flex: 1; display: grid; border-radius: 13px; background: #f6f3fd; padding: 3px 13px; } .ka-set label { display: flex; align-items: center; justify-content: space-between; min-height: 40px; cursor: pointer; } .ka-set label + label { border-top: 1px solid #e6e0f3; }
+.ka-set button { position: relative; width: 44px; height: 26px; border-radius: 99px; background: #c9c5d1; transition: background .2s; } .ka-set button::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0004; transition: transform .2s; } .ka-set button[aria-checked="true"] { background: #7a52f0; } .ka-set button[aria-checked="true"]::after { transform: translateX(18px); }
+
+/* what he can do to a page */
+.ka-soft { position: absolute; inset: 0; backdrop-filter: blur(2.5px) saturate(1.9) brightness(1.12); background: #ffb3e02e; animation: fade .5s; }
+/* Everything but the red button and Kai himself. */
+.ka-grey > :is(#ground, #pile, #deko, #noodles, #cr-crowd, #strip, #chats, #ton), .ka-grey main > :not(#machine), .ka-grey #machine > :not(#knob), .ka-grey .fingers { filter: grayscale(1) !important; }
+.ka-nohand .presser { translate: -24% 80vh; transition: translate .5s cubic-bezier(.6, 0, .9, .6); } .presser { transition: translate .5s cubic-bezier(.2, .8, .3, 1); }
+.ka-nolikes .likes b { filter: blur(16px); opacity: .5; }
+.ka-fixed { animation: ka-fixed .9s; } @keyframes ka-fixed { 0%, 40% { box-shadow: 0 0 0 2px #8152f0, 0 0 20px #8152f0 } }
+.ka-sites { position: absolute; } .ka-sites.ka-off { opacity: 0; transition: opacity .25s; }
+.ka-sites > div { position: absolute; left: calc(var(--i) * 26px); top: calc(var(--i) * 22px); translate: -50% -50%; width: min(330px, 82vw); background: linear-gradient(135deg, #6366f1, #9333ea); color: #fff; border-radius: 16px; padding: 20px 18px 16px; text-align: center; display: grid; justify-items: center; gap: 9px; box-shadow: 0 0 0 1px #fff5, 0 18px 40px #4c1d9566; font-family: system-ui, sans-serif; animation: ka-pop .3s cubic-bezier(.2, 1.3, .4, 1); }
+.ka-sites small { background: #fff3; border-radius: 99px; padding: 3px 11px 4px; font-size: 12px; } .ka-sites b { font-size: 23px; line-height: 1.1; letter-spacing: -.02em; } .ka-sites span { background: #fff; color: #5b3be8; border-radius: 9px; padding: 7px 18px 8px; font-weight: 600; font-size: 14px; } .ka-sites em { display: flex; gap: 8px; width: 100%; } .ka-sites em i { flex: 1; background: #ffffff24; border-radius: 9px; padding: 9px 0; font-style: normal; font-size: 17px; }
+
+/* built in */
+ka-head { position: relative; display: block; width: 30px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: url(/cut/kai.webp) 50% 8% / 270% no-repeat; } ka-head ka-eye { width: 42%; left: 7%; top: 30%; background-size: 120%; } ka-head ka-eye + ka-eye { left: 50%; top: 27%; width: 45%; } ka-head ka-eye::after { height: 16%; animation: none; }
+.ka-tip { position: absolute; display: flex; gap: 9px; align-items: center; width: max-content; max-width: min(290px, 100vw - 16px); background: #fff; border-radius: 18px; padding: 8px 15px 9px 9px; box-shadow: 0 0 0 1.5px #8a55f03d, 0 10px 30px #2a1a6047; font: 14.5px/1.33 "Segoe UI", system-ui, sans-serif; color: #17131a; animation: ka-pop .22s; transform-origin: var(--x) 0; transition: opacity .2s; } .ka-tip::before { content: ""; position: absolute; left: var(--x); top: -5px; width: 12px; height: 12px; margin-left: -6px; background: #fff; rotate: 45deg; border-radius: 3px 0 0; } .ka-tip.ka-off { opacity: 0; } .ka-tip ka-head { flex: none; width: 34px; }
+.ka-chip { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; border-radius: 99px; background: #f1edfe; color: #5a35c9; font: 600 12.5px/1.2 "Segoe UI", system-ui, sans-serif; padding: 5px 10px 6px 8px; white-space: nowrap; transition: background .12s; position: relative; } .ka-chip:hover { background: #e3dafd; } .ka-chip:active { background: #d4c7fb; } .ka-chip.bump { animation: say .2s; } .ka-chip .ka-star { width: 13px; height: 13px; } .ka-chip.ka-told { background: linear-gradient(100deg, #5b5bf0, #a04df0); color: #fff; cursor: default; } .ka-told .ka-star { color: #fff; }
+.ka-post { margin-left: 6px; } .ka-talk { margin: 3px 4px 3px auto; }
+.tick .ka-clip { position: absolute; z-index: 2; left: 50%; top: 52px; translate: -50% 0; background: #ffffffe6; } .tick .ka-clip.ka-told { background: linear-gradient(100deg, #5b5bf0, #a04df0); }
+.buch header i.ka-in { overflow: visible; padding: 4px 4px 4px 12px; } .ka-ask { margin-left: auto; position: relative; border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #8152f0; transition: scale .15s; } .ka-ask::after { content: ""; position: absolute; inset: -8px; } .ka-ask:hover { scale: 1.15; } .ka-ask:active { scale: .92; } .ka-ask ka-head { width: 27px; }
+.stories .ka-story { flex: none; width: 60px; display: grid; justify-items: center; gap: 3px; } .stories .ka-story > span { width: 58px; display: block; padding: 3px; border-radius: 50%; background: linear-gradient(#fff, #fff) content-box, linear-gradient(130deg, #5b5bf0, #c04df0); transition: scale .15s; } .ka-story:hover > span { scale: 1.06; } .ka-story ka-head { width: 100%; box-shadow: inset 0 0 0 2px #fff; } .stories .ka-seen > span { background: linear-gradient(#fff, #fff) content-box, #dbdbdb; }
+.ka-many { position: relative; vertical-align: -3px; margin-right: 7px; width: 20px; height: 20px; border-radius: 50%; background: #fff; display: inline-grid; place-items: center; transition: scale .15s; } .ka-many::after { content: ""; position: absolute; inset: -7px; } .ka-many:hover { scale: 1.2; } .ka-many:active { scale: .9; }
+#field.ka-in textarea { padding-inline: 52px; } .ka-better { position: absolute; right: 7px; bottom: 7px; width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(100deg, #5b5bf0, #a04df0); display: grid; place-items: center; transition: scale .12s, rotate .2s; animation: slap .3s; } .ka-better .ka-star { width: 20px; height: 20px; color: #fff; } .ka-better:hover { scale: 1.08; rotate: 12deg; } .ka-better:active { scale: .9; } #field.ka-glow textarea { animation: ka-fixed .9s; }
+@media (max-height: 770px) and (min-width: 860px) { .ka-better { width: 34px; height: 34px; bottom: 5px; } .stories .ka-story { width: 50px; } .stories .ka-story > span { width: 46px; } }
+@media (max-width: 859px) { .ka-many { display: none; } .ka-say footer > button { min-height: 40px; } .ka-chip::after { content: ""; position: absolute; inset: -7px 0; } .ka-better { width: 32px; height: 32px; right: 4px; bottom: 4px; } .ka-better::after { content: ""; position: absolute; inset: -4px; } }
+@media (prefers-reduced-motion: reduce) { .ka-kai > div, ka-eye::after { animation: none; } }
+@media (max-width: 859px) { body:has(#ka-front > .ka-say) #toast { visibility: hidden; } }

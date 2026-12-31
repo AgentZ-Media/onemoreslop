@@ -1,0 +1,67 @@
+/* prefix an-. A chat window like all of them: white, grey, round, very sure of itself. It covers the mouth while the mouth has nothing to say. */
+#stage.nq { position: relative; z-index: 2; }
+.an-chat { position: relative; border-radius: var(--r); box-shadow: var(--shadow); --an-grey: #6e6e7a; width: min(560px, 100vw - 24px); height: var(--frame); padding: 0; background: #fff; font: 15px/1.46 "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif; color: #17131a; text-align: left; transition: height .3s cubic-bezier(.2, 1, .4, 1), margin .3s cubic-bezier(.2, 1, .4, 1); }
+body:has(#reply p:empty) .an-chat.slot { height: calc(var(--frame) + 76px); margin-bottom: -76px; }
+.an-in { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; background: #fff; border-radius: calc(var(--r) - 1px); overflow: hidden; }
+.an-in svg { width: 18px; height: 18px; }
+.an-in header { display: flex; padding: 7px 8px 3px; }
+.an-in header > button:first-child { display: flex; align-items: center; gap: 5px; padding: 6px 10px 7px; border-radius: 10px; font-size: 16px; font-weight: 600; line-height: 1.2; transition: background .12s; }
+.an-in header > button:first-child:hover { background: #f1f1f4; } .an-in header > button:first-child:active { background: #e6e6eb; }
+.an-in header i { font-style: normal; font-weight: 400; color: var(--an-grey); } .an-in header svg { width: 14px; height: 14px; color: var(--an-grey); }
+.an-log { overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; padding: 5px 20px 14px; scrollbar-width: thin; scrollbar-color: #d3d3da transparent; user-select: text; -webkit-user-select: text; overflow-wrap: anywhere; }
+.an-me { width: fit-content; max-width: 82%; margin: 4px 0 12px auto !important; background: #f0f0f4; border-radius: 20px; padding: 8px 15px 9px; animation: say .2s; }
+.an-msg { padding-bottom: 4px; }
+
+/* picked up from the floor */
+.look.chatty { grid-template-columns: auto minmax(0, 340px); } .look.chatty figure { width: min(600px, 52vw); padding: 0; background: none; box-shadow: none; } .look .an-chat { width: 100%; height: min(74vh, 660px); box-shadow: 0 24px 60px #17131a52; } .look .an-log { position: relative; padding-top: 10px; cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cg transform='rotate(-45 18 18)'%3E%3Crect x='-1' y='12' width='11' height='11' fill='%23ff3040' stroke='%2317131a' stroke-width='2'/%3E%3Crect x='10' y='10' width='28' height='15' rx='3' fill='%23fff' stroke='%2317131a' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") 6 30, crosshair; }
+.look .an-in form, .look .an-in small { display: flex !important; } .look .an-in small { display: block !important; } .look .an-busy .an-log { cursor: default; }
+@media (max-width: 859px) { .look.chatty { grid-template-columns: 1fr; } .look.chatty figure { width: 92vw; } .look .an-chat { height: 50svh; } }
+
+/* thinking */
+.an-think { display: block; text-align: left; color: var(--an-grey); font-size: 14px; border-radius: 6px; }
+.an-think span { display: inline-flex; align-items: center; padding: 3px 0 5px; } .an-think span::after { content: "›"; margin-left: 6px; font-size: 18px; line-height: 1; transition: rotate .15s; translate: 0 -1px; } .an-think.open span::after { rotate: 90deg; }
+.an-think:not(.on):hover { color: #17131a; }
+.an-think.on { cursor: default; } .an-think.on span::after { display: none; }
+.an-think.on span { background: linear-gradient(90deg, #8e8e99 35%, #e2e2e8 50%, #8e8e99 65%) 0 0 / 250% 100%; background-clip: text; -webkit-background-clip: text; color: transparent; animation: an-shine 1.3s linear infinite; }
+@keyframes an-shine { from { background-position: 125% 0 } to { background-position: -25% 0 } }
+.an-think ol { list-style: none; margin: 2px 0 10px 4px; padding: 1px 0 1px 14px; border-left: 2px solid #e2e2e8; } .an-think:not(.on, .open) ol { display: none; }
+.an-think li { padding: 2px 0; animation: say .2s; }
+
+/* the text */
+.an-text > * { margin: 0 0 10px; } .an-text [hidden] { display: none; }
+.an-text b { font-weight: 700; }
+.an-text h4 { margin: 16px 0 7px; font-size: 18px; line-height: 1.25; font-weight: 700; }
+.an-text ul, .an-text ol { padding-left: 22px; } .an-text li { margin-bottom: 4px; } .an-text li::marker { color: #9a9aa5; }
+.an-text table { width: 100%; border-collapse: collapse; font-size: 14px; } .an-text table:not(:has(tr:not([hidden]))) { display: none; }
+.an-text th, .an-text td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid #e6e6eb; } .an-text th { font-weight: 700; border-color: #cfcfd8; }
+.an-mind { border-left: 3px solid #d3d3da; padding-left: 13px; }
+.an-text .an-me { margin: 12px 0 12px auto !important; }
+.an-now:not(.an-me, tr)::after { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #17131a; margin-left: 4px; vertical-align: -1px; }
+/* One word, after four minutes. */
+.an-text:not(:has(> :nth-child(2))) > p:only-child { font-size: 17px; }
+
+/* praise it */
+.an-acts { display: flex; align-items: center; margin: 0 0 2px -8px; min-height: 36px; color: var(--an-grey); animation: fade .25s; }
+.an-acts button { width: 34px; height: 32px; display: grid; place-items: center; border-radius: 8px; transition: background .12s; position: relative; } .an-acts button::after { content: ""; position: absolute; inset: -4px 0; }
+.an-acts button:hover { background: #f1f1f4; color: #17131a; } .an-acts button:active { background: #e1e1e7; } .an-acts .an-on { color: #17131a; } .an-acts .an-on path { fill: #17131a26; } .an-flip svg { rotate: 180deg; }
+.an-acts em { font-style: normal; font-size: 13.5px; margin-left: 7px; line-height: 1.2; } .an-acts em.bump { animation: say .2s; }
+.an-acts .an-chip { width: auto; height: auto; flex: none; margin-left: auto; color: #17131a; border: 1px solid #d3d3da; border-radius: 20px; padding: 6px 14px 7px; font-size: 14.5px; animation: say .25s .15s backwards; transition: background .12s; } .an-acts .an-chip:hover { background: #f0f0f4; border-color: #b9b9c4; } .an-acts .an-chip:active { background: #e1e1e7; }
+
+/* ask back. Before the mouth has eaten it, the big field below does this job. */
+.an-in form { display: flex; align-items: center; margin: 0 14px 10px; border: 1px solid #d9d9e0; border-radius: 99px; box-shadow: 0 2px 8px #17131a0f; } .an-in form:focus-within { border-color: #9a9aa5; }
+body:not(.u-zwei) .an-in form, body:not(.u-zwei) .an-in small { display: none; }
+.an-in input { flex: 1; min-width: 0; height: 40px; border: 0; background: none; padding: 0 4px 1px 17px; outline: 0; font-size: 16px; user-select: text; -webkit-user-select: text; } .an-in input::placeholder { color: #8e8e99; opacity: 1; }
+.an-in form button { position: relative; flex: none; width: 32px; height: 32px; margin: 0 4px; border-radius: 50%; background: #17131a; color: #fff; display: grid; place-items: center; transition: scale .1s; } .an-in form button::after { content: ""; position: absolute; inset: -4px; } .an-in form button:hover { scale: 1.08; } .an-in form button:active { scale: .92; }
+.an-in form:has(input:placeholder-shown) button { background: #c9c9d1; } .an-in form b { display: none; width: 11px; height: 11px; background: #fff; border-radius: 2px; }
+.an-busy form button { background: #17131a !important; } .an-busy form b { display: block; } .an-busy form svg { display: none; }
+.an-in small { margin: -4px 0 7px; text-align: center; font-size: 11.5px; line-height: 1.2; color: #8e8e99; }
+
+/* The beauty filter frames it like every picture. The window itself stays white and serious. */
+.u-wein .an-chat.slot::after { display: none; }
+@media (max-height: 770px) and (min-width: 860px) { .an-in small { display: none; } .an-in header { padding-block: 4px 0; } body:has(#reply p:empty) .an-chat.slot { height: calc(var(--frame) + 62px); margin-bottom: -62px; } .an-in form { margin-bottom: 8px; } }
+@media (max-width: 859px) {
+  .an-in small { display: none; } .an-in header { padding: 3px 4px 0; } .an-log { padding: 3px 15px 10px; } .an-in form { margin: 0 9px 8px; } .an-in header > button:first-child { min-height: 36px; }
+  body:has(#reply p:empty) .an-chat.slot { height: calc(var(--frame) + 58px); margin-bottom: -58px; }
+  .an-acts button { width: 40px; height: 36px; } .an-acts .an-chip { min-height: 38px; } .an-acts { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .an-think.on span { animation: none; color: #6e6e7a; } }

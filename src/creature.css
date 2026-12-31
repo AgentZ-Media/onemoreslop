@@ -1,0 +1,64 @@
+/* prefix cx-. Kai: one photographed thumb, cut into pieces, wearing everybody else's parts. All lengths are shares of his height (cqh).
+   He moves like a cutout under a camera: few frames, no easing. */
+.cx { position: relative; height: 100%; aspect-ratio: 789 / 900; margin-inline: auto; container-type: size; flex: none; cursor: pointer; user-select: none; -webkit-user-select: none; --t: .3s steps(5); --in: 4%;
+  --lean: 0deg; --low: 0; --a1: -12deg; --h1: 12deg; --f1: 1; --a2: -12deg; --h2: 12deg; --f2: 1; --b1: 0deg; --y1: 0; --b2: 0deg; --y2: 0; --up: .16; --down: 0; --iris: 1; --tongue: 0; --blush: 0; --nose: 0deg; }
+.cx * { box-sizing: border-box; }
+.cx-all, .cx-body, .cx-breath, .cx-side, .cx-arm, .cx-skin { position: absolute; inset: 0; }
+.cx-skin { background: url(/cut/kai.webp) 0 0 / 100% 100%; pointer-events: none; }
+.cx-trunk { z-index: 2; clip-path: polygon(26.300% -1%, 73% -1%, 73% 55%, 70.900% 57%, 70.900% 71%, 73% 75%, 73% 90%, 65.300% 90%, 64.700% 89.200%, 57.400% 90.200%, 50% 90.500%, 42.500% 90.200%, 35.200% 89.200%, 34.600% 90%, 26% 90%, 26% 75%, 29.100% 71%, 29.100% 57%, 26.300% 55%); }
+.cx-foot { transform-origin: 38% 99%; clip-path: polygon(35.400% 87%, 48% 87%, 48% 101%, 26% 101%, 26% 93%); } .cx-foot.cx-r { transform-origin: 62% 99%; clip-path: polygon(52% 87%, 64.300% 87%, 74% 93%, 74% 101%, 52% 101%); }
+.cx-floor { position: absolute; left: 24%; right: 25%; bottom: -1.500%; height: 5%; border-radius: 50%; background: radial-gradient(closest-side, #17131a59, transparent); }
+.cx-body { transform-origin: 50% 90%; transform: translateY(calc(var(--low) * 1cqh)) rotate(var(--lean)); transition: transform var(--t); }
+.cx-breath { transform-origin: 50% 90%; animation: cx-breathe 2.600s steps(7) infinite; } @keyframes cx-breathe { 50% { transform: scale(1.022, .978) } }
+
+.cx-side { z-index: 1; pointer-events: none; } .cx-side.cx-r { transform: scaleX(-1); }
+.cx-arm { transform-origin: 29% 65%; transition: transform var(--t); transform: translateX(var(--in)) scaleX(var(--f1)) rotate(var(--a1)); } .cx-r .cx-arm { transform: translateX(var(--in)) scaleX(var(--f2)) rotate(var(--a2)); }
+.cx-fore { clip-path: polygon(6.300% 65.600%, 12.800% 57.700%, 16.600% 57.700%, 25% 56.800%, 27.500% 59%, 28.600% 62%, 28.600% 68%, 27.500% 70%, 25% 72%, 14.700% 74.100%, 6.300% 67.900%); -webkit-mask: linear-gradient(90deg, #000 24.500%, transparent 28.300%); mask: linear-gradient(90deg, #000 24.500%, transparent 28.300%); }
+.cx-hand { clip-path: polygon(-1% 42.900%, 16% 42.900%, 16% 58.200%, 7.600% 67.300%, -1% 67.300%); transform-origin: 11.300% 62.800%; transform: rotate(var(--h1)); transition: transform var(--t); } .cx-r .cx-hand { transform: rotate(var(--h2)); }
+.cx-hand, .cx-fore { pointer-events: auto; }
+
+.cx-ear, .cx-eye, .cx-brow, .cx-nose, .cx-mouth, .cx-tongue, .cx-cheek, .cx-sweat, .cx-tear { position: absolute; }
+.cx-ear { z-index: 1; left: 15.500cqh; top: 14cqh; width: 12cqh; height: 19.500cqh; background: url(/cut/ear.webp) 0 0 / 100% 100%; transform-origin: 90% 50%; transform: rotate(-9deg); filter: saturate(.85); } .cx-ear.cx-r { left: 60.200cqh; top: 15cqh; width: 11cqh; height: 18cqh; transform: scaleX(-1) rotate(-9deg); transform-origin: 50% 50%; }
+.cx-eye { z-index: 4; border-radius: 50%; box-shadow: 0 .5cqh 1.300cqh #4a1210a6, 0 0 0 .45cqh #a9574a; }
+.cx-e1 { left: 23.500cqh; top: 9cqh; width: 21cqh; height: 21cqh; } .cx-e2 { left: 45.800cqh; top: 11.500cqh; width: 16cqh; height: 16cqh; }
+.cx-ball { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #d9d2d2 url(/cut/eye.webp) 50% / 330% no-repeat; background: radial-gradient(#ece6e6 30%, #cfc4c4); }
+.cx-ball::before { content: ""; position: absolute; inset: -4%; background: url(/cut/eye.webp) 50% / 100% 100%; transform: translate(calc(var(--lx, 0) * 23%), calc(var(--ly, 0) * 23%)) scale(var(--iris)); transition: transform .12s steps(2); -webkit-mask: radial-gradient(closest-side, #000 72%, transparent 96%); mask: radial-gradient(closest-side, #000 72%, transparent 96%); }
+.cx-ball::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 2.200cqh .3cqh #4b1a1a99, inset 0 1.300cqh 1.500cqh #2b0a0a66; }
+.cx-lid { position: absolute; z-index: 2; inset: -2%; background: url(/cut/kai.webp) 50% 22% / 330% auto; transition: transform .09s steps(2); border-radius: 0 0 50% 50% / 0 0 26% 26%; border-bottom: .7cqh solid #6b2a22; transform: translateY(calc(-101% + 100% * var(--up))); }
+.cx-low { border-radius: 50% 50% 0 0 / 24% 24% 0 0; border: 0; border-top: .45cqh solid #a9574a; transform: translateY(calc(101% - 100% * var(--down))); }
+.cx-shut .cx-lid:not(.cx-low) { transform: translateY(-32%); } .cx-shut .cx-low { transform: translateY(67%); }
+.cx-brow { z-index: 5; width: 5cqh; height: 15cqh; background: url(/cut/finger-a.webp) 0 0 / 100% 100%; filter: drop-shadow(0 .4cqh .4cqh #4a121073); transition: transform var(--t); }
+.cx-b1 { left: 30.500cqh; top: -2cqh; transform: translateY(calc(var(--y1) * 1cqh)) rotate(calc(-84deg + var(--b1))); } .cx-b2 { left: 52cqh; top: 1.500cqh; width: 4.300cqh; height: 13cqh; background-image: url(/cut/finger-b.webp); transform: translateY(calc(var(--y2) * 1cqh)) rotate(calc(84deg - var(--b2))); }
+.cx-nose { z-index: 6; left: 37cqh; top: 20cqh; width: 15cqh; height: 16.500cqh; background: url(/cut/nose.webp) 0 0 / 100% 100%; filter: drop-shadow(0 .5cqh .6cqh #4a12108c); transform-origin: 50% 10%; transform: rotate(var(--nose)); transition: transform var(--t); }
+.cx-mouth { z-index: 5; left: 29cqh; top: 31.500cqh; width: 29.500cqh; height: 29.500cqh; background: url(/cut/mouth.webp) 0 0 / 200% 200%; filter: drop-shadow(0 .5cqh .5cqh #4a121066); transition: transform var(--t); }
+.cx-mouth[data-m="1"] { background-position: 100% 0; } .cx-mouth[data-m="2"] { background-position: 0 100%; } .cx-mouth[data-m="3"] { background-position: 100% 100%; }
+.cx-tongue { z-index: 6; left: 46cqh; top: 45.600cqh; width: 6.500cqh; height: 11cqh; overflow: hidden; transform-origin: 50% 0; transform: rotate(-10deg) scaleY(var(--tongue)); transition: transform var(--t); } .cx-tongue::before { content: ""; position: absolute; inset: 0; background: url(/cut/tongue.webp) 50% 0 / 100% auto; rotate: 180deg; }
+.cx-cheek { z-index: 3; left: 22.500cqh; top: 28cqh; width: 14cqh; height: 11cqh; border-radius: 50%; background: radial-gradient(closest-side, #ff2f5eb3, transparent); opacity: var(--blush); transition: opacity .4s steps(4); } .cx-cheek.cx-r { left: 51.500cqh; }
+.cx-sweat, .cx-tear { z-index: 7; display: none; width: 3.200cqh; height: 4.800cqh; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 30'%3E%3Cpath d='M10 1C13 9 19 14 19 20a9 9 0 0 1-18 0C1 14 7 9 10 1z' fill='%2389c9ee' stroke='%23467f9f' stroke-width='1.200'/%3E%3Cpath d='M5 20c0 3 2 5 4 5.500' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 100%; animation: cx-drip 1.100s steps(9) infinite; }
+.cx-sweat { left: 25cqh; top: 5cqh; } .cx-sweat.cx-r { left: 60cqh; top: 6cqh; animation-delay: -.6s; } .cx-tear { left: 27cqh; top: 27cqh; animation-duration: 1.700s; } .cx-tear.cx-r { left: 56cqh; top: 26cqh; animation-delay: -.9s; }
+@keyframes cx-drip { 0% { transform: scale(.2); opacity: 1 } 25% { transform: none } 85% { opacity: 1 } to { transform: translateY(24cqh); opacity: 0 } }
+
+/* ------------------------------------------------ moods: every one is another silhouette */
+.cx[data-mood="happy"] { --a1: 42deg; --h1: -14deg; --a2: 42deg; --h2: -14deg; --y1: -2.500; --y2: -3; --b1: -10deg; --b2: -10deg; --up: 0; --down: .22; --blush: .5; }
+.cx[data-mood="happy"] .cx-all { animation: cx-hop .62s steps(6) infinite; } @keyframes cx-hop { 0%, 100% { transform: none } 12% { transform: scale(1.050, .94) } 50% { transform: translateY(-4cqh) scale(.98, 1.030) } }
+.cx[data-mood="happy"] .cx-ear { animation: cx-flap .31s steps(3) infinite alternate; } @keyframes cx-flap { to { rotate: -9deg } }
+.cx[data-mood="think"] { --lean: -4deg; --f2: -1; --a2: 2deg; --h2: -8deg; --a1: -44deg; --h1: 20deg; --y1: 2; --b1: 14deg; --y2: -3.500; --b2: 20deg; --up: .34; --nose: 7deg; }
+.cx[data-mood="think"] .cx-side.cx-r { z-index: 8; } .cx[data-mood="think"] .cx-r .cx-hand { animation: cx-tap .9s steps(3) infinite alternate; } @keyframes cx-tap { to { rotate: 9deg } }
+.cx[data-mood="think"] .cx-mouth { transform: translate(-3cqh, 0) scale(.72, .8) rotate(-8deg); } .cx[data-mood="think"] .cx-foot.cx-r { animation: cx-toes .45s steps(2) infinite alternate; } @keyframes cx-toes { to { transform: rotate(-7deg) translateY(-1cqh) } }
+.cx[data-mood="work"] { --in: 6%; --lean: 3deg; --low: 1; --f1: -1; --f2: -1; --a1: -44deg; --a2: -44deg; --h1: 30deg; --h2: 30deg; --y1: 2; --y2: 2; --b1: 19deg; --b2: 19deg; --up: .3; --down: .1; --tongue: 1; --blush: .35; }
+.cx[data-mood="work"] .cx-side { z-index: 8; } .cx[data-mood="work"] .cx-side > .cx-arm { animation: cx-hammer .3s steps(3) infinite alternate; } .cx[data-mood="work"] .cx-side.cx-r > .cx-arm { animation-delay: -.3s; } @keyframes cx-hammer { from { translate: 0 -3cqh } to { translate: 0 2cqh } }
+.cx[data-mood="work"] .cx-sweat { display: block; } .cx[data-mood="work"] .cx-breath { animation-duration: .6s; }
+.cx[data-mood="sad"] { --in: 6%; --lean: 5deg; --low: 1.500; --a1: -66deg; --h1: -58deg; --a2: -58deg; --h2: -66deg; --y1: -1; --b1: -30deg; --y2: -1; --b2: -30deg; --up: .46; --nose: -4deg; }
+.cx[data-mood="sad"] .cx-breath { animation: cx-sob 2.200s steps(9) infinite; } @keyframes cx-sob { 0%, 55%, 100% { transform: scale(1.040, .94) } 65%, 80% { transform: scale(1.010, .985) } 72% { transform: scale(1.040, .95) } }
+.cx[data-mood="sad"]:not(.cx-talk) .cx-mouth { transform: scale(.8, -.9); } .cx[data-mood="sad"] .cx-tear { display: block; } .cx[data-mood="sad"] .cx-ear { rotate: -16deg; } .cx[data-mood="sad"] .cx-ear.cx-r { rotate: 16deg; }
+.cx[data-mood="love"] { --in: 6%; --f1: -1; --f2: -1; --a1: -30deg; --a2: -42deg; --h1: 16deg; --h2: 22deg; --y1: -3; --y2: -3.500; --b1: -24deg; --b2: -24deg; --up: .2; --iris: 1.300; --blush: 1; }
+.cx[data-mood="love"] .cx-side { z-index: 8; } .cx[data-mood="love"] .cx-all { transform-origin: 50% 100%; animation: cx-sway 1.900s steps(9) infinite alternate; } @keyframes cx-sway { from { transform: rotate(-4deg) } to { transform: rotate(4deg) } }
+.cx[data-mood="love"]:not(.cx-talk) .cx-mouth { background: url(/cut/pout.webp) 50% / 74% auto no-repeat; } .cx[data-mood="love"] .cx-ball::before { animation: cx-beat .9s steps(4) infinite; } @keyframes cx-beat { 20% { scale: 1.100 } 40% { scale: 1 } }
+.cx-heart { position: absolute; z-index: 9; width: 8cqh; color: var(--heart); animation: cx-rise 1.600s steps(12) forwards; pointer-events: none; } .cx-heart svg { width: 100%; } @keyframes cx-rise { from { transform: scale(.2) } 20% { transform: scale(1.100) } 75% { opacity: 1 } to { transform: translate(var(--x), -34cqh) scale(.8) rotate(var(--r)); opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .cx, .cx * { animation: none !important; } .cx-heart { display: none; } }
+
+/* ------------------------------------------------ what he says is cut out of paper with scissors */
+.cx-say { position: fixed; z-index: 58; left: 0; top: 0; width: max-content; padding: .9em 1.350em 1em; color: #17131a; font: 650 1rem/1.270 var(--text); text-wrap: balance; pointer-events: none; animation: cx-paste .2s steps(3); } @keyframes cx-paste { from { scale: .5; rotate: -9deg } }
+.cx-say svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 1px 1px #17131a66) drop-shadow(0 5px 9px #17131a40); } .cx-say path { fill: #fff; } .cx-say p { position: relative; margin: 0; }
+.cx-say p span { opacity: 0; } .cx-say p span.cx-on { opacity: 1; animation: cx-word .14s steps(3); } @keyframes cx-word { from { transform: scale(1.220) } } .cx-say p span { display: inline-block; white-space: pre; }
+.cx-say.cx-off { scale: .6; opacity: 0; transition: .14s steps(3); }

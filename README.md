@@ -1,44 +1,47 @@
 # One More Slop
 
-A bilingual browser clicker about filling the internet with AI-generated posts. Start with one prompt, spend likes on upgrades, and try to find the Generate button as your feed takes over. A full first round takes roughly 31–38 minutes of active play in the pacing simulations. With decisions and estimated reading time, the 1–2 taps per second scenarios run about 38–43 minutes.
+One button, one AI, 8.3 billion people online. Press it and see how many are left. A bilingual (German and English) browser game about AI slop: **[onemoreslop.com](https://onemoreslop.com)**
 
-![One More Slop](public/share.png)
+![One More Slop](public/share.jpg)
+
+You order pictures, pictures bring likes, likes buy more fingers. Every upgrade drives another group of people off the internet. Somewhere along the way an assistant called Kai moves in, and then he starts building websites. Four endings, about 20 to 30 minutes, no account.
 
 ## Run locally
 
-Use Node.js 24 and npm. No API keys, database or accounts are needed.
+Node.js 24 and npm. No API keys, no database, no framework: TypeScript, CSS and Vite.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-- `npm test` runs the deterministic gameplay, save validation and pacing tests.
-- `npm run build` type-checks and produces the static site in `dist/`.
-- `npm run preview` serves the production build locally.
-- `npm run test:ui` checks the production build in headless Chrome with touch emulation and twelve viewport sizes. It uses an installed Chrome. To test WebKit, run `npx playwright-core install webkit` and `npm run test:ui -- --webkit`.
-- `npm run art` rebuilds the pixel art, favicon and social preview from `scripts/art.mjs`.
+- `npm run build` type-checks and writes the static site to `dist/`, with `/de/` and `/en/` as pages of their own.
+- `npm test` plays the first act like an impatient person, in an installed headless Chrome while the dev server runs. Options: `-- --mobile`, `--shots=folder`, `--at=nudel --film=0.5`.
+- The dev server accepts `?s=4` (speed), `?l=1000` (likes), `?at=<upgrade>`, `?at=tip`, `?at=act2`, `?end=gut|viel|kai|weg` and `?lang=en`.
 
-The development server has isolated test links. Append `?demo=musik`, `?demo=gesichtsbuch`, `?demo=shrimp`, `?demo=business`, `?demo=video`, `?demo=bot`, `?demo=finale` or `?demo=1` through `?demo=5` to a language URL. These runs do not read or change your saved game. Production builds omit the shortcuts.
+## Where things are
 
-## Game and content
+| | |
+|---|---|
+| `src/data.ts` | Pictures, upgrades, prices, spoken lines |
+| `src/main.ts` | The machine: button, pictures, shop |
+| `src/shows.ts` | What happens when something is bought |
+| `src/crowd.ts` | The people. All of them |
+| `src/feed.ts`, `comment.ts`, `chats.ts`, `people.ts` | Three platforms, their comments, and gravity |
+| `src/answers.ts` | The chatbot |
+| `src/pile.ts`, `noodles.ts` | Everything that can be thrown or pulled |
+| `src/kai.ts`, `creature.ts` | Kai |
+| `src/act2.ts`, `agent.ts`, `sites.ts`, `tree.ts` | The second act |
+| `src/ends.ts`, `poster.ts` | The endings and the picture to share |
 
-The economy and versioned save format are in `src/engine.ts`. Hidden tabs and open dialogs pause the simulation. The start screen lets players choose a local save (default) or a memory-only run. A local run saves on the first generation, on key actions, periodically, and when leaving the page. Turning saving off removes the entry. No prompt text is included in saves. The prompt matches prepared images in the current era locally. It never calls a model.
+Texts sit next to the code that uses them, as `tr('Deutsch', 'English')`.
 
-The root URL chooses a supported browser language, falling back to English. `/de/` and `/en/` are explicit, indexable entries. UI copy lives in `src/i18n.ts`, image descriptions in `src/captions.ts`, upgrade copy in `src/engine.ts`, and the late-game cards in `src/takeover.ts`. For another locale, extend these dictionaries, the metadata in `vite.config.mjs`, language links and sitemap, and supply localized legal pages.
+Pictures, voices and sounds were generated beforehand and are part of the repository. The scripts in `scripts/` recreate them and cost credits. Nothing is generated while playing. No input leaves the browser, and the save stays in its local storage.
 
-The 57 scheduled encounters in `src/agenda.ts` include the missing cat arc, verification puzzles, business posts, short videos, a music release, and fictional engagement bait. The inbox replays encounters without repeating the reward. Holding the button generates up to two taps per second and stops at interruptions. A deliberate final tap is required. `src/stories.ts` contains messages and questions, `src/reactions.ts` the follow-up prompts and reactions.
+## Hosting
 
-Speech is a separate choice. Add an event set to `public/audio/<language>/` and register its directory in `src/sound.ts`. Both current interfaces use the German recording, with subtitles in the selected language. Photos, audio and video are requested only as they appear.
+Static files on Cloudflare Workers, see `wrangler.jsonc`. `npm run deploy` builds and publishes.
 
-## Static hosting
+## Licenses
 
-Build with `npm ci && npm run build`. Serve only `dist/` as Cloudflare static assets with directory index pages, the included 404 page and `_headers`. Preserve the language-specific HTML rather than rewriting all URLs to the root. No Worker code or runtime secrets are needed.
-
-Before a public launch, confirm the operator details, any applicable identification numbers, the processing agreement, retention and cookie settings. Leave analytics, third-party scripts and automatic email obfuscation disabled. Test the live headers, social preview, inline video, audio, downloads and sharing on real iOS and Android devices inside the target social apps.
-
-## Licenses and credits
-
-The source code is MIT licensed. The pre-generated media and the AgentZ Media and One More Slop branding are outside the software license. The simulated feed uses original AI-generated stills, Muse Video clips with fictional characters, German Inworld speech and the original vocal track “Lord of the Fjord” generated using ElevenLabs Music v2 through Higgsfield. The short-form edit includes burned-in English lyrics. No live generation runs during play.
-
-DM Sans and Jersey 10 are bundled locally under the SIL Open Font License. See the [DM Sans notice](public/fonts/dm-sans-license.txt) and [Jersey 10 notice](public/fonts/jersey-10-license.txt).
+The code is MIT licensed. Generated media and the AgentZ Media and One More Slop branding are not covered by it. The fonts Bagel Fat One, Schibsted Grotesk, Bricolage Grotesque, JetBrains Mono and Grand Hotel are bundled under the SIL Open Font License, see `public/fonts/`.

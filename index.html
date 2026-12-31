@@ -1,104 +1,64 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <meta name="referrer" content="no-referrer">
-  <title>One More Slop – AI Slop Clicker Game</title>
-  <meta name="description" content="Generate absurd AI posts, earn likes and take over the internet in five eras of AI slop. A free browser clicker with a real ending. No account needed.">
+  <title>One More Slop – Das KI-Slop-Spiel</title>
+  <meta name="description" content="Ein Knopf, eine KI, 8,3 Milliarden Menschen. Kostenloses Browserspiel über das Internet, solange es noch da ist. Vier Enden, ohne Anmeldung.">
   <link rel="canonical" href="https://onemoreslop.com/">
   <link rel="alternate" hreflang="de" href="https://onemoreslop.com/de/">
   <link rel="alternate" hreflang="en" href="https://onemoreslop.com/en/">
   <link rel="alternate" hreflang="x-default" href="https://onemoreslop.com/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/brand/icon.png">
   <link rel="apple-touch-icon" href="/apple.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="One More Slop">
-  <meta property="og:title" content="One More Slop – AI Slop Clicker Game">
-  <meta property="og:description" content="Generate absurd AI posts, earn likes and take over the internet in five eras of AI slop. A free browser clicker with a real ending. No account needed.">
+  <meta property="og:title" content="One More Slop – Das KI-Slop-Spiel">
+  <meta property="og:description" content="Ein Knopf, eine KI, 8,3 Milliarden Menschen. Kostenloses Browserspiel über das Internet, solange es noch da ist. Vier Enden, ohne Anmeldung.">
   <meta property="og:url" content="https://onemoreslop.com/">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://onemoreslop.com/share.png">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:image" content="https://onemoreslop.com/share.jpg">
   <meta property="og:image:alt" content="One More Slop">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://onemoreslop.com/share.png">
-  <link rel="stylesheet" href="/src/style.css">
+  <meta name="twitter:image" content="https://onemoreslop.com/share.jpg">
+  <link rel="preload" as="image" href="/cut/mouth.webp">
+  <link rel="preload" as="image" href="/brand/hand.webp">
   <script type="module" src="/src/main.ts"></script>
 </head>
 <body>
-  <div id="canvas" aria-hidden="true"></div>
-  <header>
-    <div id="brand"><img width="148" height="81" src="/logo.png" alt="One More Slop"></div>
-    <div id="status">
-      <div id="chapter"><span id="phase"></span><span id="percent"></span></div>
-      <div class="track" role="progressbar" aria-labelledby="phase" aria-valuemin="0" aria-valuemax="100"><div></div></div>
-    </div>
-    <nav>
-      <button id="language"><span data-icon="globe"></span><span id="lang-code">EN</span></button>
-      <button id="sound"></button>
-      <button id="settings"><span data-icon="gear"></span></button>
-    </nav>
-  </header>
+  <div id="ground" aria-hidden="true"></div>
+  <canvas id="pile" aria-hidden="true"></canvas>
+  <div id="deko" aria-hidden="true"></div>
+  <canvas id="noodles" aria-hidden="true"></canvas>
+
+  <header id="strip"><i></i><span class="share"></span><span class="people"><b></b> <em></em></span><button id="ton" aria-label="Ton an oder aus" data-en="Sound on or off"><img alt="" src="/cut/ear.webp"></button></header>
+
   <main>
-    <aside id="wall" class="wing" hidden>
-      <div class="section-title"><h2 id="wall-title"></h2><button class="close-panel" data-icon="close"></button></div>
-      <div id="history"></div>
-      <div id="feed"></div>
-    </aside>
-    <section id="generator">
-      <h1><img id="logo" src="/logo.png" width="148" height="81" alt="One More Slop"></h1>
-      <article id="output" hidden>
-        <div id="frame">
-          <div id="media"></div>
-          <div id="effect"></div>
-          <div id="veil"><span data-icon="stars"></span></div>
-          <div id="signature"></div>
-        </div>
-        <div id="metrics">
-          <div class="balance"><span data-icon="heart"></span><strong id="likes"></strong><small id="rate"></small><b id="gain"></b></div>
-          <div id="people"><i></i><span id="people-label"></span><span id="humans"></span></div>
-        </div>
-        <button id="reaction"></button>
-      </article>
-      <div id="controls">
-        <form autocomplete="off">
-          <textarea id="prompt" rows="2" spellcheck="false" autocomplete="off" autocorrect="off" enterkeyhint="go" maxlength="96" aria-label="Prompt">Take a photo of a cat for me.</textarea>
-          <div class="tools">
-            <button type="button" id="dice"><span data-icon="dice"></span></button>
-            <button type="button" id="mode"></button>
-            <span id="batch"></span>
-            <button id="generate" type="submit"><span id="digits" aria-hidden="true"></span><span data-icon="stars"></span><span id="action">Generate</span><small id="yield"></small></button>
-          </div>
-        </form>
-        <div id="under">
-          <button id="wall-toggle" hidden></button>
-          <button id="messages" hidden></button>
-          <button id="shop-toggle" hidden></button>
-          <button id="result-link" hidden></button>
-        </div>
-      </div>
+    <aside id="apps"><nav id="dock" aria-label="Plattformen" data-en="Platforms"></nav><div id="wins"></div></aside>
+
+    <section id="machine">
+      <div class="likes"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 9 2.2c0 6.2-9 11.7-9 11.7z"/></svg><b>0</b></div>
+      <h1 data-en="What would you like to create?">Was möchtest du erstellen?</h1>
+      <div id="stage"></div>
+      <div id="reply" role="status"><i class="mouth"></i><p></p></div>
+      <label id="field"><textarea rows="1" maxlength="140" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Was soll die KI machen?" data-en="What should the AI make?"></textarea></label>
+      <div id="knob"><div class="fingers"></div><button><i></i><span data-en="Generate">Generieren</span></button><img class="presser" alt="" src="/cut/arm.webp"></div>
+      <p id="hint"></p>
     </section>
-    <aside id="shop" class="wing" hidden>
-      <div class="section-title"><h2>Upgrades</h2><button id="close-shop" class="close-panel" data-icon="close"></button></div>
-      <div id="items"></div>
-      <div id="upcoming"></div>
-    </aside>
+
+    <aside id="shop" aria-label="Angebote" data-en="Offers"><h2 data-en="Offers <small>While the internet lasts</small>">Angebote <small>Nur solange das Internet reicht</small></h2></aside>
   </main>
-  <button id="scrim" tabindex="-1" hidden></button>
-  <div id="takeover"></div>
-  <div id="clutter"></div>
-  <div id="toast" role="status"></div>
-  <div id="wipe" hidden></div>
-  <div id="alone" hidden></div>
-  <footer>
-    <a href="https://github.com/AgentZ-Media/onemoreslop" target="_blank" rel="noopener noreferrer"><span data-icon="github"></span>Open Source</a>
-    <a id="legal" target="_blank" rel="noopener" href="/en/impressum/">Legal notice</a>
-    <a id="privacy" target="_blank" rel="noopener" href="/en/datenschutz/">Privacy</a>
-  </footer>
-  <dialog aria-labelledby="modal-heading"></dialog>
-  <noscript>Enable JavaScript to play. Bitte aktiviere JavaScript zum Spielen.</noscript>
+  <canvas id="air" aria-hidden="true"></canvas>
+  <div id="chats"></div>
+  <div id="toast" aria-hidden="true"></div>
+  <div id="pop"></div>
+  <div id="show" aria-hidden="true"></div>
+  <div id="fx" aria-hidden="true"></div>
+  <noscript>Bitte aktiviere JavaScript zum Spielen. Please enable JavaScript to play. <a href="/impressum/">Impressum</a> <a href="/datenschutz/">Datenschutz</a></noscript>
 </body>
 </html>

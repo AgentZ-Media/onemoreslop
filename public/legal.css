@@ -1,7 +1,7 @@
 :root {
-  --paper: #fffdf7;
-  --ink: #231d38;
-  --lime: #d7c3ff;
+  --paper: #fffaf6;
+  --ink: #17131a;
+  --lime: #ffc9b8;
   color: var(--ink);
   background: var(--paper);
   font: 106.25%/1.65 system-ui, sans-serif;

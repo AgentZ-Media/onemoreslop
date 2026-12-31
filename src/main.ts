@@ -1,1335 +1,692 @@
-import {
-  buy,
-  createGame,
-  dismiss,
-  finished,
-  generate,
-  perClick,
-  perSecond,
-  phase,
-  phaseProgress,
-  progress,
-  restart,
-  restore,
-  serialize,
-  tick,
-  upgrades,
-  humans,
-  bonus,
-  readyForFinal,
-  nextUnlock,
-} from './engine'
-import { detectLanguage, languages, locales } from './i18n'
-import { copy } from './extra'
-import { icon } from './icons'
-import { blip, speak, stopVoice, unlock } from './sound'
-import { takeover } from './takeover'
-import { agenda, deals, type Beat } from './agenda'
-import { scenes } from './stories'
-import {
-  pic,
-  movie,
-  question,
-  alt,
-  promptFor,
-  sample,
-  match,
-  comment,
-  avatar,
-  card,
-  type Post,
-} from './content'
-import './eras.css'
+import '@fontsource/bagel-fat-one/latin-400.css'
+import '@fontsource-variable/schibsted-grotesk/wght.css'
+import '@fontsource/grand-hotel/latin-400.css'
+import './style.css'
+import './clones.css'
+import './brand.css'
+import './brand'
+import { ask, done as answered, held, infoFor, isQuestion, open as chatWindow, own as replyTo, seconds as writes, snippet, stream, worth, type Ask } from './answers'
+import { buy, done, nope, press, ready, release, speak, tap, thud, toggle, toss, unlock } from './audio'
+import { flinch, live } from './body'
+import { shake, step as chat } from './chats'
+import { eras, exits, first, spoken, ups, voice, type Line, type Pic, type Up } from './data'
+import type { EndId } from './act2'
+import { intro, people } from './crowd'
+import { bought, direct, viral } from './events'
+import { publish, rotate } from './feed'
+import { infoOf } from './facts'
+import { assistant } from './kai'
+import { premiere } from './look'
+import { $, any, bump, dev, everybody, fmt, game, gift, has, html, icon, load, next, own, phone, rnd, endAt, save, saved, speed, startAt, wait } from './kit'
+import { lang, tr } from './lang'
+import { hangNoodles, install, noodles, perform, pile, saidEarly } from './shows'
 
-const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!
-const input = $<HTMLTextAreaElement>('#prompt'),
-  dialog = $<HTMLDialogElement>('dialog')
-const body = document.body,
-  storeKey = 'onemoreslop:v1'
-let game = createGame(),
-  lang = detectLanguage(location.pathname, navigator.languages),
-  t = locales[lang],
-  c = copy[lang]
-const options = {
-  sound: true,
-  voice: true,
-  motion: matchMedia('(prefers-reduced-motion: reduce)').matches,
-  save: true,
+// One page, one button. Press, get a picture, get likes, buy something that makes it worse.
+document.documentElement.style.setProperty('--burst', `polygon(${Array.from({ length: 36 }, (_, i) => {
+  const r = i % 2 ? 41 : 50
+  const a = (i / 36) * Math.PI * 2
+  return `${(50 + r * Math.cos(a)).toFixed(1)}% ${(50 + r * Math.sin(a)).toFixed(1)}%`
+}).join()})`)
+game.likes = dev('l')
+const seconds = () => (has('bots') ? 0.42 : has('auto') ? 1.1 : has('schnell') ? 1.6 : 3.2)
+
+// ---------------------------------------------------------------- what comes next
+/** Hands out the pictures of an era in order, newest era most often. */
+type Era = keyof typeof eras
+const at: Record<string, number> = {}
+function fromEra(id: Era) {
+  const list = eras[id]
+  at[id] = (at[id] ?? -1) + 1
+  return list[at[id] % list.length]
 }
-type Option = keyof typeof options
-let choices: Record<string, number> = {},
-  offers: string[] = [],
-  cursor = 0,
-  matches = 0,
-  remainingBoost = 0
-
-// Developer shortcuts are excluded from production. They never read or write a real run.
-const demo = import.meta.env.DEV ? new URLSearchParams(location.search).get('demo') : null
-let demoEvent: Beat | undefined
-if (import.meta.env.DEV && demo) {
-  const keys: Record<string, string> = {
-    musik: '3-release-0',
-    gesichtsbuch: '4-viral-0',
-    shrimp: '4-viral-5',
-    business: '4-network-0',
-    video: '3-short-0',
-    bot: '5-proof-0',
+let fresh: Era[] = []
+function nextPic(): Pic {
+  const now = fresh.shift()
+  if (now) return fromEra(now)
+  const open: Era[] = ['augen']
+  if (has('finger1')) open.push('finger')
+  if (has('nudel')) open.push('nudel')
+  if (has('kram')) open.push('kram')
+  if (has('garnele')) open.push('garnele')
+  if (has('futter')) return fromEra('brei')
+  return fromEra(Math.random() < 0.66 ? open.at(-1)! : any(open.slice(-4)))
+}
+type Job = { pics: Pic[]; ask?: Ask; star?: boolean }
+let rounds = 0
+let lastStar = 0
+let stars = 0
+/** The newest era gets its premiere right away, afterwards one follows now and then. */
+let due = false
+const shownBig = new Set<string>()
+const stem = (p: Pic) => p.src.replace(/^.*\/|\.\w+$/g, '')
+function starPic() {
+  const owned: Era[] = ['augen', ...(['finger', 'hand', 'nudel', 'kram', 'garnele'] as const).filter((e) => has(e === 'finger' ? 'finger1' : e === 'hand' ? 'finger3' : e))]
+  for (const e of owned.reverse()) {
+    const p = eras[e].find((x) => spoken.includes(stem(x)) && !shownBig.has(x.src))
+    if (p) return p
   }
-  demoEvent = agenda.find((b) => b.key === keys[demo])
-  const stage = demoEvent?.era ?? Number(demo)
-  const target =
-    demo === 'finale' ? 1 : stage >= 1 && stage <= 5 ? (stage - 1 + (demoEvent?.at ?? 0.12)) / 5 : 0
-  for (let second = 0; second < 5000 && progress(game) < target; second++) {
-    generate(game)
-    tick(game, 1)
-    if (second % 6 === 0) {
-      const item = upgrades(game)
-        .filter((u) => u.affordable)
-        .sort((a, b) => a.cost - b.cost)[0]
-      if (item) buy(game, item.id)
+}
+function plan(): Job {
+  rounds++
+  if (rounds === 1) return { pics: [first], star: true }
+  const t = performance.now()
+  if (!has('bots') && has('finger1') && !game.busy && (due || t - lastStar > 38_000 / speed)) {
+    const p = starPic()
+    if (p) {
+      due = false
+      lastStar = t
+      shownBig.add(p.src)
+      return { pics: [p], star: true }
     }
   }
-  options.save = false
-  cursor = phase(game) === 3 ? 1 : 10
-  offers = agenda.filter((b) => (b.era - 1 + b.at) / 5 <= progress(game)).map((b) => b.key)
-} else
-  try {
-    const saved = JSON.parse(localStorage.getItem(storeKey) ?? 'null')
-    if (saved?.options?.save === true) {
-      game = restore(saved.state)
-      for (const key of Object.keys(options) as Option[])
-        if (typeof saved.options[key] === 'boolean') options[key] = saved.options[key]
-      for (const b of agenda) {
-        if (Number.isSafeInteger(saved.choices?.[b.key])) choices[b.key] = saved.choices[b.key]
-        if (Array.isArray(saved.offers) && saved.offers.includes(b.key)) offers.push(b.key)
-      }
-      if (Number.isSafeInteger(saved.cursor) && saved.cursor >= 0 && saved.cursor < 1e8) cursor = saved.cursor
-      if (Number.isSafeInteger(saved.matches)) matches = saved.matches
-      if (Number.isSafeInteger(saved.boost)) remainingBoost = Math.min(8, Math.max(0, saved.boost))
-    }
-  } catch {}
-let era = phase(game),
-  ended = finished(game),
-  changing = false,
-  loading = false,
-  custom = false
-let front: Post | undefined =
-  game.total && !ended ? sample(era, Math.max(0, cursor - 1), game.clicks) : undefined
-let historyPosts: Post[] = [],
-  socialPosts: Post[] = []
-let reactionIndex = 0,
-  lastReaction = 0
-let lastWall = game.seconds,
-  lastBatch = 0,
-  lastNotice = game.seconds,
-  lastBooth = game.seconds
-let lastClutter = game.seconds,
-  lastHelp = game.seconds,
-  lastInput = game.seconds,
-  lockUntil = 0
-let finalAt = -1,
-  burst = 0,
-  toastTimer = 0,
-  burstTimer = 0,
-  frameTimer = 0,
-  phaseTimer = 0
-let shopKey = '',
-  lastCount = 0,
-  layer = -1,
-  opened = '',
-  autoSeq = 0
-let number = new Intl.NumberFormat(lang, { notation: 'compact', maximumFractionDigits: 1 })
-const fmt = (n: number) => (n < 10000 ? n.toLocaleString(lang) : number.format(n))
-const pair = (de: string, en: string) => (lang === 'de' ? de : en)
-const label = (s: string, text: string) => {
-  $(s).title = text
-  $(s).setAttribute('aria-label', text)
-}
-const hide = (s: string, value: boolean) => {
-  $(s).hidden = value
-}
-const write = (s: string, text: string) => {
-  const el = $(s)
-  if (el.textContent !== text) el.textContent = text
-}
-for (const el of document.querySelectorAll<HTMLElement>('[data-icon]')) el.innerHTML = icon(el.dataset.icon!)
-function save(remove = false) {
-  if (demo) return
-  try {
-    if (remove) localStorage.removeItem(storeKey)
-    else if (options.save && game.total)
-      localStorage.setItem(
-        storeKey,
-        JSON.stringify({
-          state: serialize(game),
-          options,
-          choices,
-          offers,
-          cursor,
-          matches,
-          boost: remainingBoost,
-        }),
-      )
-  } catch {
-    options.save = remove
-    const box = $<HTMLInputElement>('#opt-save')
-    if (box) box.checked = remove
-    if (dialog.open && $('#error')) write('#error', t.failed)
-    else notify(t.failed)
-  }
-}
-window.addEventListener(
-  'pointerdown',
-  () => {
-    if (options.sound) unlock()
-  },
-  { passive: true },
-)
-window.addEventListener('pagehide', () => save())
-window.addEventListener('storage', (e) => {
-  if (!e.key || (e.key === storeKey && !e.newValue)) {
-    options.save = false
-    preferences()
-  }
-})
-function notify(text: string, ms = 3300) {
-  clearTimeout(toastTimer)
-  write('#toast', text)
-  toastTimer = window.setTimeout(() => write('#toast', ''), ms)
-}
-function voice(index: number) {
-  notify(c.boot[index], index === 6 ? 4900 : 3600)
-  if (options.voice && options.sound) void speak(lang, index)
-}
-function preferences() {
-  body.classList.toggle('still', options.motion)
-  $('#sound').innerHTML = icon(options.sound ? 'sound' : 'muted')
-  label('#sound', t.sound + ' ' + (options.sound ? t.on : t.off))
-  $('#sound').setAttribute('aria-pressed', String(options.sound))
-  if (!options.sound || !options.voice) stopVoice()
-  $('#mode').innerHTML =
-    icon(options.save ? 'save' : 'private') + '<span>' + (options.save ? c.saveOn : c.saveOff) + '</span>'
-  $('#mode').setAttribute('aria-pressed', String(options.save))
-  label('#mode', c.saveHint + ' · ' + (options.save ? c.saveOn : c.saveOff))
-  const video = $<HTMLVideoElement>('#media video')
-  if (video) {
-    video.controls = options.motion
-    if (options.motion || document.hidden || dialog.open) video.pause()
-    else void video.play().catch(() => (video.controls = true))
-  }
-}
-$('#sound').onclick = () => {
-  options.sound = !options.sound
-  preferences()
-  if (options.sound) blip()
-  save()
-}
-$('#mode').onclick = () => {
-  options.save = !options.save
-  save(!options.save)
-  preferences()
-}
-function panels(which = '') {
-  body.dataset.panel = which
-  hide('#scrim', !which)
-  $('#generator').inert = !!which
-  for (const name of ['shop', 'wall'])
-    $('#' + name + '-toggle').setAttribute('aria-expanded', String(which === name))
-  if (which) $('#' + which + ' .close-panel').focus({ preventScroll: true })
-}
-for (const name of ['shop', 'wall']) $('#' + name + '-toggle').onclick = () => panels(name)
-for (const el of document.querySelectorAll<HTMLElement>('.close-panel,#scrim')) el.onclick = () => panels()
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') panels()
-  if (e.repeat && ['Enter', ' '].includes(e.key) && document.activeElement !== input) e.preventDefault()
-})
-window.addEventListener('resize', () => {
-  if (innerWidth >= 1120 && innerHeight > 640) panels()
-})
-function modal(title: string, html: string, protect = false) {
-  stopHold()
-  panels()
-  dialog.innerHTML =
-    '<div class="bar"><strong id="modal-heading">' +
-    title +
-    '</strong><button aria-label="' +
-    t.close +
-    '">' +
-    icon('close') +
-    '</button></div><div class="inside">' +
-    html +
-    '<p id="error" role="alert"></p></div>'
-  $('dialog .bar button').onclick = () => dialog.close()
-  if (!dialog.open) dialog.showModal()
-  dialog.scrollTop = 0
-  const v = $<HTMLVideoElement>('#media video')
-  if (v) v.pause()
-  if (protect) {
-    const area = $('.inside')
-    area.inert = true
-    setTimeout(() => (area.inert = false), 600)
-  }
-}
-dialog.onclose = () => {
-  dialog.replaceChildren()
-  lastNotice = game.seconds
-  opened = ''
-  preferences()
-}
-$('#settings').onclick = () => {
-  const toggles = (Object.keys(options) as Option[])
-    .map(
-      (k) =>
-        '<label>' +
-        t[k] +
-        '<input type="checkbox" id="opt-' +
-        k +
-        '" ' +
-        (options[k] ? 'checked' : '') +
-        '></label>',
-    )
-    .join('')
-  modal(
-    t.settings,
-    '<p>' +
-      c.settingsHelp +
-      '</p>' +
-      toggles +
-      '<p class="fine">' +
-      c.note +
-      ' <a target="_blank" rel="noopener" href="' +
-      t.prefix +
-      '/datenschutz/' +
-      t.anchor +
-      '">' +
-      t.privacy +
-      '</a></p><button class="minor" id="reset">' +
-      t.reset +
-      '</button>',
-  )
-  for (const key of Object.keys(options) as Option[]) {
-    const box = $<HTMLInputElement>('#opt-' + key)
-    if (key === 'save' && demo) box.disabled = true
-    box.onchange = () => {
-      options[key] = box.checked
-      preferences()
-      save(key === 'save' && !box.checked)
-    }
-  }
-  $('#reset').onclick = () => {
-    modal(
-      t.reset,
-      '<p>' +
-        t.confirm +
-        '</p><div class="actions"><button class="minor" id="cancel">' +
-        t.cancel +
-        '</button><button class="minor" id="confirm">' +
-        t.reset +
-        '</button></div>',
-    )
-    $('#cancel').onclick = () => dialog.close()
-    $('#confirm').onclick = () => fresh(false)
-  }
+  if (has('schnell') && !has('bots') && rounds % (has('auto') ? 14 : 10) === 0) return { pics: [], ask: ask() }
+  return { pics: Array.from({ length: game.slots() }, nextPic) }
 }
 
-function suggested() {
-  return sample(ended ? 1 : era, ended ? 0 : cursor, game.clicks + 1)
+// ---------------------------------------------------------------- the machine
+const stage = $('#stage')
+const replyBox = $('#reply')
+const reply = $('#reply p')
+const mouth = $('.mouth')
+const field = $('#field')
+const input = $<HTMLTextAreaElement>('#field textarea')
+const knob = $('#knob')
+const button = $('#knob button')
+const label = $('#knob span')
+const fill = $('#knob button > i')
+const hint = $('#hint')
+pile.land = () => {
+  if (Math.random() < (has('bots') ? 0.12 : 0.8)) thud()
 }
-function prompt() {
-  input.value = promptFor(suggested(), lang)
-  input.scrollTop = 0
-  custom = false
+noodles.torn = (x, y) => {
+  void import('./audio').then((a) => a.sfx('splat'))
+  game.earn(game.perPic(), new DOMRect(x - 20, y - 20, 40, 40))
+  void wait(2500).then(() => hangNoodles(1))
 }
-input.oninput = () => (custom = true)
+
+let job = plan()
+/** The planned round waits while the player asks something. */
+let later: Job | undefined
+let ownText = false
+let working = false
+let p = 0
+type Slot = { el: HTMLElement; ask?: Ask; wish?: string; pic?: Pic; img?: HTMLImageElement; g?: CanvasRenderingContext2D; tiny?: HTMLCanvasElement }
+let open: Slot[] = []
+
+/** Every wish fits, however long: first the letters get smaller, then there are more lines. */
+function fit() {
+  const box = field.clientHeight
+  if (!box) return
+  const style = input.style
+  let tall = 0
+  for (const [cls, lines] of [['', 1], ['two', 2], ['more', 9]] as const) {
+    field.classList.remove('two', 'more')
+    if (cls) field.classList.add(cls)
+    style.paddingBlock = style.height = '0'
+    tall = input.scrollHeight
+    if (tall < parseFloat(getComputedStyle(input).lineHeight) * (lines + 0.5)) break
+  }
+  const h = Math.max(box, tall + 14)
+  style.height = h + 'px'
+  style.paddingBlock = (h - tall) / 2 + 'px'
+}
+/** The field is never empty. */
+function fillIn(text: string) {
+  input.value = input.placeholder = text
+  fit()
+}
+const wanted = () => job.ask?.q ?? job.pics[0].wish
+let typing = 0
+/** The next wish types itself into the field. The player may overwrite it. */
+async function wish(text: string) {
+  if (has('zwei')) return // The mouth has eaten the field.
+  const mine = ++typing
+  ownText = false
+  fillIn(text)
+  input.value = ''
+  const ms = has('schnell') ? 12 : 34
+  for (const c of text) {
+    if (mine !== typing) return
+    input.value += c
+    await wait(ms)
+  }
+}
+input.oninput = () => {
+  input.value = input.value.replace(/\n/g, ' ')
+  fit()
+  typing++
+  ownText = true
+}
 input.onkeydown = (e) => {
-  if (e.key === 'Enter' && !e.isComposing && !e.shiftKey) {
-    e.preventDefault()
-    if (e.repeat) return
-    input.form?.requestSubmit()
-  }
-}
-$('#dice').onclick = () => {
-  if (loading || changing) return
-  if (ended) {
-    input.value = promptFor(sample(1, 1 + Math.floor(Math.random() * 11), 0), lang)
-    custom = true
-    return
-  }
-  cursor++
-  prompt()
-  if (options.sound) blip()
-}
-function gain(amount: number) {
-  if (!amount) return
-  burst += amount
-  clearTimeout(burstTimer)
-  write('#gain', '+' + fmt(burst))
-  const el = $('#gain')
-  el.classList.add('bright')
-  if (!options.motion)
-    $('.balance>span').animate([{ scale: '1' }, { scale: '1.4' }, { scale: '1' }], { duration: 280 })
-  burstTimer = window.setTimeout(() => {
-    el.classList.remove('bright')
-    burst = 0
-  }, 1900)
-}
-function imageFor(p: Post) {
-  const img = new Image()
-  img.alt = alt(p, lang)
-  img.src = pic(p)
-  return img
-}
-function media(p: Post, detail = false) {
-  const q = question(p, lang)
-  if (q) {
-    const a = document.createElement('article')
-    a.className = 'answer'
-    const title = document.createElement('strong')
-    title.textContent = promptFor(p, lang)
-    a.append(title)
-    for (const s of q.answer) {
-      const line = document.createElement('p')
-      line.textContent = s
-      a.append(line)
-    }
-    return a
-  }
-  const img = imageFor(p)
-  if (!movie(p)) return img
-  const v = document.createElement('video')
-  v.src = movie(p)
-  v.loop = v.muted = v.playsInline = true
-  v.poster = img.src
-  v.setAttribute('aria-label', promptFor(p, lang))
-  v.controls = detail || options.motion
-  v.autoplay = !options.motion
-  v.onerror = () => v.replaceWith(img)
-  return v
-}
-function detail(p: Post) {
-  modal(c.post, '<div class="detail"></div><div id="thread"></div>')
-  const el = $('.detail')
-  el.append(media(p, true))
-  const title = document.createElement('h3')
-  title.textContent = promptFor(p, lang)
-  if (!question(p, lang)) el.prepend(title)
-  let count = 0
-  function replies() {
-    const n = p.era === 5 ? 16 : p.era * 2
-    for (let i = 0; i < n; i++)
-      $('#thread').insertAdjacentHTML('beforeend', comment(p, lang, game.levels.bots, count++))
-  }
-  replies()
-  if (p.era >= 3) {
-    const more = document.createElement('button')
-    more.className = 'minor'
-    more.textContent = c.comments + ' +' + fmt(game.posts)
-    more.onclick = replies
-    $('.inside').append(more)
-  }
-}
-$('#reaction').onclick = () => {
-  if (front) detail(front)
-}
-function wall() {
-  const present = historyPosts.length > 0 || socialPosts.length > 0
-  hide('#wall', !present)
-  hide('#wall-toggle', !present)
-  write('#wall-title', era < 3 ? c.wall : c.feed)
-  $('#wall-toggle').innerHTML = icon('grid') + ' ' + (era < 3 ? c.wall : c.feed)
-  const entries = historyPosts.slice(0, era < 3 ? 9 : 3).map((p, i) => {
-    const b = document.createElement('button')
-    b.title = promptFor(p, lang)
-    b.setAttribute('aria-label', b.title)
-    if (question(p, lang)) {
-      b.textContent = promptFor(p, lang)
-      b.className = 'paper'
-    } else b.append(imageFor(p))
-    if (i === 0) b.classList.add('arrive')
-    b.onclick = () => detail(p)
-    return b
-  })
-  $('#history').replaceChildren(...entries)
-  const feed = $('#feed')
-  feed.replaceChildren()
-  if (era < 3) return
-  for (const p of socialPosts) {
-    const el = document.createElement('button')
-    el.innerHTML = card(p, lang, game.levels.bots, !!game.levels.story, !!game.levels.network)
-    el.onclick = () => detail(p)
-    feed.append(el)
-  }
-}
-function addFeed(p: Post) {
-  socialPosts.unshift(p)
-  socialPosts.length = Math.min(5, socialPosts.length)
-  wall()
-}
-function effects() {
-  const e = $('#effect'),
-    l = game.levels
-  if (!front || question(front, lang)) {
-    e.replaceChildren()
-    return
-  }
-  const idx = front.serial
-  let s = ''
-  if (l.eyes && era <= 2) s += '<span class="eyes">👁️</span>'
-  if (l.alphabet && era === 2) s += '<span class="word">' + c.mistakes[idx % 4] + '</span>'
-  if (l.pasta && era === 3) s += '<span class="pasta">🍝</span>'
-  if (l.captions && era >= 3) s += '<span class="shout">' + c.subtitle[idx % 4] + '</span>'
-  if (l.shrimp) s += '<span class="prawns">' + '🦐'.repeat(Math.min(4, l.shrimp)) + '</span>'
-  if (l.amen && era === 4) s += '<span class="amen">🙏 AMEN 🙏</span>'
-  if (l.clone) s += '<span class="clones">× ' + fmt(Math.max(2, l.clone * game.posts)) + '</span>'
-  if (l.audience) s += '<span class="audience">● ' + c.live + ' · ' + fmt(game.posts) + '</span>'
-  if (l.gloss) s += '<i class="gloss"></i>'
-  e.innerHTML = s
-}
-function present(p: Post, archive = true) {
-  if (front && archive) {
-    historyPosts.unshift(front)
-    historyPosts.length = Math.min(9, historyPosts.length)
-    if (era >= 3) addFeed(front)
-    else wall()
-  }
-  front = p
-  const q = question(p, lang)
-  const el = $('#media')
-  el.replaceChildren(media(p))
-  el.classList.toggle('text', !!q)
-  $('#reaction').innerHTML =
-    comment(p, lang, game.levels.bots) +
-    '<small>' +
-    icon('chat') +
-    (p.era < 3 ? '' : fmt(1 + Math.floor(game.posts / 18))) +
-    '</small>'
-  const intro = game.levels.story ? t.noises[0] + ' ' : ''
-  write(
-    '#signature',
-    !q && intro
-      ? intro + (game.levels.dive ? c.sub[era === 3 ? 0 : game.levels.network && p.serial % 2 ? 2 : 1] : '')
-      : '',
-  )
-  effects()
-  if (!options.motion)
-    el.animate(
-      [
-        { opacity: 0.32, filter: 'blur(8px)', scale: '1.06' },
-        { opacity: 1, filter: 'blur(0px)', scale: '1' },
-      ],
-      { duration: 480 },
-    )
-  lastReaction = game.seconds
-  reactionIndex = 0
-  if (archive && q && p.era === 3 && p.id === 12) voice(9)
-  if (archive && q && p.era === 5 && p.id === 12) voice(11)
-  if (archive && game.clicks > 1 && p.serial % 9 === 0 && !q && era > 1)
-    notify(c.quick + ' · ' + fmt(game.posts) + ' ' + t.posts)
-}
-const icons: Record<string, string> = {
-  fingers: '☝️',
-  bots: '🤖',
-  eyes: '👁️',
-  story: '🥹',
-  dive: '🤿',
-  alphabet: '🔤',
-  pasta: '🍝',
-  loop: '🔁',
-  captions: '💬',
-  shrimp: '🦐',
-  network: '💼',
-  amen: '🙏',
-  gloss: '✨',
-  clone: '🪞',
-  audience: '👥',
-}
-function shop() {
-  const list = upgrades(game, lang)
-  const hash = lang + list.map((item) => item.id + item.level + item.affordable).join()
-  const next = nextUnlock(game, lang)
-  write(
-    '#upcoming',
-    next
-      ? c.next + ' · ' + next.name + '  ·  ' + fmt(next.at - game.total) + ' Likes ' + c.missing
-      : pair('Ziel · ', 'Goal · ') + c.final,
-  )
-  if (shopKey === hash) return
-  shopKey = hash
-  hide('#shop', !list.length)
-  hide('#shop-toggle', !list.length)
-  const count = list.filter((item) => item.affordable).length
-  $('#shop-toggle').innerHTML = icon('up') + ' Upgrades' + (count ? ' (' + count + ')' : '')
-  $('#shop-toggle').classList.toggle('ready', count > 0)
-  const box = $('#items')
-  $('#digits').innerHTML = '<i></i>'.repeat(Math.min(10, game.levels.fingers))
-  for (const item of list) {
-    let b = $<HTMLButtonElement>('#buy-' + item.id)
-    if (!b) {
-      b = document.createElement('button')
-      b.id = 'buy-' + item.id
-      b.onclick = () => {
-        if (!buy(game, item.id)) return
-        if (options.sound) blip(true)
-        if (game.levels[item.id] === 1 && ['fingers', 'bots', 'dive'].includes(item.id))
-          voice(({ fingers: 1, bots: 8, dive: 7 } as Record<string, number>)[item.id])
-        else notify(item.name + ' · ' + item.effect, 2000)
-        if (!options.motion) b.animate([{ scale: '.95' }, { scale: '1' }], { duration: 260 })
-        effects()
-        render()
-        save()
-      }
-      box.append(b)
-    }
-    b.disabled = !item.affordable
-    b.innerHTML =
-      '<span class="u-icon">' +
-      icons[item.id] +
-      '</span><span class="u-body"><strong>' +
-      item.name +
-      ' <em>' +
-      item.level +
-      '</em></strong><small>' +
-      item.description +
-      '</small><span class="cost">' +
-      item.effect +
-      '<b>' +
-      icon('heart') +
-      fmt(item.cost) +
-      '</b></span></span>'
-  }
-  if (lastCount && list.length > lastCount) {
-    box.scrollTop = box.scrollHeight
-    notify('↑ ' + list.at(-1)!.name + ' · ' + list.at(-1)!.effect)
-  }
-  lastCount = list.length
-}
-function render() {
-  if (ended || changing || body.classList.contains('entering')) return
-  body.classList.toggle('playing', !!game.total)
-  body.dataset.era = String(era)
-  body.classList.toggle('upgraded', game.total >= 3)
-  hide('#output', !game.total)
-  write('#likes', fmt(game.likes) + (game.likes === 1 ? ' Like' : ' Likes'))
-  write('#rate', perSecond(game) ? '+' + fmt(perSecond(game)) + '/s' : '')
-  write('#humans', humans(game).toLocaleString(lang))
-  write('#people-label', humans(game) === 1 ? c.outro : c.people)
-  write('#phase', t.phase + ' ' + era + ' · ' + t.phases[era - 1])
-  write(
-    '#yield',
-    game.total && !readyForFinal(game) ? '+' + fmt(perClick(game) * (remainingBoost > 0 ? 2 : 1)) : '',
-  )
-  const val = Math.floor(progress(game) * 1000) / 10
-  write('#percent', val.toLocaleString(lang) + '% ' + t.meter)
-  $('.track').setAttribute('aria-valuenow', String(val))
-  $('.track div').style.width = val + '%'
-  shop()
-  updateLayers()
-}
-function updatePhase() {
-  if (phase(game) === era) return
-  panels()
-  stopHold()
-  era = phase(game)
-  cursor = 1
-  clearTimeout(frameTimer)
-  loading = false
-  body.classList.remove('loading')
-  write('#action', t.action)
-  present(sample(era, 0, game.clicks))
-  prompt()
-  lockUntil = performance.now() + (era >= 3 ? 4200 : 1800)
-  lastNotice = lastWall = lastBooth = game.seconds
-  voice(era)
-  const wipe = $('#wipe')
-  wipe.innerHTML = '<strong>' + t.phases[era - 1] + '</strong><span>' + c.chapters[era - 1] + '</span>'
-  wipe.hidden = false
-  clearTimeout(phaseTimer)
-  phaseTimer = window.setTimeout(() => (wipe.hidden = true), 2200)
-  $('#clutter').replaceChildren()
-  body.dataset.era = String(era)
-  archivePrevious()
-  render()
-}
-function submit() {
-  if (changing || dialog.open) return
-  if (ended) {
-    const draft = custom ? input.value : null
-    fresh(true)
-    if (draft !== null) {
-      input.value = draft
-      custom = true
-    }
-  }
-  if (readyForFinal(game)) {
-    if (finalAt < 0 || game.seconds - finalAt < 1.6 || $('#takeover .last-cover')) return
-    generate(game)
-    finish(true)
-    return
-  }
-  const first = !game.total
-  const now = performance.now()
-  if (body.classList.contains('entering')) return
-  input.blur()
-  if (options.sound) blip()
-  let amount = generate(game)
-  if (remainingBoost > 0) {
-    amount += bonus(game, 1)
-    remainingBoost--
-  }
-  lastInput = game.seconds
-  const p = custom ? match(suggested(), input.value, lang) : suggested()
-  p.serial = game.clicks
-  if (first) {
-    body.classList.add('entering')
-    voice(0)
-    save()
-  }
-  if (!first) {
-    gain(amount)
-    updatePhase()
-    render()
-  }
-  if (game.clicks === 14 && !held)
-    notify(pair('Zum Weitergenerieren gedrückt halten.', 'Hold down Generate to keep going.'))
-  if (readyForFinal(game)) return
-  if (loading || (!custom && now < lockUntil)) {
-    write('#batch', '×' + ++lastBatch + ' ' + c.processed)
-    return
-  }
-  loading = true
-  lastBatch = 1
-  body.classList.add('loading')
-  write('#action', c.waiting)
-  write('#batch', '')
-  const duration = options.motion ? 120 : first ? 950 : Math.max(310, 840 - era * 97)
-  if (first) $('#media').replaceChildren()
-  if (!question(p, lang))
-    void imageFor(p)
-      .decode()
-      .catch(() => {})
-  frameTimer = window.setTimeout(() => {
-    loading = false
-    body.classList.remove('loading', 'entering')
-    write('#action', t.action)
-    if (changing || ended || readyForFinal(game)) return
-    present(p)
-    cursor++
-    prompt()
-    lockUntil =
-      performance.now() + (movie(p) ? 3850 : question(p, lang) ? 5000 : Math.max(280, 900 - era * 115))
-    if (first) gain(amount)
-    render()
-
-    save()
-  }, duration)
-}
-let held = false,
-  holdTimer = 0
-function stopHold() {
-  clearTimeout(holdTimer)
-  $('#generate').classList.remove('held')
-}
-const generateButton = $('#generate')
-generateButton.onpointerdown = (e) => {
-  if (!e.isPrimary || e.button !== 0) return
-  held = false
-  if (!game.total || ended || changing || readyForFinal(game) || dialog.open) return
-  generateButton.setPointerCapture(e.pointerId)
-  const repeat = () => {
-    if (ended || dialog.open || readyForFinal(game) || document.hidden || body.dataset.panel) return
-    held = true
-    generateButton.classList.add('held')
-    holdTimer = window.setTimeout(repeat, 500)
-    submit()
-  }
-  holdTimer = window.setTimeout(repeat, 510)
-}
-generateButton.oncontextmenu = (e) => e.preventDefault()
-for (const event of ['pointerup', 'pointercancel', 'lostpointercapture'])
-  generateButton.addEventListener(event, stopHold)
-window.addEventListener('blur', stopHold)
-generateButton.addEventListener('click', (e) => {
-  if (held && e.detail > 0) e.preventDefault()
-  held = false
-})
-$('form').onsubmit = (e) => {
+  if (e.key !== 'Enter') return
   e.preventDefault()
-  submit()
+  if (!e.repeat) go()
 }
 
-function titleFor(b: Beat) {
-  switch (b.kind) {
-    case 'scene':
-      return scenes[lang][b.era - 1][b.index].author
-    case 'deal':
-      return deals[lang][b.era - 1][b.index][0]
-    case 'proof':
-      return c.task
-    case 'network':
-      return c.platforms[2] + ' · Martin Koch'
-    case 'short':
-      return c.platforms[0] + ' · #' + (b.index + 1)
-    case 'viral':
-      return c.platforms[1] + ' · #' + (b.index + 1)
-    case 'release':
-      return [
-        'VØRN · Lord of the Fjord',
-        pair('VØRN · Live in Oslo', 'VØRN · Live in Oslo'),
-        pair('VØRN · Ähnliche Künstler', 'VØRN · Similar artists'),
-      ][b.era - 3]
-    case 'explain':
-      return t.explain
+let quiet = 0
+let writing = 0
+/** The mouth says it, letter by letter. Spoken lines stay for a moment. */
+async function tell(text: string, hold = 0) {
+  if (!hold && performance.now() < quiet) return
+  quiet = hold ? performance.now() + hold / speed : 0
+  const mine = ++writing
+  reply.textContent = ''
+  replyBox.classList.add('on')
+  const words = text.split(/(?<=\s)/)
+  for (const [i, w] of words.entries()) {
+    if (mine !== writing) return
+    reply.append(w)
+    mouth.dataset.m = String([1, 2, 1, 0][i % 4])
+    await wait(hold ? 95 : 48)
   }
-}
-function inbox() {
-  const done = offers.filter((key) => key in choices).length
-  $('#messages').innerHTML =
-    icon('inbox') + c.inbox + (done < offers.length ? ' (' + (offers.length - done) + ')' : '')
-  hide('#messages', !offers.length || ended)
-}
-$('#messages').onclick = () => {
-  modal(c.inbox, '<div id="archive"></div>')
-  for (const key of offers.slice().reverse()) {
-    const b = agenda.find((b) => b.key === key)!
-    const row = document.createElement('button')
-    row.innerHTML =
-      '<small>' +
-      t.phases[b.era - 1] +
-      '</small><b>' +
-      titleFor(b) +
-      '</b><span>' +
-      (key in choices ? '✓' : '●') +
-      '</span>'
-    row.onclick = () => void openBeat(b)
-    $('#archive').append(row)
+  const rest = hold ? 700 : 0
+  for (let t = 0; t < rest; t += 110) {
+    if (mine !== writing) return
+    mouth.dataset.m = String(rnd(3))
+    await wait(110)
   }
+  mouth.dataset.m = '3'
+  await wait(900)
+  if (mine !== writing) return
+  mouth.dataset.m = '0'
+  // Old remarks do not stay under new pictures.
+  await wait(2600 + text.length * 18)
+  if (mine === writing) reply.textContent = ''
 }
-function resolve(b: Beat, i: number, line = '') {
-  if (opened !== b.key || !dialog.open) return
-  const initial = !(b.key in choices)
-  let extra = ''
-  if (initial) {
-    if (b.kind === 'proof' && i === 0) {
-      dialog.close()
-      return
-    }
-    choices[b.key] = i
-    if (i === 1) {
-      remainingBoost = Math.min(8, remainingBoost + 5)
-      extra = '×2 · ' + remainingBoost + ' ' + t.clicks
-    } else {
-      const n = bonus(game, 3)
-      extra = '+' + fmt(n) + ' Likes'
-      gain(n)
-    }
-    save()
-    inbox()
+function say(line: Line) {
+  void speak(line, !has('nudel'))
+  void tell(voice[line], 1500 + voice[line].length * 48)
+}
+game.say = say
+game.tell = (t, h) => void tell(t, h)
+
+function begin() {
+  if (working || game.paused) return
+  working = true
+  p = 0
+  typing++
+  const text = ownText && !has('zwei') ? input.value.trim() : ''
+  if (text && isQuestion(text)) {
+    later = job
+    job = { pics: [], ask: replyTo(text) }
   }
-  if (!line) {
-    dialog.close()
-    if (extra) notify(extra)
-    return
+  fillIn(text || wanted())
+  document.body.classList.add('started')
+  // The last pictures join the pile.
+  if (open.length) toss()
+  for (const s of open) {
+    if (s.pic && !s.img!.naturalWidth) continue
+    if (s.pic) pile.drop(s.img!, s.el.getBoundingClientRect(), { info: infoOf(s.pic.src) })
+    else pile.drop(snippet(s.ask!), s.el.getBoundingClientRect(), { raw: true, info: infoFor(s.ask!) })
   }
-  modal(
-    titleFor(b),
-    '<p class="story">' +
-      line +
-      '</p><p class="reward">' +
-      extra +
-      '</p><button class="primary" id="continue">' +
-      c.continue +
-      '</button>',
-  )
-  $('#continue').onclick = () => dialog.close()
-}
-function buttons(b: Beat, labels: string[], outcomes: string[]) {
-  const actions = document.createElement('div')
-  actions.className = 'decide'
-  labels.forEach((s, i) => {
-    const button = document.createElement('button')
-    button.className = 'minor'
-    button.textContent = s
-    button.onclick = () => resolve(b, i, outcomes[i])
-    actions.append(button)
-  })
-  $('.inside').append(actions)
-}
-async function openBeat(b: Beat, auto = false) {
-  opened = b.key
-  const show = (html: string) => modal(titleFor(b), html, auto)
-  const e = b.era - 1
-  if (b.kind === 'scene') {
-    const s = scenes[lang][e][b.index]
-    const context =
-      b.era === 1 && b.index === 0
-        ? '<img src="/feed/1-0.webp" class="attached" alt="' + t.captions[0][0] + '">'
-        : ''
-    show(
-      context +
-        '<div class="sender">' +
-        avatar(s.avatar) +
-        '<span>' +
-        c.message +
-        ' · ' +
-        c.now +
-        '</span></div><p class="story">' +
-        s.text +
-        '</p>',
-    )
-    buttons(b, s.choices, s.outcomes)
-  } else if (b.kind === 'deal') {
-    const [, text, a, b2, x, y] = deals[lang][e][b.index]
-    show('<p class="story">' + text + '</p>')
-    buttons(b, [a, b2], [x, y])
-  } else if (b.kind === 'release') {
-    const lines =
-      lang === 'de'
-        ? [
-            [
-              'Dein erster Künstler hat 0 monatliche Hörer. Seine erste Single hat 14,2 Mio. Aufrufe.',
-              '„Endlich wieder ein Mann, der noch richtige Musik macht.“',
-              'Single veröffentlichen',
-              'Tour ankündigen',
-              'Dein Song läuft jetzt in 8.104 Playlists zum Holzhacken.',
-              'Oslo ist ausverkauft. Dein Künstler kann leider nicht vor Ort sein.',
-            ],
-            [
-              '4.817 Menschen haben Karten gekauft. Der Veranstalter bittet um eine Telefonnummer, unter der er den Sänger erreichen kann.',
-              '„Wir sind extra aus Kiel angereist. Wann ist Einlass?“',
-              'Video auf die Bühne stellen',
-              'Krankmeldung schreiben',
-              'Die Fans singen mit. Die Leinwand filmt hochkant zurück.',
-              'Der Ersatztermin findet als Premiere in den Kommentaren statt.',
-            ],
-            [
-              'Du hast VØRN gehört. Jetzt neu für dich: VORN, VØRN Official, VØRN Music und VÖRN.',
-              '„Mein Vater wollte genau dieses Lied auf seiner Beerdigung. Welches davon ist das Original?“',
-              'Alle vier unter Vertrag nehmen',
-              'Urheberrecht melden',
-              'Alle vier veröffentlichen heute ihr persönliches Debütalbum. Es heißt „Second Chance“.',
-              'Die Prüfung ergab eine Übereinstimmung mit deinem Original. Dein Original wurde entfernt.',
-            ],
-          ]
-        : [
-            [
-              'Your first artist has 0 monthly listeners. His first single has 14.2M views.',
-              '“Finally a man who still makes real music.”',
-              'Release single',
-              'Announce tour',
-              'Your track is now on 8,104 wood chopping playlists.',
-              'Oslo sold out. Your artist cannot appear in person.',
-            ],
-            [
-              '4,817 people bought tickets. The promoter needs a number where he can reach the singer.',
-              '“We drove all the way from Hamburg. When do doors open?”',
-              'Put the video on stage',
-              'Call in sick',
-              'The crowd sings along. The screen films them in portrait.',
-              'The new date will premiere in the comments.',
-            ],
-            [
-              'Because you listened to VØRN, try VORN, VØRN Official, VØRN Music and VÖRN.',
-              '“Dad wanted this song played at his funeral. Which one is the original?”',
-              'Sign all four',
-              'Report a copyright violation',
-              'All four release their personal debut today. It’s called “Second Chance”.',
-              'A match was found with your original. Your original was removed.',
-            ],
-          ]
-    const [story, r, a, a2, o, o2] = lines[e - 2]
-    const s =
-      e === 3 && choices['3-release-0'] === 0
-        ? pair(
-            'Ein Veranstalter hat die Playlist als Künstler gebucht. ',
-            'A promoter booked the playlist as the artist. ',
-          ) + story
-        : story
-    stopVoice()
-    show(
-      '<div class="release"><video controls playsinline preload="none" poster="/fjord.webp" src="/fjord.mp4"></video><div><p>' +
-        s +
-        '</p><p class="fine">' +
-        r +
-        '</p><a download="VORN-Lord-of-the-Fjord.mp4" href="/fjord.mp4">' +
-        pair('Clip speichern', 'Save clip') +
-        ' ↓</a></div></div>',
-    )
-    const v = $<HTMLVideoElement>('.release video')
-    v.muted = !options.sound
-    if (!options.motion) void v.play().catch(() => {})
-    buttons(b, [a, a2], [o, o2])
-  } else if (b.kind === 'explain') {
-    const lines = t.explanations[e - 1]
-    show('<p>' + lines.join('</p><p>') + '</p><strong>' + c.more + '</strong>')
-    voice(12)
-    const longer =
-      '<b>' +
-      c.recap +
-      '</b></p><p>' +
-      lines.join(' ') +
-      '</p><p>' +
-      pair(
-        'Falls du nur die Kurzfassung gelesen hast, findest du hier noch einmal alle wichtigen Punkte in ihrer ursprünglichen Reihenfolge.',
-        'In case you only read the summary, here are all the important points again in their original order.',
-      ) +
-      '</p><p>' +
-      lines.join('</p><p>')
-    buttons(b, [t.yes, t.yes], [longer, longer])
+  stage.replaceChildren()
+  stage.className = 'n' + (job.ask ? 'q' : job.pics.length) + (job.star ? ' star1' : '')
+  document.body.classList.toggle('asking', !!job.ask)
+  if (job.ask) {
+    const el = chatWindow(job.ask)
+    stage.append(el)
+    open = [{ el, ask: job.ask }]
   } else {
-    show('<div id="gamelet">' + c.waiting + '</div>')
-    const root = $('#gamelet')
-    const done = (i: number) => {
-      if (root.isConnected) resolve(b, i)
-    }
-    try {
-      if (b.kind === 'network') {
-        const m = await import('./network')
-        if (root.isConnected) m.network(root, lang, b.era === 5 ? 2 : b.index, choices['4-network-0'], done)
-      }
-      if (b.kind === 'short') {
-        const m = await import('./shorts')
-        if (root.isConnected) m.shorts(root, lang, b.index, options.motion, done)
-      }
-      if (b.kind === 'viral') {
-        const m = await import('./viral')
-        if (root.isConnected) m.viral(root, lang, b.index, done)
-      }
-      if (b.kind === 'proof') {
-        const m = await import('./verification')
-        if (root.isConnected)
-          m.verify(root, b.era, lang, (success) => {
-            if (success && !(b.key in choices)) matches++
-            done(Number(success))
-          })
-      }
-    } catch {
-      if (root.isConnected)
-        root.textContent = pair(
-          'Verbindung unterbrochen. Versuche es im Postfach erneut.',
-          'Connection lost. Try again from your inbox.',
-        )
-    }
-  }
-}
-function trigger() {
-  if (
-    loading ||
-    body.dataset.panel ||
-    !$('#wipe').hidden ||
-    document.activeElement === input ||
-    readyForFinal(game)
-  )
-    return
-  const elapsed = game.seconds - lastNotice
-  const first = offers.length === 0 && era === 1
-  if (first ? game.clicks < 6 && game.seconds < 15 : elapsed < (era === 1 ? 14 : 23)) return
-  const b = agenda.find(
-    (b) => b.era === era && !offers.includes(b.key) && (phaseProgress(game) >= b.at || first),
-  )
-  if (!b) return
-  if (front && (movie(front) || question(front, lang)) && performance.now() < lockUntil && elapsed < 32)
-    return
-  offers.push(b.key)
-  inbox()
-  save()
-  void openBeat(b, true)
-}
-function archivePrevious() {
-  for (const b of agenda) if (b.era < era && !offers.includes(b.key)) offers.push(b.key)
-  inbox()
-}
-function updateLayers() {
-  const pct = progress(game)
-  const target = pct === 1 ? 5 : pct >= 0.935 ? 4 : pct >= 0.849 ? 3 : pct >= 0.746 ? 2 : pct >= 0.655 ? 1 : 0
-  const root = $('#takeover')
-  if (target !== layer) {
-    layer = target
-    takeover(root, target >= 3 ? 5 : target ? 4 : 1, lang, () => {
-      dismiss(game)
-      lastInput = game.seconds
+    open = job.pics.map((x) => {
+      const el = html('<div class="slot"><canvas width="112" height="112"></canvas><p class="cap"></p></div>')
+      stage.append(el)
+      return { el, pic: x, wish: text || x.wish, img: load(x.src), g: ($('canvas', el) as HTMLCanvasElement).getContext('2d')!, tiny: document.createElement('canvas') }
     })
-    if (target === 1 || target === 3)
-      for (const child of [...root.children].slice(target === 1 ? 2 : 8)) child.remove()
-    if (target === 5) {
-      stopHold()
-      finalAt = lastHelp = game.seconds
-      body.classList.remove('loading')
-      write('#action', t.action)
-      write('#batch', '')
-      const cover = document.createElement('button')
-      cover.className = 'last-cover'
-      cover.innerHTML = icon('stars') + pair('Antwort neu generieren', 'Regenerate response') + icon('close')
-      cover.onclick = () => {
-        if (game.seconds - finalAt > 1) {
-          dismiss(game)
-          cover.remove()
-        }
+  }
+  label.textContent = has('bots') ? tr('Läuft.', 'Running.') : game.made ? tr('Schneller!', 'Faster!') : tr('Moment …', 'One moment …')
+  knob.classList.add('working')
+}
+
+// ---------------------------------------------------------------- the frame before the picture
+const plans = tr(['Ich sehe es schon vor mir', 'Fast fertig. Es fehlt nur der Klick.', 'Hat schon mal angefangen', '0 %, aber sehr gute 0 %', 'Wartet auf deinen Finger', 'Träumt vor'], ['I can already see it', 'Almost done. Only the click is missing.', 'Got a head start', '0%, but a very good 0%', 'Waiting for your finger', 'Dreaming ahead'])
+const side = 24
+type Dream = { g: CanvasRenderingContext2D; img?: HTMLImageElement; dots?: Uint8ClampedArray }
+let dreams: Dream[] = []
+/** While nothing is being made, the frame already dreams of the next picture. */
+function dream() {
+  if (working) return
+  open = []
+  const n = job.ask ? 1 : job.pics.length
+  stage.className = 'n' + n
+  document.body.classList.remove('asking')
+  dreams = Array.from({ length: n }, (_, i) => ({ g: document.createElement('canvas').getContext('2d')!, img: job.pics[i] && load(job.pics[i].src) }))
+  stage.replaceChildren(...dreams.map(({ g }) => {
+    g.canvas.width = g.canvas.height = side * 14
+    const el = html('<div class="slot dream"><p class="cap"></p></div>')
+    el.prepend(g.canvas)
+    el.lastElementChild!.textContent = next(plans)
+    el.onclick = go
+    return el
+  }))
+}
+/** A field of dots, swelling and shrinking. In the swell they take on the colours of what is coming. */
+function dreaming(now: number) {
+  if (!dreams.length || now - lastPaint < 40) return
+  if (!dreams[0].g.canvas.isConnected) return void (dreams = [])
+  lastPaint = now
+  const t = (now * speed) / 1000
+  for (const [k, d] of dreams.entries()) {
+    if (!d.dots && d.img?.complete && d.img.naturalWidth) {
+      const c = document.createElement('canvas')
+      c.width = c.height = side
+      const q = c.getContext('2d')!
+      const cut = Math.min(d.img.naturalWidth, d.img.naturalHeight)
+      q.imageSmoothingQuality = 'high'
+      q.drawImage(d.img, (d.img.naturalWidth - cut) / 2, (d.img.naturalHeight - cut) / 2, cut, cut, 0, 0, side, side)
+      d.dots = q.getImageData(0, 0, side, side).data
+    }
+    d.g.clearRect(0, 0, side * 14, side * 14)
+    for (let y = 0; y < side; y++)
+      for (let x = 0; x < side; x++) {
+        const a = x / side
+        const b = y / side
+        const swell = Math.sin(a * 5 + t * 1.3 + k) + Math.sin(b * 6 - t * 1.05) + Math.sin((a + b) * 4 + Math.sin(t * 0.7) * 3)
+        const s = Math.max(0, Math.min(1, swell / 3 + 0.42))
+        const i = (y * side + x) * 4
+        const mix = d.dots ? s * 0.92 : 0
+        // Without a picture there is at least the violet that all of them have.
+        const [r0, g0, b0] = d.dots ? [201, 194, 214] : [201 - 60 * s, 194 - 90 * s, 214 + 30 * s]
+        const c = (n: number, from: number) => Math.round(from + ((d.dots?.[i + n] ?? from) - from) * mix)
+        d.g.fillStyle = `rgb(${c(0, r0)} ${c(1, g0)} ${c(2, b0)})`
+        d.g.beginPath()
+        d.g.arc(x * 14 + 7, y * 14 + 7, 1.6 + s * s * 5.6, 0, 7)
+        d.g.fill()
       }
-      root.append(cover)
+  }
+}
+
+let lastPaint = 0
+/** From noise to picture. Progress is the only input, so pressing really speeds it up. */
+function paint(now: number) {
+  if (now - lastPaint < 45) return
+  lastPaint = now
+  if (job.ask) return stream(p)
+  for (const s of open) {
+    const g = s.g!
+    const n = 112
+    const cap = $('.cap', s.el)
+    if (cap.textContent !== s.wish) cap.textContent = s.wish!.slice(0, Math.ceil(s.wish!.length * p * 2.6))
+    if (s.img!.complete && s.img!.naturalWidth) {
+      const w = Math.max(2, Math.round(3 + 95 * p ** 2))
+      s.tiny!.width = s.tiny!.height = w
+      const i = s.img!
+      const cut = Math.min(i.naturalWidth, i.naturalHeight)
+      s.tiny!.getContext('2d')!.drawImage(i, (i.naturalWidth - cut) / 2, (i.naturalHeight - cut) / 2, cut, cut, 0, 0, w, w)
+      g.drawImage(s.tiny!, 0, 0, n, n)
     }
-  }
-  if (!target) return
-  const cover = $('.last-cover')
-  if (cover) {
-    const r = $('#generate').getBoundingClientRect()
-    cover.style.left =
-      Math.max(0, Math.min(innerWidth - cover.offsetWidth, r.left + (r.width - cover.offsetWidth) / 2)) + 'px'
-    cover.style.top = Math.max(0, Math.min(innerHeight - cover.offsetHeight, r.top - 6)) + 'px'
-  }
-  if (game.seconds - Math.max(lastInput, lastHelp) > (target === 5 ? 4 : 10)) {
-    lastHelp = game.seconds
-    for (let i = 0; i < 3; i++) root.lastElementChild?.remove()
-    $('#clutter').firstElementChild?.remove()
-  }
-  if (
-    target >= 2 &&
-    target < 5 &&
-    game.seconds - lastClutter > (target === 4 ? 3 : 9) &&
-    game.seconds - lastInput < 12
-  ) {
-    lastClutter = game.seconds
-    const box = $('#clutter')
-    if (box.children.length >= (target === 4 ? 6 : 2)) box.firstElementChild?.remove()
-    const b = document.createElement('button')
-    b.innerHTML = comment(sample(era, ++autoSeq, autoSeq + 50), lang, 4, 2) + icon('close')
-    b.style.top = 12 + Math.random() * 54 + '%'
-    b.style.left = Math.random() * Math.max(0, innerWidth - 280) + 'px'
-    b.onclick = () => {
-      dismiss(game)
-      b.remove()
+    const d = g.getImageData(0, 0, n, n)
+    const a = (1 - p) ** 1.2 * 230
+    for (let k = 0; k < d.data.length; k += 4) {
+      const v = (Math.random() - 0.5) * a
+      d.data[k] += v + (Math.random() - 0.5) * a * 0.6
+      d.data[k + 1] += v
+      d.data[k + 2] += v + (Math.random() - 0.5) * a * 0.6
+      d.data[k + 3] = 255
     }
-    box.append(b)
+    g.putImageData(d, 0, 0)
   }
 }
-function clearScreen() {
-  clearTimeout(frameTimer)
-  clearTimeout(phaseTimer)
-  clearTimeout(toastTimer)
-  clearTimeout(burstTimer)
-  stopVoice()
-  panels()
-  body.classList.remove('playing', 'entering', 'loading', 'upgraded')
-  delete body.dataset.era
-  for (const s of [
-    '#takeover',
-    '#clutter',
-    '#media',
-    '#effect',
-    '#history',
-    '#items',
-    '#feed',
-    '#toast',
-    '#batch',
-    '#signature',
-    '#yield',
-  ])
-    $(s).replaceChildren()
-  for (const s of [
-    '#output',
-    '#wall',
-    '#shop',
-    '#wall-toggle',
-    '#shop-toggle',
-    '#messages',
-    '#wipe',
-    '#result-link',
-  ])
-    hide(s, true)
-  $('#gain').classList.remove('bright')
-  write('#action', t.action)
-  front = undefined
-  historyPosts = []
-  socialPosts = []
-  loading = false
-  lockUntil = burst = 0
-}
-function finish(live: boolean) {
-  ended = changing = true
-  clearScreen()
-  save()
-  const back = () => {
-    hide('#alone', true)
-    changing = false
-    prompt()
-    hide('#result-link', false)
-    if (live) voice(6)
+
+let streak = 0
+let shownAt = 0
+let queued = false
+function finish() {
+  working = false
+  shownAt = performance.now()
+  const now = job
+  const typed = ownText ? input.value.trim() : ''
+  knob.classList.remove('working')
+  const planName = document.body.dataset.plan
+  label.textContent = has('bots') ? tr('Läuft.', 'Running.') : game.made ? tr('Generieren', 'Generate') + (planName ? ' ' + planName : '') : tr('Noch eins', 'One more')
+  label.classList.toggle('long', !!planName && planName.length > 4)
+  fill.style.width = '0'
+  done(++streak % 8)
+  release(skin())
+  const each = game.perPic() * (now.ask ? worth(now.ask) * game.slots() : 1)
+  for (const [i, s] of open.entries()) {
+    if (s.img) {
+      const el = s.img.cloneNode() as HTMLImageElement
+      el.alt = now.pics[i].wish
+      $('canvas', s.el).replaceWith(el)
+      $('.cap', s.el).textContent = s.wish!
+    } else answered()
+    s.el.classList.add('done')
+    if (open.length < 4) game.earn(each, s.el.getBoundingClientRect())
   }
-  if (live) {
-    write('#alone', c.outro + ' · 1')
-    hide('#alone', false)
-    window.setTimeout(back, 2300)
-  } else back()
+  if (open.length > 3) game.earn(each * open.length, stage.getBoundingClientRect())
+  game.made += open.length
+  // A text answer has said enough by itself.
+  if (typed && !now.ask) void tell(tr(`„${typed}“, tolle Idee! Ich habe stattdessen Folgendes gemacht: ${now.pics[0].wish}.`, `“${typed}”. What a great idea! I made this instead: ${now.pics[0].wish}.`), 3000)
+  // Later the mouth only speaks when it matters. Otherwise nobody would listen.
+  else if (!has('schnell') && !now.star && !now.ask) void tell(now.pics[0].reply)
+  if (!now.ask) publish(now.pics)
+  if (now.star) void big(now.pics[0])
+  milestones()
+  job = later ?? plan()
+  later = undefined
+  job.pics.forEach((x) => load(x.src))
+  const mine = game.made
+  void wait(game.made === 1 ? 900 : 260).then(() => {
+    if (!working && mine === game.made) void wish(wanted())
+  })
 }
-function fresh(won: boolean) {
-  if (dialog.open) dialog.close()
-  game = won ? restart(game) : createGame()
-  clearScreen()
-  save(true)
-  choices = {}
-  offers = []
-  era = 1
-  ended = changing = false
-  layer = finalAt = -1
-  shopKey = ''
-  cursor =
-    matches =
-    lastCount =
-    remainingBoost =
-    autoSeq =
-    lastWall =
-    lastNotice =
-    lastBooth =
-    lastClutter =
-    lastHelp =
-    lastInput =
-      0
-  prompt()
-  render()
+/** One picture leaves the machine and takes the whole stage. */
+async function big(x: Pic) {
+  const s = open[0]
+  const wish = s.wish!
+  await wait(420)
+  const r = s.el.getBoundingClientRect()
+  // The next one starts to form while everybody looks at this one.
+  if (open[0] === s) dream()
+  stars++
+  await premiere({ ...x, wish }, x === first ? 'first' : 'bild-' + stem(x), r, x === first ? 0 : gift(9))
+  shownAt = performance.now() - 5000
+  if (stars % 4 === 0) viral()
 }
-$('#result-link').onclick = async () => {
-  const stats = [
-    [t.posts, fmt(game.posts)],
-    [t.fingers, fmt(game.fingers)],
-    [t.shrimp, fmt(game.shrimp)],
-    [t.dismissed, fmt(game.dismissed)],
-    [t.time, Math.floor(game.seconds / 60) + ':' + String(Math.floor(game.seconds % 60)).padStart(2, '0')],
-  ]
-  modal(
-    c.again,
-    '<p class="fine">' +
-      c.task +
-      ' · ' +
-      matches +
-      '/5</p><dl>' +
-      stats.map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>').join('') +
-      '</dl><div class="actions"><button id="share" class="primary" disabled>' +
-      t.share +
-      '</button><button class="minor" disabled id="download">' +
-      t.download +
-      '</button></div>',
-  )
-  const share = $<HTMLButtonElement>('#share'),
-    download = $<HTMLButtonElement>('#download')
-  try {
-    const m = await import('./share')
-    const file = await m.card(c.score, c.alone, stats)
-    share.onclick = () => void m.share(file, lang)
-    download.onclick = () => m.download(file)
-    share.disabled = download.disabled = false
-  } catch {
-    if (share.isConnected)
-      write('#error', pair('Karte konnte nicht erstellt werden.', 'Unable to create card.'))
+const prizes: [number, Line, string][] = [[1000, 'tausend', tr('1.000 Likes', '1,000 likes')], [1_000_000, 'million', tr('1 Mio. Likes', '1 million likes')]]
+/** Round numbers win a golden finger. */
+function awards() {
+  const next = prizes[0]
+  if (!next || game.act > 1 || game.total < next[0] || game.paused || game.busy || working) return
+  prizes.shift()
+  void premiere({ src: 'trophy', wish: next[2], reply: voice[next[1]] }, next[1], likesEl.getBoundingClientRect(), 0, true)
+}
+const skin = () => (has('nudel') ? 'noodle' : has('finger1') ? 'flesh' : 'plain')
+/** With the finger hired, the machine starts itself. Called every frame. */
+function autopilot(now: number) {
+  if (!has('auto') || working || game.paused || game.act > 1 || document.body.classList.contains('ka-nohand')) return
+  const rest = stage.classList.contains('nq') ? (held() ? Infinity : 0) : has('bots') ? 160 : 1050
+  if (now - shownAt > rest / speed) {
+    bump(knob, 'poked')
+    noodles.kick(has('bots') ? 2 : 4)
+    if (!has('bots')) press(0, skin())
+    flinch()
+    begin()
   }
 }
-function localize() {
-  t = locales[lang]
-  c = copy[lang]
-  number = new Intl.NumberFormat(lang, { notation: 'compact', maximumFractionDigits: 1 })
-  document.documentElement.lang = lang
-  document.title = 'One More Slop – ' + pair('Das KI-Slop-Klickspiel', 'AI Slop Clicker Game')
-  write('#lang-code', lang.toUpperCase())
-  label('#language', t.language)
-  label('#dice', t.shuffle)
-  label('#settings', t.settings)
-  for (const el of document.querySelectorAll('.close-panel')) el.setAttribute('aria-label', t.close)
-  write('#action', loading ? c.waiting : t.action)
-  write('#result-link', c.again + ' ↗')
-  for (const id of ['legal', 'privacy'] as const) {
-    write('#' + id, t[id])
-    $<HTMLAnchorElement>('#' + id).href = t.prefix + (id === 'legal' ? '/impressum/' : '/datenschutz/')
-  }
-  preferences()
-  if (!custom) prompt()
-  if (front) present(front, false)
-  wall()
-  archivePrevious()
-  layer = -1
-  render()
-}
-$('#language').onclick = () => {
-  lang = languages[(languages.indexOf(lang) + 1) % languages.length]
-  history.replaceState(null, '', '/' + lang + '/' + (demo ? location.search : ''))
-  localize()
-}
-if (front) {
-  for (let i = 1; i <= Math.min(9, game.clicks - 1, Math.max(0, cursor - 1)); i++)
-    historyPosts.push(sample(era, cursor - i - 1, game.clicks - i))
-  if (era >= 3) socialPosts = historyPosts.slice(0, 4)
-}
-localize()
-if (ended) finish(false)
-if (import.meta.env.DEV && demo) {
-  $('#mode').setAttribute('disabled', '')
-  $('footer').insertAdjacentHTML('afterbegin', '<b>DEMO</b>')
-  if (demoEvent) void openBeat(demoEvent)
-}
-let last = performance.now(),
-  savedAt = game.seconds
-document.addEventListener('visibilitychange', () => {
-  last = performance.now()
-  if (document.hidden) {
-    stopHold()
-    stopVoice()
-    document.querySelectorAll('video').forEach((v) => v.pause())
-    save()
-  } else preferences()
-})
-setInterval(() => {
-  const now = performance.now()
-  const delta = Math.min(1, (now - last) / 1000)
-  last = now
-  if (
-    document.hidden ||
-    dialog.open ||
-    ended ||
-    changing ||
-    !game.total ||
-    body.classList.contains('entering')
-  )
+
+function go() {
+  lastInput = performance.now()
+  if (game.onPress) return game.onPress()
+  if (game.paused || game.act > 1) return
+  noodles.kick(5)
+  flinch()
+  shake()
+  if (!working) {
+    press(0, skin())
+    // A finished picture can be looked at for a moment, however fast somebody presses.
+    const left = (has('bots') || !game.made ? 0 : stage.classList.contains('nq') ? 1000 : 820) / speed - (performance.now() - shownAt)
+    if (left <= 0) begin()
+    else if (!queued) {
+      queued = true
+      setTimeout(() => ((queued = false), begin()), left)
+    }
     return
-  tick(game, delta)
-  updatePhase()
-  render()
-  if (Math.abs(game.seconds - savedAt) > 4) {
-    save()
-    savedAt = game.seconds
   }
-  if (readyForFinal(game)) return
-  if (
-    front &&
-    game.levels.bots &&
-    !body.dataset.panel &&
-    !loading &&
-    game.seconds - lastReaction > Math.max(1.7, 9 - era * 1.35)
-  ) {
-    const row = $('#reaction .comment')
-    if (row) {
-      row.outerHTML = comment(front, lang, game.levels.bots, ++reactionIndex)
-      if (!options.motion)
-        $('#reaction .comment').animate(
-          [
-            { opacity: 0, translate: '0 6px' },
-            { opacity: 1, translate: '0 0' },
-          ],
-          { duration: 280 },
-        )
+  p = Math.min(1, p + (has('auto') ? 0.16 : 0.1))
+  press(p, skin())
+  const r = button.getBoundingClientRect()
+  spark(r.left + r.width * (0.2 + Math.random() * 0.6), r.top + 6)
+  bump(stage, 'jolt')
+}
+button.addEventListener('pointerdown', (e) => {
+  e.preventDefault()
+  unlock()
+  go()
+})
+// Keyboard users press Enter or Space; the pointer is already handled above.
+button.addEventListener('click', (e) => {
+  if (e.detail === 0) go()
+})
+addEventListener('pointerdown', unlock, true)
+addEventListener('keydown', unlock, true)
+
+// ---------------------------------------------------------------- numbers
+const likesEl = $('.likes b')
+let shown = 0
+/** A price sticker lands on the thing that earned it and then flies up to the counter. */
+game.earn = (n, r) => {
+  game.likes += n
+  game.total += n
+  const f = html(`<b class="plus">${icon.heart}${fmt(n)}</b>`)
+  const x = Math.min(innerWidth - 40, r.right - Math.min(26, r.width * 0.2))
+  const y = phone() ? r.top + 24 : r.bottom - Math.min(26, r.height * 0.2) // comments pop up over the lower half on phones
+  f.style.left = x + 'px'
+  f.style.top = y + 'px'
+  const to = $('.likes').getBoundingClientRect()
+  f.style.setProperty('--x', to.left + to.width / 2 - x + 'px')
+  f.style.setProperty('--y', to.top + to.height / 2 - y + 'px')
+  $('#fx').append(f)
+  for (let i = 0; i < 3; i++) spark(x + rnd(50) - 25, y - 10, 'up')
+  setTimeout(() => {
+    f.remove()
+    bump($('.likes'))
+  }, 900)
+}
+/** Small hearts, as in every live stream. */
+function spark(x: number, y: number, cls = '') {
+  const s = html(`<i class="spark ${cls}">${icon.heart}</i>`)
+  s.style.left = x + 'px'
+  s.style.top = y + 'px'
+  s.style.setProperty('--x', rnd(120) - 60 + 'px')
+  s.style.setProperty('--y', -30 - rnd(70) + 'px')
+  $('#fx').append(s)
+  setTimeout(() => s.remove(), cls ? 1100 : 500)
+}
+/** An exchange: every person who leaves makes room for slop. One number is the other one turned around. */
+const share = () => 100 * (1 - online / everybody())
+/** Before a purchase drives a whole group away, the first of them already leave. */
+let drift = 0
+game.leaves = (id) => {
+  const n = Math.max(1, Math.round(exits[id][0] - drift))
+  drift = 0
+  return n
+}
+let online = everybody()
+function numbers(dt: number) {
+  shown += (game.likes - shown) * Math.min(1, dt * 9)
+  if (Math.abs(game.likes - shown) < 0.6) shown = game.likes
+  const t = fmt(shown)
+  if (likesEl.textContent !== t) likesEl.textContent = t
+  const s = share()
+  $('#strip > i').style.width = Math.max(0.4, s) + '%'
+  const digits = s < 0.1 ? 4 : s < 1 ? 2 : 1
+  $('.share').innerHTML = `<b>${s.toLocaleString(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits })}${tr(' %', '%')}</b> ${phone() ? tr('Slop', 'slop') : tr('des Internets sind Slop', 'of the internet is slop')}`
+  const nextUp = ups.find((u) => !has(u.id))
+  if (nextUp && !game.paused) drift = Math.max(drift, exits[nextUp.id][0] * 0.4 * Math.min(1, game.likes / nextUp.cost))
+  const goal = everybody() - game.gone - drift
+  online = game.online = game.last || online + (Math.max(2, goal) - online) * Math.min(1, dt * 2.6)
+  const full = !phone() || !game.made
+  $('.people b').textContent = full ? Math.round(online).toLocaleString(lang) : fmt(online)
+  $('.people em').textContent = online < 1.5 ? tr('echter Mensch online', 'real person online') : !full ? tr('Menschen online', 'people online') : has('finger1') ? tr('echte Menschen online', 'real people online') : tr('echte Menschen online. Noch.', 'real people online. For now.')
+}
+
+// ---------------------------------------------------------------- the shop
+const shop = $('#shop')
+const cards = new Map<string, HTMLElement>()
+function stock() {
+  if (game.made < 2) return
+  document.body.classList.add('shop')
+  if (has('bots')) $('#shop h2').innerHTML = tr('Angebote <small>Nur noch für Maschinen</small>', 'Offers <small>Machines only</small>')
+  for (const u of ups.filter((x) => !has(x.id) && (!x.late || has('bots'))).slice(0, Math.min(phone() && innerHeight < 820 ? 2 : 3, own.size + 1))) {
+    if (cards.has(u.id)) continue
+    const c = html(`<button class="deal" data-id="${u.id}"><img alt="" src="/cut/up-${u.id}.webp"><span><b>${u.name}</b><em>${u.gain}</em><small>${u.joke}</small></span><strong><i></i><u>${fmt(u.cost)}</u>${icon.heart}</strong></button>`)
+    c.onclick = () => void purchase(u, c)
+    shop.append(c)
+    cards.set(u.id, c)
+  }
+}
+async function purchase(u: Up, c: HTMLElement) {
+  if (has(u.id) || game.paused) return
+  if (game.likes < u.cost) {
+    nope()
+    bump(c, 'no')
+    return
+  }
+  game.likes -= u.cost
+  own.add(u.id)
+  cards.delete(u.id)
+  c.classList.add('gone')
+  buy()
+  hint.textContent = ''
+  if (u.id.startsWith('finger')) fresh = [u.id === 'finger3' ? 'hand' : 'finger']
+  if (u.id === 'nudel') fresh = ['nudel', 'nudel', 'nudel']
+  if (u.id === 'kram') fresh = ['kram', 'kram', 'kram', 'kram']
+  if (u.id === 'garnele') fresh = ['garnele', 'garnele', 'garnele', 'garnele']
+  due = ['finger1', 'finger3', 'nudel', 'kram', 'garnele'].includes(u.id)
+  if (u.id === 'zwei') ownText = false
+  const room = Math.max(0.45, Math.min(1.5, (innerWidth * innerHeight) / 1_166_400))
+  pile.limit = Math.round((12 + own.size * 3.2) * room)
+  await perform(u, c)
+  c.remove()
+  stock()
+  bought(u.id)
+  shownAt = performance.now()
+  if (u.id === 'bots') {
+    pile.limit = phone() ? 130 : 260
+    void tell(tr('Ab jetzt kommentieren Bots. Die sind viel höflicher und haben immer Zeit.', 'Bots do the commenting now. They are very polite and they never sleep.'), 5000)
+  } else if (!saidEarly(u.id)) say(u.id as Line)
+  if (u.id === 'futter') void wait(26_000).then(() => second(false))
+  if (due && !working) {
+    job = plan()
+    void wish(wanted())
+  }
+}
+/** Half of the internet is slop. Nobody needs a picture button any more. */
+async function second(resume: boolean) {
+  while (game.busy || game.paused) await wait(400)
+  game.act = 2
+  const { start } = await import('./act2')
+  await start(resume, shownStats)
+}
+function shelves() {
+  for (const [id, c] of cards) {
+    const u = ups.find((x) => x.id === id)!
+    c.style.setProperty('--f', String(Math.min(1, shown / u.cost)))
+    const can = game.likes >= u.cost
+    if (can && !c.classList.contains('can')) ready()
+    c.classList.toggle('can', can)
+  }
+}
+
+// ---------------------------------------------------------------- pacing
+const shownStats = () => ({ seconds: (saved?.seconds ?? 0) + Math.round((performance.now() - began) / 1000), pictures: game.made, likes: game.total })
+let lastInput = performance.now()
+let hundred = false
+let nagged = false
+function milestones() {
+  const n = game.made
+  if (n === 1) {
+    hint.textContent = tr('Drück noch mal. Jedes Bild bringt Likes.', 'Press again. Every picture earns likes.')
+  }
+  if (n === 2) say('drueck')
+  if (n === 4 && !has('finger1')) {
+    say('menschen')
+    bump($('.people'), 'nod')
+  }
+  if (n >= 2 && !has('finger1')) hint.textContent = tr('Von Likes kaufst du mehr Finger.', 'Likes buy more fingers.')
+  if (n >= 100 && !hundred && !has('bots')) {
+    hundred = true
+    say('hundert')
+  }
+  stock()
+}
+const began = performance.now()
+let last = began
+function loop(now: number) {
+  requestAnimationFrame(loop) // first, so that one mishap never stops the game
+  const dt = Math.min(0.1, (now - last) / 1000) * speed
+  last = now
+  if (working && !game.paused) {
+    const time = job.ask ? writes(job.ask) : game.made ? seconds() : 3.8
+    p = Math.min(1, p + dt / time)
+    fill.style.width = p * 100 + '%'
+    if (p < 1) paint(now)
+    else finish()
+  } else dreaming(now)
+  if (!working && !game.paused && !nagged && !game.made && now - lastInput > 9000) {
+    nagged = true
+    void speak('warten', true)
+    hint.textContent = tr('Der große rote Knopf.', 'The big red button.')
+  }
+  autopilot(now)
+  awards()
+  chat(Math.min(0.05, dt))
+  pile.step(Math.min(0.05, dt))
+  noodles.step(dt)
+  numbers(dt)
+  shelves()
+}
+/** After a reload there is a wish in the field and something in the frame. */
+function resume() {
+  document.body.classList.add('started')
+  job = plan()
+  if (job.star) job = { pics: [nextPic()] }
+  stock()
+  fillIn(wanted())
+  dream()
+}
+if (startAt) {
+  for (const u of ups) {
+    if (u.id === startAt) {
+      game.likes = u.cost
+      game.total = u.cost * 2
+      break
     }
-    lastReaction = game.seconds
+    own.add(u.id)
+    game.gone += exits[u.id][0]
+    install(u)
   }
-  if (!body.dataset.panel && era >= 3 && game.seconds - lastWall > (era === 3 ? 15 : era === 4 ? 7 : 4)) {
-    lastWall = game.seconds
-    addFeed(sample(era, ++autoSeq, game.posts + autoSeq))
-  }
-  if (
-    game.seconds - lastBooth > 55 &&
-    game.clicks > 12 &&
-    !loading &&
-    now >= lockUntil &&
-    game.seconds - lastNotice > 7
-  ) {
-    lastBooth = game.seconds
-    if (era === 1 && game.seconds < 100) voice(10)
-    else if (era >= 3) notify('♥ ' + fmt(game.total) + ' Likes · ' + fmt(game.posts) + ' ' + t.posts)
-  }
-  trigger()
-}, 200)
+  game.made = 30
+  while (prizes[0]?.[0] < game.total) prizes.shift()
+  lastStar = performance.now()
+  rounds = 5
+  resume()
+}
+else if (saved?.own.length || saved?.made) {
+  const s = saved!
+  for (const u of ups) if (s.own.includes(u.id)) (own.add(u.id), (game.gone += exits[u.id][0]), install(u))
+  Object.assign(game, { likes: s.likes, total: s.total, made: s.made, act: s.act, store: s.store })
+  if (s.plan) document.body.dataset.plan = s.plan
+  while (prizes[0]?.[0] <= game.total) prizes.shift()
+  online = everybody() - game.gone
+  lastStar = performance.now()
+  rounds = 5
+  resume()
+  if (s.act > 1) void second(true)
+  else if (has('futter')) void wait(6000).then(() => second(false))
+}
+/** ?at=tip plays the great change, ?at=act2 starts right after it. */
+if (endAt) {
+  document.body.classList.add('started')
+  for (const u of ups) (own.add(u.id), install(u))
+  game.act = 2
+  void import('./ends').then((m) => m.finale(endAt as EndId, { seconds: 1140, pictures: 1464, likes: 859_000_000 }))
+}
+if (startAt === 'tip' || startAt === 'act2') void second(startAt === 'act2')
+setInterval(() => {
+  save(shownStats().seconds)
+  if (game.act > 1 || game.last) return // Somebody else runs the page now.
+  rotate()
+  live(performance.now())
+  void direct()
+}, 500)
+const ton = $('#ton img')
+$('#ton').onclick = () => {
+  ton.setAttribute('src', toggle() ? '/cut/ear-shut.webp' : '/cut/ear.webp')
+  tap()
+}
+const rects = (q: string) => [...document.querySelectorAll(q)].map((e) => e.getBoundingClientRect()).filter((r) => r.width)
+pile.front = () => rects('.win.front, #shop h2, .deal:not(.gone), #knob, .slot, #field, #reply p')
+pile.clear = () => rects('.likes, #hint, .mouth')
+load(first.src)
+for (const x of eras.augen.slice(0, 3)) load(x.src)
+for (const f of ['finger-a', 'finger-b', 'up-finger1']) load(`/cut/${f}.webp`)
+// The rest of the props arrive while the first pictures are being made.
+void wait(6000).then(() => ['finger-c', 'arm', 'brain', 'tangle-a', 'tangle-b', 'fork', 'shrimp', 'jesus', 'tongue', 'ear-shut', 'nose', 'pout', 'eye', 'trophy', ...ups.map((u) => 'up-' + u.id)].forEach((f) => load(`/cut/${f}.webp`)))
+if (saved?.made || startAt || endAt) people()
+else game.paused = true, fillIn(first.wish), void intro().then(() => ((game.paused = false), (lastInput = performance.now()), people(), wish(first.wish)))
+if (game.act < 2) assistant()
+addEventListener('resize', fit)
+void document.fonts.ready.then(fit)
+requestAnimationFrame(loop)

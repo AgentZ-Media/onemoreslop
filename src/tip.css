@@ -1,0 +1,38 @@
+/* prefix tp-. The page is a board that lies on a thumb. Then it is dark. */
+/* Phones make the page wider when something hangs over its edge. Not here. */
+.tp-html { background: #010102; overflow: hidden; contain: paint; }
+#tp-back, #tp-front { position: fixed; inset: 0; overflow: hidden; pointer-events: none; } #tp-back { z-index: -1; } #tp-front { z-index: 40; }
+
+/* ------------------------------------------------ the board */
+.tp-html > body { background: none; } .tp-board { overflow: visible; transform-origin: 50% 100%; cursor: pointer; } .tp-board > * { transition: none; }
+.tp-board #ground { border-radius: 26px 26px 0 0; } .tp-board #cr-crowd, .tp-board #cr-talk { opacity: 0; transition: opacity .25s; }
+.tp-dark > :not(.cx-say, #menu) { display: none !important; }
+.tp-item { animation: none !important; transition: none !important; } .tp-out { visibility: hidden !important; }
+.tp-loose { position: fixed; inset: 0; pointer-events: none; } .tp-loose > .tp-pic { position: absolute; background: #fff; border-radius: 9px; box-shadow: var(--shadow); } .tp-pic > * { position: absolute; left: 5.500%; top: 4.900%; width: 89%; aspect-ratio: 1; object-fit: cover; } .tp-pic.tp-raw { background: none; box-shadow: none; } .tp-raw > * { inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+.tp-pic { filter: var(--was); } .tp-pic.tp-fly { filter: none; } .tp-board #pile { visibility: hidden; }
+/* The numbers at the top are the balance. They come down and become the beam. */
+.tp-board.tp-beam #strip { z-index: 1; } .tp-board #strip { padding: 0; height: 34px; justify-content: stretch; background: #17131a; border: 0; box-shadow: none; transition: height .3s steps(5); } .tp-board #strip > span { width: 50%; text-align: center; font-weight: 650; white-space: nowrap; overflow: hidden; }
+.tp-board #strip > i { display: block; transition: none; background: var(--red) !important; width: 50% !important; box-shadow: none; } .tp-board #strip > :not(i, span) { display: none; } .tp-board .share { visibility: visible !important; display: block !important; }
+.tp-board.tp-even #strip { height: 88px; font-size: clamp(.8rem, 1.900vw, 1.500rem); } .tp-board.tp-even #strip b { display: block; font-size: 1.900em; line-height: 1.050; }
+.tp-thumb { position: absolute; left: 50%; aspect-ratio: 789 / 900; translate: -50% 0; background: url(/cut/kai.webp) 0 0 / 100% 100%; clip-path: polygon(26.300% -1%, 73% -1%, 73% 55%, 70.900% 57%, 70.900% 71%, 73% 75%, 73% 90%, 26% 90%, 26% 75%, 29.100% 71%, 29.100% 57%, 26.300% 55%); }
+.tp-straw { position: absolute; left: 0; top: 0; background: #fff; border-radius: 6px; box-shadow: 0 6px 20px #0008; } .tp-straw img { width: calc(100% - 10px); margin: 5px; aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
+.tp-folk { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; }
+#tp-front > #brand, #tp-front > #ton, #tp-front > #flip { pointer-events: auto; } #tp-front > #ton, #tp-front > #flip { opacity: .55; } #tp-front > #ton:hover, #tp-front > #flip:hover { opacity: 1; }
+
+/* ------------------------------------------------ the only light in the room */
+.tp-light { position: absolute; left: 50%; top: 40%; width: 130vmax; height: 90vmax; translate: -50% -50%; background: radial-gradient(closest-side, #ffffff14, #ffffff08 45%, transparent); opacity: 0; transition: opacity .12s steps(2), top .7s cubic-bezier(.6, 0, .2, 1); }
+.tp-chat { position: absolute; z-index: 5; left: 50%; top: 39%; translate: -50% -50%; width: min(780px, 88vw); color: #fff; font: 600 clamp(1.500rem, 3.500vw, 3rem)/1.240 var(--text); letter-spacing: -.015em; text-shadow: 0 0 34px #ffffff59; user-select: none; transition: top .7s cubic-bezier(.6, 0, .2, 1); }
+.tp-chat p { margin: 0; min-height: 1.240em; } .tp-chat p.tp-you { color: #a59fab; } .tp-chat p.tp-gone { opacity: 0; transition: opacity .3s; } .tp-chat.tp-up { top: 12%; text-align: center; } .tp-up p:not(:last-of-type) { display: none; }
+.tp-caret { display: inline-block; width: .5em; height: 1.050em; margin-left: .08em; background: var(--red); vertical-align: -.18em; box-shadow: 0 0 26px #f0341a8c; animation: tp-blink 1s steps(1) infinite; } @keyframes tp-blink { 50% { opacity: 0 } }
+.tp-chat form { position: relative; display: flex; align-items: center; pointer-events: auto; margin-top: .35em; } .tp-chat input { width: 100%; min-height: 48px; border: 0; padding: 0; background: none; color: #fff; caret-color: var(--red); outline: 0; user-select: text; -webkit-user-select: text; } .tp-chat form .tp-caret { position: absolute; left: 0; pointer-events: none; } .tp-chat form:focus-within .tp-caret { left: -.75em; } .tp-chat form.tp-typed .tp-caret { opacity: 0; animation: none; }
+.tp-picks { display: flex; flex-wrap: wrap; gap: 12px; margin-top: .7em; pointer-events: auto; } .tp-picks button { min-height: 48px; padding: 0 24px 2px; border-radius: 99px; color: #fff; box-shadow: inset 0 0 0 2px #ffffff8c; font: 650 clamp(1rem, 1.500vw, 1.250rem)/1 var(--text); animation: tp-pick .2s steps(3) backwards; } .tp-picks button:nth-child(2) { animation-delay: .12s; } .tp-picks button:nth-child(3) { animation-delay: .24s; } @keyframes tp-pick { from { opacity: 0; transform: translateY(12px) } }
+.tp-picks button:hover { background: #fff; color: #010102; } .tp-picks button:active { transform: scale(.94); } .tp-picks :focus-visible { outline-color: var(--sun); }
+
+/* ------------------------------------------------ what crawls in the dark */
+.tp-kai { position: absolute; left: 50%; bottom: max(5vh, 34px); height: min(66vh, 620px, 108vw); translate: -50% 0; transition: translate .5s steps(8), scale .5s steps(8), opacity .5s steps(6); transform-origin: 50% 100%; }
+.tp-kai.tp-off { translate: -96% 0; scale: .62; opacity: 0; }
+.tp-kai.tp-loosely .cx-breath, .tp-kai.tp-loosely .cx-all { animation: none; } .tp-kai.tp-loosely :is(.cx-trunk, .cx-foot, .cx-side, .cx-floor) { visibility: hidden; } .tp-kai.tp-loosely .cx-lid { visibility: hidden; } .tp-kai.tp-loosely .cx-shut .cx-lid { visibility: visible; }
+.tp-kai.tp-thumbed .cx-trunk, .tp-kai.tp-footed .cx-foot, .tp-kai.tp-footed .cx-floor, .tp-kai.tp-armed .cx-side { visibility: visible !important; }
+.tp-night { position: absolute; z-index: 2; inset: 0; background: radial-gradient(75vmin 62vmin at 50% 62%, transparent 24%, #01010299 72%, #010102cc); transition: opacity .8s steps(8); } .tp-night.tp-day { opacity: 0; }
+@media (max-width: 859px) { .tp-chat { top: 34%; } .tp-chat.tp-up { top: 15%; } .tp-picks { gap: 9px; } .tp-picks button { padding: 0 17px 2px; } .tp-kai { bottom: 58px; } .tp-kai.tp-off { translate: -50% -14vh; } }
+@media (prefers-reduced-motion: reduce) { .tp-caret { animation: none; } }

@@ -1,0 +1,27 @@
+/* prefix cr-. The little people stand in front of the table and behind everything that can be pressed. */
+#cr-crowd { position: fixed; z-index: 0; left: 0; top: 0; width: 100%; pointer-events: none; } #cr-crowd.cr-out { opacity: 0; transition: opacity .6s; }
+.cr-on #cr-crowd { z-index: 50; background: #fff; }
+#cr-talk { position: fixed; z-index: 5; inset: 0; pointer-events: none; overflow: hidden; } .cr-on #cr-talk { z-index: 51; }
+.cr-say { position: absolute; left: 0; top: 0; width: max-content; max-width: min(250px, 58vw); background: #fff; border-radius: 13px; box-shadow: var(--shadow); padding: 6px 11px 7px; font-size: .95rem; font-weight: 650; line-height: 1.200; text-wrap: balance; } .cr-say::after { content: ""; position: absolute; left: var(--at); bottom: -5px; width: 11px; height: 11px; margin-left: -5px; background: inherit; transform: rotate(45deg); border-radius: 0 0 3px; }
+.cr-hand, .cr-hand main { cursor: pointer; }
+
+/* ------------------------------------------------ the opening */
+.cr-on main, .cr-on #strip, .cr-on #flip, .cr-on #brand { visibility: hidden; } .cr-on #brand .law { visibility: visible; }
+.cr-open main { animation: cr-fade .35s .6s backwards; } @keyframes cr-fade { from { opacity: 0 } }
+.cr-open .mouth, .cr-wait .people { visibility: hidden; }
+#cr-intro { position: fixed; z-index: 52; inset: 0; cursor: pointer; overflow: hidden; }
+.cr-sum { position: absolute; left: 0; right: 0; top: 11vh; display: grid; justify-items: center; gap: .1em; text-align: center; -webkit-text-stroke: 16px #fff; paint-order: stroke fill; }
+.cr-sum b { font: 900 clamp(2.700rem, 9.600vw, 9rem)/1 var(--text); letter-spacing: -.035em; font-variant-numeric: tabular-nums; } .cr-sum i { font-style: normal; font-variant-numeric: normal; } .cr-sum span { font: 400 clamp(1.500rem, 3.300vw, 2.700rem)/1.200 var(--fat); min-height: 1.200em; }
+.cr-in { animation: cr-in .24s cubic-bezier(.2, 1.500, .4, 1); } @keyframes cr-in { from { transform: translateY(.4em) scale(.8); opacity: 0 } }
+.cr-full .cr-sum b { animation: cr-full .4s cubic-bezier(.2, 1.500, .4, 1); } @keyframes cr-full { 40% { transform: scale(1.080) } }
+.cr-you { position: absolute; left: 0; top: 0; font: 400 1.050rem/1 var(--fat); background: var(--red); color: #fff; border-radius: 99px; padding: 4px 10px 6px; opacity: 0; } .cr-you.cr-far { opacity: 1; transition: opacity .3s; }
+.cr-mouth { position: absolute; left: 50%; top: 60%; width: min(470px, 78vw, 56vh); aspect-ratio: 1; translate: -50% -50%; transform: translateY(-120vh); background: url(/cut/mouth.webp) 0 0 / 200% auto no-repeat; filter: drop-shadow(0 12px 12px #17131a66); }
+.cr-mouth[data-m="1"] { background-position: 100% 0; } .cr-mouth[data-m="2"] { background-position: 0 100%; } .cr-mouth[data-m="3"] { background-position: 100% 100%; }
+.cr-mouth.cr-fall { transform: none; transition: transform .23s cubic-bezier(.6, 0, 1, .8); } .cr-hit .cr-mouth { animation: cr-squash .42s; } @keyframes cr-squash { 0% { transform: scale(1.250, .62) translateY(18%) } 45% { transform: scale(.94, 1.100) translateY(-6%) } 75% { transform: scale(1.030, .97) } }
+.cr-hit .cr-sum { animation: cr-jolt .4s cubic-bezier(.2, .8, .4, 1); } @keyframes cr-jolt { 25% { transform: translateY(-34px) rotate(-1.500deg) } 70% { transform: translateY(6px) } }
+.cr-line { position: absolute; left: 0; right: 0; top: calc(60% + min(200px, 33vw, 24vh)); text-align: center; font: 400 clamp(1.600rem, 4vw, 3.200rem)/1.050 var(--fat); color: var(--red); -webkit-text-stroke: 14px #fff; paint-order: stroke fill; }
+.cr-skip { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; min-height: 40px; padding: 0 18px; border-radius: 99px; background: #fff; color: #6c6470; font-size: .95rem; font-weight: 650; } .cr-skip:hover { color: var(--ink); } .cr-skip:active { scale: .95; }
+.cr-off { pointer-events: none; } .cr-off .cr-you, .cr-off .cr-line, .cr-off .cr-skip, .cr-off .cr-sum span { display: none; } .cr-hit .cr-you, .cr-hit .cr-skip { display: none; }
+.cr-land { display: inline-block; animation: cr-land .5s cubic-bezier(.2, 1.500, .4, 1); } @keyframes cr-land { 25% { transform: scale(1.200) } }
+@media (max-width: 859px) { .cr-sum { top: 9vh; -webkit-text-stroke-width: 10px; } .cr-line { -webkit-text-stroke-width: 10px; } }
+.cr-me { position: absolute; left: 50%; top: 60%; height: min(48vh, 420px); translate: -50% -50%; visibility: hidden; transition: scale .5s cubic-bezier(.6, 0, .2, 1); } .cr-me.on { visibility: visible; animation: slap .24s steps(4); }
