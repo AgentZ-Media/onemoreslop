@@ -8,7 +8,7 @@
     "stats": "node scripts/stats.mjs",
     "preview": "vite preview",
     "test": "node tests/monkey.mjs \"?s=6\" \"?s=6&lang=en|phone\" \"?at=kram&s=4\" \"?at=keller-in&s=4|phone\" \"?at=web-in&s=4&lang=en\" \"?at=video-in&s=4|phone\"",
-    "deploy": "node scripts/sounds.mjs && npm run build && wrangler deploy"
+    "deploy": "node scripts/sounds.mjs && npm run build && npx wrangler deploy"
   },
   "license": "MIT",
   "type": "module",
