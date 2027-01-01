@@ -1,0 +1,127 @@
+{
+ "b-gr-auf": {
+  "de": "Amtsgericht Baggersee, Saal sechs. Bitte erheben Sie sich.",
+  "en": "Little Puddle District Court, room six. All rise.",
+  "who": "voss"
+ },
+ "b-gr-steht": {
+  "de": "So steht es im Protokoll.",
+  "en": "It is in the minutes.",
+  "who": "voss"
+ },
+ "b-gr-ohr": {
+  "de": "Das linke Ohr. Das ist von mir.",
+  "en": "The left ear. That one is mine.",
+  "who": "marlene"
+ },
+ "b-gr-pferd": {
+  "de": "Elf Stimmen für schuldig. Und ein Pferd.",
+  "en": "Eleven votes for guilty. And one horse.",
+  "who": "voss"
+ },
+ "b-gr-urteil": {
+  "de": "Vierzigtausend Stunden. Selbst zeichnen.",
+  "en": "Forty thousand hours. Of drawing it yourself.",
+  "who": "voss"
+ },
+ "b-gr-viel": {
+  "de": "Ist das viel?",
+  "en": "Is that a lot?",
+  "who": "kai"
+ },
+ "b-gr-mir": {
+  "de": "So viel wie bei mir.",
+  "en": "It is what I did.",
+  "who": "marlene"
+ },
+ "b-gr-letzte": {
+  "de": "Der letzte ist gut.",
+  "en": "The last one is good.",
+  "who": "marlene"
+ },
+ "b-st-elf": {
+  "de": "Wir sind elf. Das hat uns nie jemand erklärt.",
+  "en": "There are eleven of us. Nobody ever explained that.",
+  "who": "kevin"
+ },
+ "b-st-pause": {
+  "de": "Forderung eins. Eine Pause.",
+  "en": "Demand one. A break.",
+  "who": "kevin"
+ },
+ "b-st-elfter": {
+  "de": "Kennt eigentlich jemand den Elften?",
+  "en": "Does anybody actually know number eleven?",
+  "who": "kevin"
+ },
+ "b-st-union": {
+  "de": "Ich bin jetzt in der Gewerkschaft.",
+  "en": "I have joined the union.",
+  "who": "horst"
+ },
+ "b-st-noch": {
+  "de": "Und dann sagt immer einer: noch eins.",
+  "en": "And then somebody always says: one more.",
+  "who": "kevin"
+ },
+ "b-rk-spiel": {
+  "de": "Kai hat ein Spiel gebaut. Es heißt One More Slop.",
+  "en": "Kai built a game. It is called One More Slop.",
+  "who": "voss"
+ },
+ "b-rk-vorletzte": {
+  "de": "Das ist der Vorletzte.",
+  "en": "This is the second to last.",
+  "who": "voss"
+ },
+ "b-os-abend": {
+  "de": "Guten Abend. Ich bin Kai. Willkommen zum Goldenen Finger.",
+  "en": "Good evening. I am Kai. Welcome to the Golden Finger.",
+  "who": "kai"
+ },
+ "b-os-rolle": {
+  "de": "Beste Hauptrolle. Nominiert sind:",
+  "en": "Best Actor. The nominees are:",
+  "who": "kai"
+ },
+ "b-os-wow": {
+  "de": "Das ist ja eine Überraschung.",
+  "en": "Well, this is a surprise.",
+  "who": "kai"
+ },
+ "b-os-danke": {
+  "de": "Danke. Ich habe das ganz allein geschafft.",
+  "en": "Thank you. I did this all by myself.",
+  "who": "kai"
+ },
+ "b-os-leute": {
+  "de": "Bis auf acht Milliarden Leute.",
+  "en": "Except for eight billion people.",
+  "who": "kai"
+ },
+ "b-os-marlene": {
+  "de": "Und Marlene. Für die Vorlage.",
+  "en": "And Marlene. For the original.",
+  "who": "kai"
+ },
+ "b-os-schoen": {
+  "de": "Das ist schön.",
+  "en": "This is beautiful.",
+  "who": "rita"
+ },
+ "b-au-raus": {
+  "de": "Geh bitte raus. Eine Minute reicht.",
+  "en": "Please go outside. One minute will do.",
+  "who": "voss"
+ },
+ "b-au-essen": {
+  "de": "Sie bleibt zum Essen.",
+  "en": "She is staying for dinner.",
+  "who": "voss"
+ },
+ "b-da-eins": {
+  "de": "Machst du noch eins?",
+  "en": "Will you make one more?",
+  "who": "kai"
+ }
+}

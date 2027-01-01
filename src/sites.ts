@@ -1,9 +1,10 @@
-import type { Style } from './act2'
 import { esc, html, images, load } from './kit'
 import { tr } from './lang'
 
 // What the machine builds: landing pages for things nobody had a problem with. And nine pages people made themselves.
 
+/** The fashions, in order. 'roh' is what a page looks like before anybody had taste, 'alt' the old internet, seen from far away. */
+export type Style = 'roh' | 'indigo' | 'neon' | 'creme' | 'zeitung' | 'alt'
 export type Site = {
   /** Position in the list of ideas. Also decides layout and brightness, so a page stays recognisable through every relaunch. */
   seed: number
@@ -26,26 +27,26 @@ const pic = (p: string) => (p.length === 1 ? `/web/s${p}.webp` : `/pic/${p}.webp
 // address | picture | name | headline | subline | button | three features | quote | who
 const ideas = tr(
   `loeffelflow|0|Löffelflow|Suppe, neu *gedacht.*|Die erste Plattform, die zwischen Teller und Mund vermittelt.|Kostenlos löffeln|Echtzeit-Löffel|Suppen-Dashboard|Gabel-Modus (Beta)|Früher habe ich einfach gegessen.|Katrin V., Suppe
-dertisch|7|Der Tisch|Der Tisch. Jetzt als *Abo.*|Vier Beine ab 9 im Monat. Das vierte gibt es im Pro-Tarif.|Tisch abonnieren|Platte in der Cloud|Beine auf Abruf|Kündbar im Stehen|Er wackelt nur, wenn die Zahlung hängt.|Uwe R., sitzt
+dertisch|7|Der Tisch|Der Tisch. Jetzt als *Abo.*|4 Beine ab 9 im Monat. Das 4. gibt es im Pro-Tarif.|Tisch abonnieren|Platte in der Cloud|Beine auf Abruf|Kündbar im Stehen|Er wackelt nur, wenn die Zahlung hängt.|Uwe R., sitzt
 nudge|2|Nudge|Erinnert Ihre *Erinnerungen.*|Damit Sie nie wieder vergessen, dass Sie etwas nicht vergessen wollten.|Erinnern lassen|Erinnerung an Erinnerung|Vergessen per Klick|Ping um 3 Uhr nachts|Ich wollte hier noch etwas schreiben.|Petra L.
 roest|4|Röst|Brot, aber *warm.*|Unsere KI erkennt Toast an der Form. Meistens ist es Toast.|Toast anfragen|Krümel-Analyse|Bräune nach Datenlage|Butter folgt in Q3|Es war Knäckebrot.|Ingo F., Pilotkunde
 treppio|8|Treppio|Treppen. Ohne *Stufen.*|Wir haben das Gehen entfernt. Übrig blieb die Höhe.|Hochkommen|Geländer als Service|Oben in Echtzeit|Unten inklusive
-schlummr|1|Schlummr|Schlafen Sie *produktiver.*|Ihr Kissen schickt morgens einen Bericht an Ihren Chef.|Jetzt müde werden|Träume als PDF|Schnarch-Export|Decke mit Zielvorgabe|Ich habe im Schlaf zwei Meetings zugesagt.|Holger B., wach
-paarweise|3|Paarweise|Die zweite *Socke.* Vorhergesagt.|Unsere KI weiß, wo sie ist. Sie sagt es nur nicht.|Socke suchen|Links-Erkennung|Trommel-Ortung|Trauerbegleitung
+schlummr|1|Schlummr|Schlafen Sie *produktiver.*|Ihr Kissen schickt morgens einen Bericht an Ihren Chef.|Jetzt müde werden|Träume als PDF|Schnarch-Export|Decke mit Zielvorgabe|Ich habe im Schlaf 2 Meetings zugesagt.|Holger B., wach
+paarweise|3|Paarweise|Die 2. *Socke.* Vorhergesagt.|Unsere KI weiß, wo sie ist. Sie sagt es nur nicht.|Socke suchen|Links-Erkennung|Trommel-Ortung|Trauerbegleitung
 gestr|8|Gestr|Das Wetter von *gestern.* Heute.|Mit 99,8 Prozent Trefferquote. Einmal lagen wir daneben.|Rückblick starten|Regen im Nachhinein|Jacke, die Sie hätten nehmen sollen|Archiv bis Dienstag
 atmo|1|Atmo|Atmen war noch nie so *einfach.*|Ein. Das Ausatmen schalten Sie im Pro-Tarif frei.|7 Tage gratis atmen|Ein|Aus (Pro)|Luft anhalten (Team)|Plötzlich musste ich darüber nachdenken.|Anja S., atmet
-klinq|2|Klinq|Türen öffnen. *Intelligent.*|Vor dem Öffnen fragt sie dreimal nach. Danach ist es meist erledigt.|Klopfen|Klinke mit Meinung|Schwelle in HD|Durchgang (Warteliste)
+klinq|2|Klinq|Türen öffnen. *Intelligent.*|Vor dem Öffnen fragt sie 3-mal nach. Danach ist es meist erledigt.|Klopfen|Klinke mit Meinung|Schwelle in HD|Durchgang (Warteliste)
 tropf|7|Tropf|Ihre Pflanze hat jetzt ein *Postfach.*|Sie schreibt, wenn sie Durst hat. Sie schreibt viel.|Gießen delegieren|Blatt-Tickets|Erde nach Maß|Verwelken mit Verlauf|1.204 ungelesene Nachrichten vom Ficus.|Doris H.
 findr|5|Findr|Der Schlüssel liegt, wo er *liegt.*|Wir bestätigen Ihnen in Sekunden, dass Sie ihn verloren haben.|Verlust bestätigen|Jackentaschen-Index|Zuletzt gesehen: ja|Türmatten-Scan
-langbrief|0|Langbrief|Aus einem Satz werden *zwölf Seiten.*|Damit Ihr Kollege sieht, wie viel Mühe Sie sich gemacht hätten.|Satz aufblasen|Einleitung zur Einleitung|Fazit vorab|Danke für nichts
-kuerzr|6|Kürzr|Aus zwölf Seiten wird *ein Satz.*|Für alle, deren Kollegen Langbrief benutzen.|Text zusammenstauchen|Liest für Sie|Versteht für Sie|Nickt für Sie|Es war der Satz, den mein Kollege eingegeben hatte.|Marion T.
+langbrief|0|Langbrief|Aus einem Satz werden *12 Seiten.*|Damit Ihr Kollege sieht, wie viel Mühe Sie sich gemacht hätten.|Satz aufblasen|Einleitung zur Einleitung|Fazit vorab|Danke für nichts
+kuerzr|6|Kürzr|Aus 12 Seiten wird *ein Satz.*|Für alle, deren Kollegen Langbrief benutzen.|Text zusammenstauchen|Liest für Sie|Versteht für Sie|Nickt für Sie|Es war der Satz, den mein Kollege eingegeben hatte.|Marion T.
 schirmherr|1|Schirmherr|Der Schirm, der *mitdenkt.*|Er öffnet sich, sobald er es für richtig hält. Bisher immer drinnen.|Schirm aufspannen|Niesel-Benachrichtigung|Griff mit Haltung|Wind (Fehler bekannt)
 oma-ruft-an|2|OmaRuftAn|Oma ruft an. *Automatisch.*|Sie müssen nicht mehr rangehen. Sie muss nicht mehr anrufen.|Kontakt pflegen|Hast du gegessen? 24/7|Wetter von beiden Seiten|Auflegen ohne Schuld|Die beiden Bots verstehen sich prächtig.|Oma
 wasserly|1|Wasserly|Wasser. Jetzt *nass.*|Wir haben Wasser von Grund auf neu entwickelt. Es ist wieder Wasser.|Glas füllen|Durst-Prognose|Tropfen in HD|Hahn nach unten
 gassi|3|Gassi|Gassi gehen ohne *Hund.*|Dieselbe Leine, dieselbe Runde, kein Fell auf dem Sofa.|Leine nehmen|Stöckchen-Simulation|Beutel, leer|Andere Hunde grüßen
-pssst|6|Pssst|Stille. Jetzt mit *Ton.*|Zwölf Stunden nichts, von einer KI eingesprochen.|Ruhe abspielen|Schweigen in 140 Sprachen|Pause im Hintergrund|Werbung dazwischen
+pssst|6|Pssst|Stille. Jetzt mit *Ton.*|12 Stunden nichts, von einer KI eingesprochen.|Ruhe abspielen|Schweigen in 140 Sprachen|Pause im Hintergrund|Werbung dazwischen
 montagplus|5|Montag Plus|Montag. Aber *jeden Tag.*|Unsere Kunden lieben Montag. Unsere Kunden sind Kalender.|Woche beginnen|Kaffee vorausgesetzt|Mittwoch entfernt|Freitag auf Anfrage
-nickr|0|Nickr|Nickt für Sie in *Meetings.*|Ein Video von Ihnen, das zustimmt. Niemand hat es bisher bemerkt.|Zustimmen lassen|Tiefes Nicken|Mhm in Stereo|Kopfschütteln (Enterprise)|Wir waren acht. Alle acht waren Nickr.|Jens O., Teamleitung
+nickr|0|Nickr|Nickt für Sie in *Meetings.*|Ein Video von Ihnen, das zustimmt. Niemand hat es bisher bemerkt.|Zustimmen lassen|Tiefes Nicken|Mhm in Stereo|Kopfschütteln (Enterprise)|Wir waren 8. Alle 8 waren Nickr.|Jens O., Teamleitung
 frosti|4|Frosti|Ihr Kühlschrank *vermisst* Sie.|Er weiß, wann Sie nachts kommen. Er lässt das Licht an.|Tür aufmachen|Käse-Kennzahlen|Licht mit Gedächtnis|Joghurt-Mahnwesen
 knopfwerk|1|Knopfwerk|Ein Knopf für alle *Knöpfe.*|Drücken Sie ihn, um zu sehen, welche Knöpfe Sie drücken könnten.|Drücken|Knopf (rund)|Knopf (rechteckig)|Knopf fürs Hemd (Q4)
 jasager|5|Jasager|Ein Nein ist auch nur ein *Ja.*|Wir beantworten jede Anfrage positiv. Auch diese.|Ja|Ja|Auch ja|Ja, aber freundlich
@@ -59,17 +60,17 @@ dankbot|5|Dankbot|Dankbarkeit auf *Autopilot.*|Bedankt sich in Ihrem Namen. Die 
 nullpunkt|1|Nullpunkt|Ein Loch, das zu Ihnen *passt.*|Bringen Sie einfach nichts mit. Wir kümmern uns um den Rand.|Loch anfordern|Tiefe nach Wunsch|Rand inklusive|Boden ausverkauft
 kieselstein|7|Kiesel|Ein Stein mit *Strategie.*|Er liegt. Aber er liegt mit einem Ziel.|Stein kennenlernen|Liegt|Liegt morgen auch|Krisenfest, weil Stein|Er hört zu.|Rainer N., Geologe
 knolle|3|Knolle|Die Kartoffel hat jetzt eine *App.*|Melden Sie Ihre Kartoffel an, bevor sie keimt.|Kartoffel koppeln|Schale mit Login|Festkochend per Abo|Auge mit Gesichtserkennung
-zwo|2|Zwo|Eine zweite Meinung. *Dieselbe.*|Wir fragen dasselbe Modell noch einmal, aber ernster.|Bestätigen lassen|Erste Meinung|Zweite Meinung|Einigkeit garantiert
+zwo|2|Zwo|Noch eine Meinung. *Dieselbe.*|Wir fragen dasselbe Modell noch einmal, aber ernster.|Bestätigen lassen|Erste Meinung|Zweite Meinung|Einigkeit garantiert
 klatsch|0|Klatsch|Applaus auf *Abruf.*|Für Präsentationen, Zähneputzen und das Verlassen des Hauses.|Beifall buchen|Standing Ovations (sitzend)|Zugabe-Automatik|Höfliches Husten
-zirka|8|Zirka|Weiß *ungefähr,* wie spät es ist.|Bald drei. Oder schon. Zeit ist bei uns ein Gespräch.|Zeit schätzen|Viertel vor irgendwas|Gleich (einstellbar)|Zeiger auf Anfrage|Ich war pünktlich. Der Tag war falsch.|Silke M.
+zirka|8|Zirka|Weiß *ungefähr,* wie spät es ist.|Bald 3. Oder schon. Zeit ist bei uns ein Gespräch.|Zeit schätzen|Viertel vor irgendwas|Gleich (einstellbar)|Zeiger auf Anfrage|Ich war pünktlich. Der Tag war falsch.|Silke M.
 duett|5|Duett|Ihr Bot trifft meinen *Bot.*|Sie haben sich gut verstanden. Wir sind nicht eingeladen.|Bot ausführen|Kerzenlicht (Dark Mode)|Schweigen im Chat|Zweites Date ohne Sie|Sie heiraten im Mai. Ich habe es gelesen.|Tim, 34, Single
-suchsel|6|Suchsel|Finden Sie, was Sie *nicht* gesucht haben.|Null Treffer waren gestern. Heute sind es alle.|Irgendwas suchen|Meinten Sie: etwas anderes|Treffer Seite 40|Anzeige, Anzeige, Anzeige
-deckl|4|Deckl|Der passende *Deckel.* Statistisch.|Sie haben 14 Dosen und 9 Deckel. Zwei davon kennen sich.|Dose hochladen|Deckel-Match|Rot vom Nudelsalat|Unterschrank-Ansicht|Kein Match. Aber gute Gespräche.|Gabi K.
+suchsel|6|Suchsel|Finden Sie, was Sie *nicht* gesucht haben.|0 Treffer waren gestern. Heute sind es alle.|Irgendwas suchen|Meinten Sie: etwas anderes|Treffer Seite 40|Anzeige, Anzeige, Anzeige
+deckl|4|Deckl|Der passende *Deckel.* Statistisch.|Sie haben 14 Dosen und 9 Deckel. 2 davon kennen sich.|Dose hochladen|Deckel-Match|Rot vom Nudelsalat|Unterschrank-Ansicht|Kein Match. Aber gute Gespräche.|Gabi K.
 ferienersatz|7|Ferienersatz|Urlaub, den *wir* für Sie machen.|Unsere KI war auf Mallorca. Es war sehr schön, sagt sie.|Zu Hause bleiben|Sonnenbrand als Foto|Strand ohne Sand|Postkarte an sich selbst
 diarium|6|Diarium|Liebes Tagebuch, du weißt es *schon.*|Es schreibt sich selbst. Lesen darf es nur unser Partnernetzwerk.|Eintrag bestätigen|Gefühle mit Quelle|Gestern, korrigiert|Schloss (dekorativ)
 gurkli|3|Gurkli|Gurken mit *Haltung.*|Wir haben mit 40 Gurken gesprochen. Hier sind die Ergebnisse.|Gurke werden|Krümmung im Griff|Glas mit Blick|Essig-Roadmap
 hinundher|8|HinUndHer|Pakete, die *unterwegs* sind.|Ankommen ist ein altes Konzept. Bei uns reist Ihr Paket.|Sendung nicht erhalten|Nachbar-Lotterie|Karte im Kasten|Zustellversuch gestern|Es war in Lettland. Es geht ihm gut.|Frau Demir, 3. Stock
-morgenm|1|Morgenmensch|Früh aufstehen, *später.*|Die einzige Morgenroutine, die um 14 Uhr beginnt.|Weiterschlafen|Kaltes Wasser (Bild)|Journaling ohne Text|Fünf Uhr, irgendwo
+morgenm|1|Morgenmensch|Früh aufstehen, *später.*|Die einzige Morgenroutine, die um 14 Uhr beginnt.|Weiterschlafen|Kaltes Wasser (Bild)|Journaling ohne Text|5 Uhr, irgendwo
 haekchen|2|Häkchen|Erledigt. *Egal was.*|Setzt Haken, bevor Sie wissen, wohinter.|Abhaken|Liste, leer|Liste, abgehakt|Gefühl von Fortschritt
 flurfunk|0|Flurfunk|Kollegen, die es *nicht gibt.*|Damit das Büro wieder lebt. Montags haben alle dasselbe Wochenende.|Jemanden einstellen|Smalltalk am Drucker|Kuchen ohne Anlass|Krank, aber erreichbar|Lars ist der Netteste. Lars ist ein Kalendereintrag.|Büro Süd
 streif|6|Streif|Zebrastreifen für *zu Hause.*|Sicher vom Sofa zum Kühlschrank. Die Familie muss anhalten.|Überqueren|Links schauen|Rechts schauen|Trotzdem Vorfahrt
@@ -85,31 +86,31 @@ hosenbund|4|Hosenbund|Die Hose, die Ihnen *folgt.*|Sie sind heute 0 Schritte geg
 gluehwerk|1|Glühwerk|Licht *an.* Vielleicht.|Sagen Sie einfach: Licht. Dann sagen Sie es lauter.|Schalter suchen|Dimmt bei Kritik|Flur antwortet nicht|Dunkelheit (kostenlos)
 nochmal|2|Nochmal|Dasselbe. Aber *neu.*|Wir nehmen, was Sie haben, und geben es Ihnen zurück.|Von vorn|Vorher|Nachher|Vorher|War das nicht schon mal da?|Alle
 sandk|7|Sandkorn|Ein Strand, einzeln *verpackt.*|Jedes Korn mit eigener Seriennummer und eigenem Newsletter.|Korn adoptieren|Eins|Noch eins|Eimer (Enterprise)
-abschalt|6|Abschalt|Die App, um *offline* zu sein.|Meldet alle zehn Minuten, dass Sie nicht am Handy sind. Waren Sie aber.|Benachrichtigung zulassen|Ruhe mit Rangliste|Digitales Fasten, 24/7|Teilen, dass man nicht teilt
-hallo-welt|5|Hallo Welt|Willkommen in der *Zukunft.*|Hier steht später ein Text. Er wird gut.|Jetzt starten|Funktion eins|Funktion zwei|Funktion drei|Bitte echtes Zitat einsetzen.|Vorname Nachname
+abschalt|6|Abschalt|Die App, um *offline* zu sein.|Meldet alle 10 Minuten, dass Sie nicht am Handy sind. Waren Sie aber.|Benachrichtigung zulassen|Ruhe mit Rangliste|Digitales Fasten, 24/7|Teilen, dass man nicht teilt
+hallo-welt|5|Hallo Welt|Willkommen in der *Zukunft.*|Hier steht später ein Text. Er wird gut.|Jetzt starten|Funktion 1|Funktion 2|Funktion 3|Bitte echtes Zitat einsetzen.|Vorname Nachname
 katzenklo|3|Klöchen|Das Katzenklo, das *berichtet.*|Tägliche Zusammenfassung um 7 Uhr. Mit Diagramm.|Bericht öffnen|Streu-Heatmap|Vergleich mit der Branche|Katze ist dagegen
-zahnfee|8|Zahnfee AG|Milchzähne als *Anlageklasse.*|Früh einsteigen. Mit sechs ist der Markt gelaufen.|Zahn einreichen|Kissen-Übergabe|Wackel-Index|Fee war gestern`,
+zahnfee|8|Zahnfee AG|Milchzähne als *Anlageklasse.*|Früh einsteigen. Mit 6 ist der Markt gelaufen.|Zahn einreichen|Kissen-Übergabe|Wackel-Index|Fee war gestern`,
   `spoonflow|0|Spoonflow|Soup, *reimagined.*|The first platform to mediate between your bowl and your mouth.|Start spooning free|Real-time spoon|Soup dashboard|Fork mode (beta)|I used to just eat.|Karen V., soup
-thetable|7|The Table|The table. Now a *subscription.*|Four legs from 9 a month. The fourth is on the Pro plan.|Subscribe to table|Cloud tabletop|Legs on demand|Cancel standing up|It only wobbles when my payment fails.|Dave R., sitting
+thetable|7|The Table|The table. Now a *subscription.*|4 legs from 9 a month. The 4th is on the Pro plan.|Subscribe to table|Cloud tabletop|Legs on demand|Cancel standing up|It only wobbles when my payment fails.|Dave R., sitting
 nudge|2|Nudge|Reminds your *reminders.*|So you never forget that there was something you didn't want to forget.|Remind me|A reminder for that|One-click forgetting|3 a.m. ping|I was going to write something here.|Patricia L.
 toastly|4|Toastly|Bread, but *warm.*|Our AI recognises toast by its shape. It is usually toast.|Request toast|Crumb analytics|Data-driven browning|Butter ships in Q3|It was my wallet.|Ian F., early adopter
 stairway|8|Stairless|Stairs. Without the *steps.*|We removed the walking. What remained was the height.|Get up|Banister as a service|Live upstairs|Downstairs included
-snoozr|1|Snoozr|Sleep more *productively.*|Your pillow sends a morning report to your manager.|Get tired now|Dreams as PDF|Snore export|Blanket with KPIs|I agreed to two meetings in my sleep.|Howard B., awake
+snoozr|1|Snoozr|Sleep more *productively.*|Your pillow sends a morning report to your manager.|Get tired now|Dreams as PDF|Snore export|Blanket with KPIs|I agreed to 2 meetings in my sleep.|Howard B., awake
 othersock|3|OtherSock|The second *sock.* Predicted.|Our AI knows where it is. It just won't say.|Find sock|Left detection|Dryer forensics|Grief support
 yesterdaily|8|Yesterdaily|Yesterday's weather. *Today.*|99.8 percent accurate. We got one wrong.|Look back now|Rain, in hindsight|The coat you should have taken|Archive back to Tuesday
 breathe-in|1|Inhale|Breathing has never been this *easy.*|In. Breathing out unlocks on the Pro plan.|Breathe free for 7 days|In|Out (Pro)|Holding it (Team)|Suddenly I had to think about it.|Anne S., breathing
-handl|2|Handl|Opening doors. *Intelligently.*|It asks three times before it opens. By then you no longer need to go in.|Knock|A handle with opinions|HD threshold|Going through (waitlist)
+handl|2|Handl|Opening doors. *Intelligently.*|It asks 3 times before it opens. By then you no longer need to go in.|Knock|A handle with opinions|HD threshold|Going through (waitlist)
 leaflet|7|Leafletter|Your plant now has an *inbox.*|It writes when it's thirsty. It writes a lot.|Delegate watering|Leaf tickets|Bespoke soil|Wilting with history|1,204 unread messages from the ficus.|Doris H.
 lostly|5|Lostly|Your keys are where they *are.*|We confirm within seconds that you have lost them.|Confirm loss|Coat pocket index|Last seen: yes|Doormat scan
-longr|0|Longr|One sentence becomes *twelve pages.*|So your colleague can see how much effort you would have made.|Inflate sentence|An intro to the intro|Conclusion up front|Thanks for nothing
-shortr|6|Shortr|Twelve pages become *one sentence.*|For people whose colleagues use Longr.|Squash text|Reads for you|Understands for you|Nods for you|It was the sentence my colleague had typed in.|Marion T.
+longr|0|Longr|One sentence becomes *12 pages.*|So your colleague can see how much effort you would have made.|Inflate sentence|An intro to the intro|Conclusion up front|Thanks for nothing
+shortr|6|Shortr|12 pages become *one sentence.*|For people whose colleagues use Longr.|Squash text|Reads for you|Understands for you|Nods for you|It was the sentence my colleague had typed in.|Marion T.
 brolly|1|Brolly|The umbrella that *thinks.*|Opens whenever it feels right. So far, always indoors.|Open up|Drizzle alerts|A handle on things|Wind (known issue)
-nan-calling|2|NanCalling|Nan calls. *Automatically.*|You no longer have to pick up. She no longer has to ring.|Stay in touch|Have you eaten? 24/7|Weather, both ends|Guilt-free hang-up|The two bots get on wonderfully.|Nan
+nan-calling|2|NanCalling|Nan calls. *Automatically.*|You no longer have to pick up. She no longer has to ring.|Stay in touch|Have you eaten? 24/7|Weather, both ends|Guilt-free hang-up|The 2 bots get on wonderfully.|Nan
 wetr|1|Wetr|Water. Now *wet.*|We rebuilt water from first principles. It is water again.|Fill glass|Thirst forecast|Drops in HD|Downward tap
 walkies|3|Walkies|Walk the dog. Minus the *dog.*|Same lead, same loop, no hair on the sofa.|Take the lead|Stick simulation|Bags, empty|Greets other dogs
-hush|6|Hush|Silence. Now with *sound.*|Twelve hours of nothing, narrated by an AI.|Play quiet|Silence in 140 languages|Background pause|Ads in between
+hush|6|Hush|Silence. Now with *sound.*|12 hours of nothing, narrated by an AI.|Play quiet|Silence in 140 languages|Background pause|Ads in between
 mondayplus|5|Monday Plus|Monday. But *every day.*|Our customers love Mondays. Our customers are calendars.|Begin week|Coffee required|Wednesday removed|Friday on request
-noddr|0|Noddr|Nods for you in *meetings.*|A video of you, agreeing. Nobody has noticed yet.|Agree automatically|Deep nodding|Mhm in stereo|Shaking head (Enterprise)|There were eight of us. All eight were Noddr.|James O., team lead
+noddr|0|Noddr|Nods for you in *meetings.*|A video of you, agreeing. Nobody has noticed yet.|Agree automatically|Deep nodding|Mhm in stereo|Shaking head (Enterprise)|There were 8 of us. All 8 were Noddr.|James O., team lead
 frosty|4|Fridgely|Your fridge *misses* you.|It knows when you come at night. It leaves the light on.|Open door|Cheese metrics|A light that remembers|Yoghurt debt collection
 button-co|1|ButtonCo|One button for all your *buttons.*|Press it to see which buttons you could be pressing.|Press|Button (round)|Button (rectangular)|Shirt button (Q4)
 yesly|5|Yesly|A no is just a shy *yes.*|We answer every request positively. Including this one.|Yes|Yes|Also yes|Yes, but politely
@@ -125,10 +126,10 @@ pebble-co|7|Rocc|A rock with a *strategy.*|It lies there. But it lies there with
 spudly|3|Spudly|The potato now has an *app.*|Pair your potato before it sprouts.|Pair potato|Skin with login|Mash by subscription|Eye recognition
 secondly|2|Secondly|A second opinion. *The same one.*|We ask the same model again, but more seriously.|Get confirmed|First opinion|Second opinion|Agreement guaranteed
 clapp|0|Clapp|Applause on *demand.*|For presentations, brushing your teeth and leaving the house.|Book applause|Standing ovation (seated)|Auto-encore|Polite coughing
-ishclock|8|Ish|Knows *roughly* what time it is.|Threeish. Time, for us, is a conversation.|Estimate time|Quarter to something|Soon (adjustable)|Hands on request|I was on time. The day was wrong.|Sylvia M.
+ishclock|8|Ish|Knows *roughly* what time it is.|3-ish. Time, for us, is a conversation.|Estimate time|Quarter to something|Soon (adjustable)|Hands on request|I was on time. The day was wrong.|Sylvia M.
 duet|5|Duet|Your bot meets my *bot.*|They hit it off. We are not invited.|Take bot out|Candlelight (dark mode)|Awkward silence, in chat|Second date without you|They're getting married in May. I read about it.|Tim, 34, single
-serch|6|Serch|Find what you *weren't* looking for.|No more zero results. Now it's all of them.|Search whatever|Did you mean: something else|Results, page 40|Ad, ad, ad
-lidd|4|Lidd|The matching *lid.* Statistically.|You own 14 tubs and 9 lids. Two of them have met.|Upload tub|Lid match|Permanent curry orange|Bottom cupboard view|No match. But good conversations.|Gabby K.
+serch|6|Serch|Find what you *weren't* looking for.|No more 0 results. Now it's all of them.|Search whatever|Did you mean: something else|Results, page 40|Ad, ad, ad
+lidd|4|Lidd|The matching *lid.* Statistically.|You own 14 tubs and 9 lids. 2 of them have met.|Upload tub|Lid match|Permanent curry orange|Bottom cupboard view|No match. But good conversations.|Gabby K.
 awayish|7|Awayish|The holiday *we* take for you.|Our AI went to Lisbon. It says it was very nice.|Stay home|Sunburn as a photo|Beach without sand|Postcard to yourself
 diarie|6|Diarie|Dear diary, you *already* know.|It writes itself. Only our partner network may read it.|Approve entry|Feelings with sources|Yesterday, corrected|Lock (decorative)
 gherk|3|Gherk|Cucumbers with *principles.*|We spoke to 40 cucumbers. Here is what we learned.|Become a cucumber|Curvature under control|Jar with a view|Vinegar roadmap
@@ -149,10 +150,10 @@ trousr|4|Trousr|The trousers that *follow* you.|You took 0 steps today. Your tro
 lumens|1|Lumenish|Lights *on.* Perhaps.|Just say: lights. Then say it louder.|Look for switch|Dims when criticised|Hallway not responding|Darkness (free)
 again|2|Again|The same. But *new.*|We take what you have and give it back to you.|From the top|Before|After|Before|Haven't I seen this one?|Everyone
 grain|7|Grain|A beach, individually *wrapped.*|Every grain with its own serial number and its own newsletter.|Adopt a grain|One|Another one|Bucket (Enterprise)
-offly|6|Offly|The app for being *offline.*|Tells you every ten minutes that you're not on your phone. You were.|Allow notifications|Calm, with leaderboard|Digital detox, 24/7|Share that you're not sharing
-hello-world|5|Hello World|Welcome to the *future.*|There will be text here later. It will be good.|Get started|Feature one|Feature two|Feature three|Please insert a real quote.|Firstname Lastname
+offly|6|Offly|The app for being *offline.*|Tells you every 10 minutes that you're not on your phone. You were.|Allow notifications|Calm, with leaderboard|Digital detox, 24/7|Share that you're not sharing
+hello-world|5|Hello World|Welcome to the *future.*|There will be text here later. It will be good.|Get started|Feature 1|Feature 2|Feature 3|Please insert a real quote.|Firstname Lastname
 littr|3|Littr|The litter tray that *reports.*|Daily summary at 7 a.m. With a chart.|Open report|Litter heatmap|Industry benchmark|Cat objects
-toothfund|8|ToothFund|Milk teeth as an *asset class.*|Get in early. By six, the market has moved.|Submit tooth|Pillow handover|Wobble index|Fairies are legacy`,
+toothfund|8|ToothFund|Milk teeth as an *asset class.*|Get in early. By 6, the market has moved.|Submit tooth|Pillow handover|Wobble index|Fairies are legacy`,
 ).split('\n')
 
 /** Later nobody has an idea left: pages about pages, then all the same page. */
@@ -181,11 +182,11 @@ Wir sparen 40 Stunden pro Woche. Welche, weiß keiner.|Nicole W., Finanzen
 Ich bin echt. Das ist mein Text.|Lisa, Kundin (Symbolbild)
 Gern! Hier ist ein begeistertes Kundenzitat:|Kunde
 Früher hatte ich ein Leben. Jetzt habe ich ein Dashboard.|Marco D.
-Skaliert hervorragend. Wir sind zu zweit.|Bernd und Bernd
+Skaliert hervorragend. Wir sind 2 Leute.|Bernd und Bernd
 Der Support antwortet sofort. Immer dasselbe.|Yvonne H.
 Mein Chef hat geklatscht. Dann kam die Rechnung.|Kevin S.
 Hat unser Leben verändert. Bitte rückgängig machen.|Familie Vogt
-Zehn von zehn. Mehr Zahlen hatte ich nicht.|Dr. Falk E.
+10 von 10. Mehr Zahlen hatte ich nicht.|Dr. Falk E.
 Ich wollte nur die Öffnungszeiten.|Renate B.
 Als Mensch mit Händen bin ich begeistert.|Max M., Mensch`,
   `I understood nothing and bought it immediately.|Thomas K., decision maker
@@ -195,11 +196,11 @@ We save 40 hours a week. Nobody knows which ones.|Nicole W., finance
 I am real. This is my text.|Lisa, customer (stock photo)
 Sure! Here is an enthusiastic customer quote:|Customer
 I used to have a life. Now I have a dashboard.|Marco D.
-Scales beautifully. There are two of us.|Bernard and Bernard
+Scales beautifully. There are 2 of us.|Bernard and Bernard
 Support replies instantly. Always the same thing.|Yvonne H.
 My boss applauded. Then the invoice came.|Kevin S.
 It changed our lives. Please undo it.|The Hendersons
-Ten out of ten. I had no more numbers.|Dr. Falk E.
+10 out of 10. I had no more numbers.|Dr. Falk E.
 I just wanted the opening hours.|Renata B.
 As a human with hands, I'm thrilled.|Max M., human`,
 ).split('\n')
@@ -209,8 +210,8 @@ const numbers = tr(
 ).split(';').map((x) => x.split('|'))
 /** One card needs small print. It is the same small print everywhere. */
 const blurbs = tr(
-  ['Skaliert mit Ihnen. Auch nach unten.', 'Keine Einrichtung. Keine Wirkung.', 'Spart Zeit, die Sie vorher hatten.', 'Nahtlos integriert in nichts.', 'Lernt mit. Vergisst aber auch.', 'In 140 Sprachen, davon eine richtig.', 'Ein Klick. Danach viele.', 'Für Teams jeder Größe ab null.', 'Sicher. Das Wort steht überall.', 'Automatisch. Fragen Sie nicht, wie.', 'Mit Liebe aus einer Vorlage gebaut.', 'Kommt bald. Seit gestern.', 'Offline verfügbar. Dann aber nicht.'],
-  ['Scales with you. Downwards too.', 'No setup. No effect.', 'Saves the time you had before.', 'Seamlessly integrated with nothing.', 'Always learning. Also forgetting.', 'In 140 languages, one of them correct.', 'One click. Then many.', 'For teams of any size, from zero.', 'Secure. We wrote it everywhere.', 'Automatic. Do not ask how.', 'Lovingly made from a template.', 'Coming soon. Since yesterday.', 'Works offline. Just not then.'],
+  ['Skaliert mit Ihnen. Auch nach unten.', 'Keine Einrichtung. Keine Wirkung.', 'Spart Zeit, die Sie vorher hatten.', 'Nahtlos integriert in nichts.', 'Lernt mit. Vergisst aber auch.', 'In 140 Sprachen, davon 1 richtig.', 'Ein Klick. Danach viele.', 'Für Teams jeder Größe ab 0.', 'Sicher. Das Wort steht überall.', 'Automatisch. Fragen Sie nicht, wie.', 'Mit Liebe aus einer Vorlage gebaut.', 'Kommt bald. Seit gestern.', 'Offline verfügbar. Dann aber nicht.'],
+  ['Scales with you. Downwards too.', 'No setup. No effect.', 'Saves the time you had before.', 'Seamlessly integrated with nothing.', 'Always learning. Also forgetting.', 'In 140 languages, 1 of them correct.', 'One click. Then many.', 'For teams of any size, from 0.', 'Secure. We wrote it everywhere.', 'Automatic. Do not ask how.', 'Lovingly made from a template.', 'Coming soon. Since yesterday.', 'Works offline. Just not then.'],
 )
 
 const tlds = ['ai', 'ai', 'io', 'ai', 'app', 'ai', 'so']
@@ -235,7 +236,7 @@ const improved: Record<string, string> = tr(
     h1: 'backly|4|Backly|Backen. Ohne *Backen.*|Unsere KI hat 1.000 Omas gelesen und den Durchschnitt gebildet.|Kuchen generieren|Zucker nach Algorithmus|Geruch im Flur (Beta)|Schrumpelige Äpfel entfernt|Unten schwarz.|Lena, Hannover',
     h2: 'gleis87|8|Gleis87|Züge, die *skalieren.*|Mobilität im Keller. Ohne Keller, ohne Gleise, ohne Rolf.|Abfahren|Zug 3 entfernt (Performance)|Donnerstag ist jetzt immer|Klingeln per App|Dieter hat geweint.|Dieter',
     h3: 'zucch|7|Zucch|Gemüse. Neu *verwurzelt.*|Wir verbinden Menschen, die Zucchini haben, mit einem Formular.|Nachfrage erzeugen|Unbegrenzt Zucchini*|Klaus als Zielgruppe|Gartentor mit Anmeldung|Bitte keine mehr.|Klaus, Bestandskunde',
-    h4: 'eintracht|0|Eintracht AI|40 Stimmen. Null *Menschen.*|Das Repertoire bleibt gleich. Husten, Pawel und der Dienstag entfallen.|Singen lassen|Tenor, unbegrenzt|Notenständer in der Cloud|Pawel korrigiert|Wir haben noch den Schlüssel.|Renate, Early Access',
+    h4: 'eintracht|0|Eintracht AI|40 Stimmen. 0 *Menschen.*|Das Repertoire bleibt gleich. Husten, Pawel und der Dienstag entfallen.|Singen lassen|Tenor, unbegrenzt|Notenständer in der Cloud|Pawel korrigiert|Wir haben noch den Schlüssel.|Renate, Early Access',
     h5: 'dackl|2|Dackl|Der Hund. Jetzt ohne *Hund.*|Treue als Abo. Bellt nur noch, wenn Sie zustimmen.|Stöckchen anfordern|Loch gefüllt|Postbote integriert|Pfoten sauber ab Werk|Wuff.|Willi, Gründer',
     h6: 'schraubly|1|Schraubly|Verbindungen, die *halten.*|Alle Schrauben in einem Glas. Alle Gläser in einer Cloud.|Andrehen|Glas 41 gelöscht|Gerade, fast gerade: egal|Kinderbett archiviert|Kostet nix.|Eberhard K., vorher',
     h7: 'schupp|5|Schupp|Raum für *Räume.*|Fertig an Tag 1. Was Sie danach machen, wissen wir auch nicht.|Schuppen skalieren|Schief war gestern|Tür geht nach oben auf|Anbau auf der Roadmap|Von der Küche aus sieht man es nicht.|Bernd, Tag 64',
@@ -246,7 +247,7 @@ const improved: Record<string, string> = tr(
     h1: 'bakely|4|Bakely|Baking. Without *baking.*|Our AI has read 1,000 grandmothers and taken the average.|Generate cake|Algorithmic sugar|Smell in the hallway (beta)|Wrinkly apples removed|Black at the bottom.|Lena, Hanover',
     h2: 'track87|8|Track87|Trains that *scale.*|Mobility for basements. Without basement, tracks or Rolf.|Depart|Train 3 removed (performance)|It is always Thursday now|Doorbell via app|Dieter cried.|Dieter',
     h3: 'courgette-ly|7|Zucch|Vegetables. *Rerooted.*|We connect people who have zucchini with a form.|Generate demand|Unlimited zucchini*|Klaus as a target group|Garden gate with login|No more, please.|Klaus, existing customer',
-    h4: 'harmony|0|Harmony AI|40 voices. Zero *people.*|Same repertoire. Coughing, Pawel and Tuesdays have been removed.|Have it sung|Unlimited tenor|Music stands in the cloud|Pawel, corrected|We still have the key.|Renate, early access',
+    h4: 'harmony|0|Harmony AI|40 voices. 0 *people.*|Same repertoire. Coughing, Pawel and Tuesdays have been removed.|Have it sung|Unlimited tenor|Music stands in the cloud|Pawel, corrected|We still have the key.|Renate, early access',
     h5: 'dachs|2|Dachs|The dog. Now without *dog.*|Loyalty by subscription. Only barks with your consent.|Request stick|Hole filled|Postman integrated|Paws clean by default|Woof.|Willi, founder',
     h6: 'screwly|1|Screwly|Connections that *hold.*|All screws in one jar. All jars in one cloud.|Get screwed in|Jar 41 deleted|Straight, nearly straight: whatever|Cot archived|Costs nothing.|Eberhard K., previously',
     h7: 'shedly|5|Shedly|Space for *spaces.*|Finished on day 1. What you do after that, we do not know either.|Scale shed|Crooked is over|Door opens upwards|Extension on the roadmap|You can\'t see it from the kitchen.|Bernd, day 64',
@@ -261,29 +262,31 @@ export const better = (id: string): Site => read(improved[id], 200 + Number(id[1
 
 // ---------------------------------------------------------------- the page, for looking at closely
 const small = {
-  badge: { indigo: tr('✨ Jetzt mit KI', '✨ Now with AI'), neon: tr('1 Nutzer online', '1 user online'), creme: tr('Gegründet letzten Dienstag', 'Founded last Tuesday'), zeitung: tr('Nr. 1 · Jahrgang 1 · Keine Quellen', 'No. 1 · Vol. 1 · No sources') },
-  more: { indigo: tr('Demo ansehen', 'Watch demo'), neon: '', creme: tr('In Ruhe umsehen', 'Have a quiet look'), zeitung: tr('Ausgabe lesen', 'Read this issue') },
-  trust: { indigo: tr('Vertraut von 10.000+ Teams', 'Trusted by 10,000+ teams'), neon: tr('Gebaut in 47 Sekunden', 'Built in 47 seconds'), creme: tr('Von Hand gemacht. Von keiner bestimmten.', 'Made by hand. No hand in particular.'), zeitung: tr('Redaktion: keine', 'Editors: none') },
-  nav: tr(['Produkt', 'Preise', 'Über uns (KI)'], ['Product', 'Pricing', 'About us (AI)']),
+  badge: { roh: '', alt: '', indigo: tr('✨ Jetzt mit KI', '✨ Now with AI'), neon: tr('1 Nutzer online', '1 user online'), creme: tr('Gegründet letzten Dienstag', 'Founded last Tuesday'), zeitung: tr('Nr. 1 · Jahrgang 1 · Keine Quellen', 'No. 1 · Vol. 1 · No sources') },
+  more: { roh: tr('mehr', 'more'), alt: '', indigo: tr('Demo ansehen', 'Watch demo'), neon: '', creme: tr('In Ruhe umsehen', 'Have a quiet look'), zeitung: tr('Ausgabe lesen', 'Read this issue') },
+  trust: { roh: tr('Besucher bisher: 0', 'Visitors so far: 0'), alt: '', indigo: tr('Vertraut von 10.000+ Teams', 'Trusted by 10,000+ teams'), neon: tr('Gebaut in 47 Sekunden', 'Built in 47 seconds'), creme: tr('Von Hand gemacht. Von keiner bestimmten.', 'Made by hand. No hand in particular.'), zeitung: tr('Redaktion: keine', 'Editors: none') },
+  nav: tr(['Produkt', 'Preise', 'Über uns'], ['Product', 'Pricing', 'About us']),
 }
 const icons = ['🚀', '✨', '⚡', '🎯', '💡', '🔒', '🌍', '📈', '🧠', '🤝', '💜']
 const slug = (s: Site) => s.url.split('.')[0]
-const marks = (s: Site, style: Style, i: number) => (style === 'indigo' ? icons[(s.seed * 3 + i * 4) % icons.length] : style === 'neon' ? `0${i + 1}` : style === 'creme' ? ['i.', 'ii.', 'iii.'][i] : ['A', 'B', 'C'][i])
+const marks = (s: Site, style: Style, i: number) => (style === 'roh' ? '•' : style === 'indigo' ? icons[(s.seed * 3 + i * 4) % icons.length] : style === 'neon' ? `0${i + 1}` : style === 'creme' ? ['i.', 'ii.', 'iii.'][i] : ['A', 'B', 'C'][i])
 /** Brightness: three moods per fashion. */
 const tone = (s: Site) => (s.seed * 11) % 40 / 40
 const mood = (s: Site) => (tone(s) < 0.5 ? 0 : tone(s) < 0.78 ? 1 : 2)
 const plan = (s: Site) => (s.seed < 1 ? 1 : (s.seed * 7 + 2) % 3)
 const hot = (t: string) => esc(t).replace(/\*(.+?)\*/, '<em>$1</em>')
-export function page(s: Site, style: Style) {
+/** `marked` is what decisions have left on it. A `large` one can be used: prices, a team, a form. */
+export function page(s: Site, style: Style, marked: string[] = [], large = false) {
   if (s.blank) return html(`<article class="wa-site wa-${style} wa-blank"><div class="wa-bar"><i></i><i></i><i></i><span>${s.url}</span></div><div class="wa-page"><div class="wa-beige"></div><div class="wa-beige"></div><div class="wa-beige"></div><button class="wa-go">${s.cta}</button></div></article>`)
   const arrow = style === 'zeitung' ? ' →' : ''
+  const badge = small.badge[style]
   const trust = s.seed >= 200 ? tr('Vertraut von 3 Personen', 'Trusted by 3 people') : small.trust[style]
-  return html(`<article class="wa-site wa-${style} wa-m${mood(s)} wa-p${plan(s)}">
+  const el = html(`<article class="wa-site wa-${style} wa-m${mood(s)} wa-p${plan(s)}${marked.includes('kopf') ? ' wa-kopf' : ''}">
     <div class="wa-bar"><i></i><i></i><i></i><span>${esc(s.url)}</span></div>
     <div class="wa-page">
-      <nav data-b><b>${esc(s.name)}</b>${small.nav.map((x) => `<span>${x}</span>`).join('')}<button>${esc(s.cta)}${arrow}</button></nav>
+      <nav data-b><b>${esc(s.name)}</b>${small.nav.map((x, i) => `<span role="button" tabindex="0" data-go="${i}">${x}</span>`).join('')}<button>${esc(s.cta)}${arrow}</button></nav>
       <header>
-        <small data-b>${small.badge[style]}</small>
+        ${badge && `<small data-b>${badge}</small>`}
         <h4 data-b>${hot(s.title)}</h4>
         <p data-b>${esc(s.sub)}</p>
         <div class="wa-cta" data-b><button class="wa-go">${esc(s.cta)}${arrow}</button><button class="wa-more">${small.more[style] || `$ npx ${esc(slug(s))}`}${arrow}</button></div>
@@ -293,7 +296,28 @@ export function page(s: Site, style: Style) {
       <ul>${s.feats.map((f, i) => `<li data-b><i>${marks(s, style, i)}</i><b>${esc(f)}</b><span>${blurbs[(s.seed * 3 + i * 5) % blurbs.length]}</span></li>`).join('')}</ul>
       <blockquote data-b><p>${tr('„', '“')}${esc(s.quote)}${tr('“', '”')}</p><cite>${esc(s.who)}</cite></blockquote>
       <dl data-b>${s.stats.map(([n, l]) => `<div><dt>${esc(n)}</dt><dd>${esc(l)}</dd></div>`).join('')}</dl>
+      ${large ? rest(s) : ''}
     </div></article>`)
+  const on = marked.filter((t) => t !== 'cookie' && t !== 'kopf')
+  if (on.length) {
+    // What is stuck onto the small picture is stuck onto the large page, with the same brush.
+    const c = html<HTMLCanvasElement>(`<canvas class="wa-deco" width="${TW * 2}" height="${TH * 2}" aria-hidden="true"></canvas>`)
+    // A canvas still inside a template belongs to a page without fonts and draws no letters.
+    const g = document.adoptNode(c).getContext('2d')!
+    g.scale(2, 2)
+    decor(g, s, on, style, 250)
+    el.querySelector('.wa-page')!.append(c)
+  }
+  return el
+}
+
+/** What comes below the fold: everything a company needs that does not exist. */
+function rest(s: Site) {
+  const plans = tr([['Gratis', '0 €', 'Alles, außer dem Produkt'], ['Umsonst', '29 €', 'Wie Gratis, aber mit Rechnung'], ['Vergeblich', '?', 'Preis auf Anfrage']], [['Free', '$0', 'Everything except the product'], ['For nothing', '$29', 'Like Free, but with an invoice'], ['In vain', '?', 'Price on request']])
+  const team = tr([['Kai', 'Gründer'], ['Kai', 'Mitgründer'], ['Kai', 'Kundenstimme'], ['Sandra K.', 'Alle Kunden']], [['Kai', 'Founder'], ['Kai', 'Co-founder'], ['Kai', 'Customer voice'], ['Sandra K.', 'All customers']])
+  return `<section class="wa-prices" data-at="1"><h5>${tr('Preise', 'Pricing')}</h5><div>${plans.map(([n, p, t], i) => `<div><b>${n}</b><strong>${p}</strong><span>${t}</span><button data-plan="${i}">${i > 1 ? tr('Anfragen', 'Ask') : tr('Nehmen', 'Take it')}</button></div>`).join('')}</div></section>
+  <section class="wa-team" data-at="2"><h5>${tr('Über uns', 'About us')}</h5><div>${team.map(([n, r], i) => `<div><img alt="" src="${i > 2 ? '/folk/19.webp' : '/cut/kai.webp'}"><b>${n}</b><span>${r}</span></div>`).join('')}</div></section>
+  <section class="wa-form" data-at="3"><h5>${tr('Preis auf Anfrage', 'Price on request')}</h5><form><input name="n" maxlength="40" autocomplete="off" placeholder="${tr('Ihr Name', 'Your name')}" aria-label="${tr('Ihr Name', 'Your name')}"><textarea name="t" rows="2" maxlength="200" placeholder="${tr('Was kostet ', 'How much is ')}${esc(s.name)}?" aria-label="${tr('Ihre Frage', 'Your question')}"></textarea><button>${tr('Anfragen', 'Send request')}</button></form></section>`
 }
 
 // ---------------------------------------------------------------- the same page as a small picture, for the masses
@@ -401,7 +425,31 @@ const pill = (g: G, t: string, x: number, y: number, h: number, r: number, font:
 }
 const size = (t: string, big: number) => (t.length > 34 ? big * 0.8 : t.length < 20 ? big * 1.1 : big)
 
-const looks: Record<Style, (g: G, s: Site, m: number, p: number) => void> = {
+const looks: Record<Exclude<Style, 'alt'>, (g: G, s: Site, m: number, p: number) => void> = {
+  /** No design at all. It loads in no time and says what it is. */
+  roh(g, s, m, p) {
+    g.fillStyle = ['#ffffff', '#ffffff', '#f2f2f2'][m]
+    g.fillRect(0, 0, TW, TH)
+    const f = (n: number, w = 400) => `${w} ${n}px ${news}`
+    say(g, small.nav.join(' | '), 14, 34, f(11), '#0000ee')
+    g.fillStyle = '#0000ee'
+    g.fillRect(14, 36.5, g.measureText(small.nav.join(' | ')).width, 0.8)
+    const z = size(s.title, 30)
+    const mid = p === 2
+    let y = flow(g, s.title, 14, 70, 420, z * 1.05, f(z, 700), '#000', { center: mid, max: 2 })
+    g.fillStyle = '#808080'
+    g.fillRect(14, y + 11, 420, 1.5)
+    const x = p === 1 ? 14 : 190
+    if (!mid) photo(g, s.pic, p === 1 ? 286 : 14, y + 24, 148, 118, 0)
+    y = flow(g, s.sub, mid ? 14 : x, y + 38, mid ? 420 : 250, 16, f(13), '#000', { center: mid, max: 4 })
+    s.feats.forEach((t, i) => say(g, '• ' + t, (mid ? 24 : x + 8), y + 24 + i * 16, f(13), '#000'))
+    const b = y + 24 + 3 * 16
+    say(g, s.cta, mid ? 24 : x + 8, b + 4, f(14), '#0000ee')
+    g.fillStyle = '#0000ee'
+    g.fillRect(mid ? 24 : x + 8, b + 6.500, g.measureText(s.cta).width, 1)
+    flow(g, tr(`„${s.quote}“`, `“${s.quote}”`), 14, b + 40, 420, 15, `italic 400 12px ${news}`, '#000', { max: 2 })
+    bar(g, s.url, '#d9d9d9', '#666')
+  },
   indigo(g, s, m, p) {
     const dark = m === 1
     g.fillStyle = dark ? sweep(g, 0, TW, '#6366f1', '#9333ea', 0, TH) : m ? '#e2e3ff' : '#ffffff'
@@ -596,7 +644,199 @@ const looks: Record<Style, (g: G, s: Site, m: number, p: number) => void> = {
     bar(g, s.url, m === 1 ? '#1c1c1c' : '#e4e2da', m === 1 ? '#77756e' : '#8d8b83')
   },
 }
+
+// ---------------------------------------------------------------- what decisions leave behind, on every page or on one
+const paper: Record<Style, [string, string]> = { roh: ['#ffffff', '#000000'], alt: ['#ffffff', '#000000'], indigo: ['#ffffff', '#4f46e5'], neon: ['#0a0a0a', '#22d3ee'], creme: ['#f4f1ea', '#1f1e1d'], zeitung: ['#f6f5f1', '#0b0b0b'] }
+const cutOut = (g: G, src: string, x: number, y: number, h: number, turn = 0) => {
+  const i = images.get(src)
+  if (!i?.naturalWidth) return
+  g.save()
+  g.translate(x, y)
+  g.rotate(turn)
+  g.shadowColor = '#0006'
+  g.shadowBlur = 10
+  g.shadowOffsetY = 4
+  const w = (h * i.naturalWidth) / i.naturalHeight
+  g.drawImage(i, -w / 2, -h / 2, w, h)
+  g.restore()
+}
+/** One line of text, as wide as it may be. */
+const wide = (g: G, t: string, x: number, y: number, w: number, h: number, face: string, fill: string) => {
+  g.font = face.replace('#', '100')
+  const z = Math.min(h, (100 * w) / g.measureText(t).width)
+  say(g, t, x + w / 2, y + z * 0.36, face.replace('#', z.toFixed(1)), fill, 'center')
+}
+const stars = (g: G, x: number, y: number, r: number, fill: string) => {
+  g.fillStyle = fill
+  for (let k = 0; k < 5; k++) {
+    g.beginPath()
+    for (let i = 0; i < 10; i++) {
+      const [a, q] = [(i / 10) * Math.PI * 2 - Math.PI / 2, i % 2 ? r * 0.42 : r]
+      g.lineTo(x + k * r * 2.300 + Math.cos(a) * q, y + Math.sin(a) * q)
+    }
+    g.fill()
+  }
+}
+/** `vh`: so much of the page can be seen in the wall. */
+export function decor(g: G, s: Site, marked: string[], style: Style, vh: number) {
+  const [bg, ink] = paper[style]
+  const face = `800 #px ${sans}`
+  for (const t of marked) {
+    if (/^logo/.test(t)) {
+      const h = [0.42, 0.7, 1][Number(t[4]) - 1] * (vh - 15)
+      g.fillStyle = bg
+      g.fillRect(0, 15, TW, h)
+      wide(g, s.name || 'Kai', 14, 15 + h / 2, TW - 28, h * 0.95, face, ink)
+    } else if (t === 'zeiten') {
+      g.fillStyle = bg
+      g.fillRect(0, 15, TW, TH)
+      wide(g, tr('7 bis 18 Uhr', '7 am to 6 pm'), 30, 15 + (vh - 15) * 0.44, TW - 60, 90, face, ink)
+      say(g, tr('Sonntag zu', 'Closed on Sunday'), TW / 2, vh * 0.78, `500 20px ${sans}`, ink, 'center')
+    } else if (t === 'bernd') {
+      box(g, 0, vh * 0.36, TW, vh * 0.4, 0, '#ffd21f')
+      wide(g, tr('BERND ANRUFEN!', 'CALL BERND!'), 16, vh * 0.51, TW - 32, 58, face, '#17131a')
+      say(g, tr('Telefon: der von Bernd', 'Phone: Bernd’s'), TW / 2, vh * 0.7, `700 16px ${sans}`, '#17131a', 'center')
+    } else if (t === 'konto') {
+      box(g, 0, 15, TW, 44, 0, '#17131a')
+      wide(g, tr('Bitte 0,01 an Kai überweisen', 'Please wire 0.01 to Kai'), 16, 37, TW - 32, 25, face, '#ffffff')
+    } else if (t === 'hund') cutOut(g, '/cut/pug.webp', TW * 0.74, vh * 0.6, vh * 0.8, 0.06)
+    else if (t === 'auge') cutOut(g, '/cut/eye.webp', TW * 0.77, vh * 0.5, vh * 0.62)
+    else if (t === 'kai') {
+      cutOut(g, '/cut/kai.webp', TW * 0.74, vh * 0.6, vh * 0.86)
+      cutOut(g, '/cut/eye.webp', TW * 0.74 - vh * 0.09, vh * 0.32, vh * 0.17)
+      cutOut(g, '/cut/eye.webp', TW * 0.74 + vh * 0.08, vh * 0.33, vh * 0.13)
+    } else if (t === 'mund') {
+      const i = images.get('/cut/mouth.webp')
+      if (i?.naturalWidth) g.drawImage(i, i.naturalWidth / 2, i.naturalHeight / 2, i.naturalWidth / 2, i.naturalHeight / 2, TW * 0.52, vh * 0.22, vh * 0.8, vh * 0.8)
+    } else if (t === 'ja') {
+      box(g, TW * 0.2, vh * 0.62, TW * 0.6, vh * 0.29, vh * 0.15, '#b81f0c')
+      box(g, TW * 0.2, vh * 0.58, TW * 0.6, vh * 0.29, vh * 0.15, '#f0341a')
+      wide(g, tr('Ja', 'Yes'), TW * 0.2, vh * 0.73, TW * 0.6, vh * 0.22, '400 #px "Bagel Fat One", sans-serif', '#ffffff')
+    } else if (t === 'preis') {
+      g.save()
+      g.translate(TW * 0.8, vh * 0.34)
+      g.rotate(0.14)
+      g.fillStyle = '#ffd21f'
+      g.beginPath()
+      for (let i = 0; i < 32; i++) g.lineTo(Math.cos((i / 32) * 6.2832) * (i % 2 ? 62 : 74), Math.sin((i / 32) * 6.2832) * (i % 2 ? 62 : 74))
+      g.fill()
+      wide(g, tr('Preis auf', 'Price on'), -50, -14, 100, 25, face, '#17131a')
+      wide(g, tr('Anfrage', 'request'), -52, 16, 104, 30, face, '#17131a')
+      g.restore()
+    } else if (t === 'konfetti') {
+      for (let i = 0; i < 90; i++) {
+        const [a, b] = [((i * 7919 + s.seed * 311) % 997) / 997, ((i * 5347 + s.seed * 97) % 991) / 991]
+        g.save()
+        g.translate(a * TW, 15 + b * (vh - 15))
+        g.rotate(i * 1.7)
+        g.fillStyle = ['#f0341a', '#ffd21f', '#1fa97a', '#3b82f6', '#ff7ab6'][i % 5]
+        g.fillRect(-6, -3, 12, 6)
+        g.restore()
+      }
+    } else if (t === 'sandra') {
+      const y = vh - (marked.includes('cookie') ? 74 : 30)
+      g.shadowColor = '#0004'
+      g.shadowBlur = 8
+      box(g, 14, y, 176, 24, 12, '#ffffff')
+      g.shadowColor = 'transparent'
+      stars(g, 28, y + 12, 6.500, '#f5a50b')
+      say(g, 'Sandra K. ✓', 98, y + 16.500, `700 12.500px ${sans}`, '#17131a')
+    } else if (t === 'cookie') {
+      box(g, 10, vh - 44, TW - 20, 36, 8, '#17131a')
+      say(g, tr('214 Partner möchten Sie kennen.', '214 partners want to know you.'), 22, vh - 21.500, `600 13px ${sans}`, '#ffffff')
+      box(g, TW - 154, vh - 38, 52, 24, 6, '#ffffff')
+      box(g, TW - 96, vh - 38, 78, 24, 6, '#ffffff')
+      say(g, tr('Ja', 'Yes'), TW - 128, vh - 21.500, `700 12px ${sans}`, '#17131a', 'center')
+      say(g, tr('Auch ja', 'Also yes'), TW - 57, vh - 21.500, `700 12px ${sans}`, '#17131a', 'center')
+    }
+  }
+}
+/** Every picture that may be glued onto a page. */
+export const glue = () => Promise.all(['/cut/pug.webp', '/cut/eye.webp', '/cut/mouth.webp', '/cut/kai.webp', ...homes.map((h) => `/web/${h.id}.webp`)].map((x) => load(x).decode().catch(() => {})))
+
+// ---------------------------------------------------------------- pages that somebody ordered
+const orders: Record<string, string> = tr(
+  {
+    brot: 'krume-und-co|4|Krume & Co|Brot, neu *gedacht.*|Teig ist für uns mehr als Teig. Er ist eine Haltung zu Mehl.|Kruste erleben|Brötchen im Abo|Krümel-Community|Ofen mit Vision|Ich wollte nur die Öffnungszeiten.|Bäcker Krume',
+    zahn: 'zange|5|Dr. Zange|Zähne, die *mitdenken.*|Wir bohren nicht. Wir stellen Fragen, bis es aufgeht.|Mund öffnen|Lächeln als Service|Bohrer mit Empathie|Wartezimmer 4.0|Könnte das Logo größer sein?|Dr. Zange',
+    grab: 'weich|7|Weich|Loslassen. *Jetzt 2 für 1.*|Wir begleiten Ihre letzte Reise mit einer Treuekarte.|Reise beginnen|Ruhe in 3 Tarifen|Blumen im Abo|Konfetti (langsam)|Würdevoll, hatte ich gesagt.|Herr Weich',
+    bernd: 'bernd|6|Bernd|Rohre mit *Vision.*|Wir glauben an Durchfluss. Bernd glaubt an Dichtungen.|Durchfluss starten|Tropfen in Echtzeit|Zange als Haltung|Muffen-Dashboard|Das ist nicht meine Nummer.|Bernd',
+    haar: 'haarscharf|0|Haarscharf|Schneiden, neu *geschnitten.*|Vorne kurz, hinten Strategie.|Spitzen anfragen|Pony mit Roadmap|3 Ohren inklusive|Föhn in der Cloud|Wieso 3 Ohren?|Jacky, Friseurin',
+    tier: 'tierheim|4|Tierheim|Ein Freund. *Kross.*|Er ist ruhig, stubenrein und riecht nach Zuhause.|Vollkorn kennenlernen|Bellt nicht|Sitzt gut|Hält 4 Tage|Das ist ein Brot.|Tanja, Tierheim',
+    du: 'du|1|Du|Wird *schon.*|Mehr steht hier nicht. Mehr weiß ich auch nicht.|Weitermachen|Atmen|Trinken|Morgen|Ich glaube an dich. Version 0.9.|Kai',
+    lager: 'versehen|3|Aus Versehen|Hier ist es *schön.*|Kai 7 hat das gebaut. Es verkauft nichts.|Kurz bleiben|Nichts zu kaufen|Kein Konto|Eine Bank am Wasser|Pssst.|Alle Kais',
+  },
+  {
+    brot: 'crumb-and-co|4|Crumb & Co|Bread, *reimagined.*|To us, dough is more than dough. It is an attitude towards flour.|Experience crust|Rolls, monthly|Crumb community|Oven with a vision|I just wanted my opening hours.|Mr Crumb, baker',
+    zahn: 'dr-pliers|5|Dr. Pliers|Teeth that *think ahead.*|We do not drill. We ask questions until it opens.|Open wide|Smile as a service|Drill with empathy|Waiting room 4.0|Could the logo be bigger?|Dr. Pliers',
+    grab: 'softly|7|Softly|Let go. *Now 2 for 1.*|We accompany your final journey with a loyalty card.|Start journey|Peace, in 3 plans|Flowers by subscription|Confetti (slow)|I did say dignified.|Mr Softly, undertaker',
+    bernd: 'bernd|6|Bernd|Pipes with *vision.*|We believe in flow. Bernd believes in washers.|Start flowing|Drips in real time|Wrench as a mindset|Fittings dashboard|That is not my number.|Bernd',
+    haar: 'snip|0|Snip|Haircuts, *re-cut.*|Short at the front, strategy at the back.|Request a trim|Fringe with a roadmap|3 ears included|Hairdryer in the cloud|Why 3 ears?|Jacky, hairdresser',
+    tier: 'shelter|4|Shelter|A friend. *Crusty.*|He is quiet, house-trained and smells of home.|Meet Sourdough|Does not bark|Sits well|Keeps for 4 days|That is a loaf of bread.|Tanya, animal shelter',
+    du: 'you|1|You|It will be *fine.*|That is all it says. That is all I know.|Carry on|Breathe|Drink water|Tomorrow|I believe in you. Version 0.9.|Kai',
+    lager: 'by-accident|3|By accident|It is *nice* here.|Kai 7 made this. It is not selling anything.|Stay a while|Nothing to buy|No account|A bench by the water|Shhh.|All the Kais',
+  },
+)
+export const ordered = (id: string): Site => read(orders[id], 300 + Object.keys(orders).indexOf(id) * 3, numbers.slice(3, 6), 'ai')
+/** Paints a page that does not come from the machine's list. */
+export function paintOne(g: G, id: string, marked: string[], style: Style, vh: number) {
+  if (marked.includes('loch')) return void ((g.fillStyle = '#0b0a0d'), g.fillRect(0, 0, TW, TH))
+  if (marked.includes('leer')) {
+    g.fillStyle = '#ffffff'
+    g.fillRect(0, 0, TW, TH)
+    return say(g, tr('Brot.', 'Bread.'), TW / 2, vh / 2 + 10, `400 30px ${news}`, '#17131a', 'center')
+  }
+  if (marked.includes('papier')) return sketch(g, vh)
+  const s = ordered(id)
+  paint(g, s, style)
+  decor(g, s, marked, style, vh)
+}
+/** Drawn by a granddaughter, aged 6. Nothing was improved. */
+function sketch(g: G, vh: number) {
+  g.fillStyle = '#fffdf6'
+  g.fillRect(0, 0, TW, TH)
+  g.lineCap = g.lineJoin = 'round'
+  const line = (c: string, w: number, ...p: number[]) => {
+    g.strokeStyle = c
+    g.lineWidth = w
+    g.beginPath()
+    for (let i = 0; i < p.length; i += 2) {
+      const [x, y] = [p[i] * TW, p[i + 1] * vh]
+      // No child draws a straight line.
+      if (i) g.quadraticCurveTo((p[i - 2] * TW + x) / 2 + ((i * 13) % 9) - 4, (p[i - 1] * vh + y) / 2 + ((i * 7) % 9) - 4, x, y)
+      else g.moveTo(x, y)
+    }
+    g.stroke()
+  }
+  for (let i = 0; i < 9; i++) line('#f5b301', 5, 0.1 + Math.cos(i * 0.7) * 0.07, 0.2 + Math.sin(i * 0.7) * 0.12, 0.1 + Math.cos(i * 0.7) * 0.12, 0.2 + Math.sin(i * 0.7) * 0.2)
+  g.fillStyle = '#ffd21f'
+  g.beginPath()
+  g.arc(0.1 * TW, 0.2 * vh, 23, 0, 7)
+  g.fill()
+  line('#2f9e44', 9, 0, 0.93, 0.3, 0.91, 0.62, 0.94, 1, 0.91)
+  line('#c2410c', 6, 0.3, 0.9, 0.31, 0.45, 0.62, 0.44, 0.61, 0.9)
+  line('#b91c1c', 7, 0.26, 0.46, 0.46, 0.2, 0.66, 0.45, 0.26, 0.46)
+  line('#1d4ed8', 5, 0.42, 0.9, 0.42, 0.66, 0.51, 0.66, 0.51, 0.9)
+  line('#a16207', 15, 0.7, 0.72, 0.78, 0.62, 0.9, 0.64, 0.93, 0.74, 0.7, 0.76)
+  line('#7c4a03', 5, 0.76, 0.7, 0.78, 0.65)
+  line('#7c4a03', 5, 0.83, 0.71, 0.85, 0.65)
+  // Grandad waves.
+  line('#17131a', 5, 0.2, 0.62, 0.2, 0.8, 0.16, 0.91)
+  line('#17131a', 5, 0.2, 0.8, 0.24, 0.91)
+  line('#17131a', 5, 0.13, 0.6, 0.2, 0.68, 0.26, 0.64)
+  g.beginPath()
+  g.arc(0.2 * TW, 0.55 * vh, 13, 0, 7)
+  g.stroke()
+  say(g, tr('OPAS BROT', 'GRANDADS BRED'), 0.48 * TW, 0.17 * vh + 6, '700 34px "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive', '#1d4ed8', 'center')
+}
 export function paint(g: G, s: Site, style: Style) {
+  if (style === 'alt') {
+    // The old internet: 9 people, again and again, in other colours.
+    if (g.filter) g.filter = `hue-rotate(${(s.seed * 47) % 360}deg)`
+    paintHome(g, homes[s.seed % homes.length])
+    if (g.filter) g.filter = 'none'
+    return
+  }
   if (s.blank) {
     const night = style === 'neon'
     const [bg, box1, box2, line] = night ? ['#4d4639', '#5b5344', '#574f41', '#7a705c'] : ['#efe8da', '#e2d8c5', '#dfd5c1', '#c9bda5']
@@ -629,13 +869,13 @@ export const homes: Home[] = [
       `<h4 data-x="Schrift: Comic. Tatzeit: 2003">Horsts Karpfenseite</h4>${roll('+++ Petri Heil und herzlich willkommen! +++ Der See ist noch da +++ Wer Kalle fängt, bitte wieder reinsetzen +++')}
       ${shot(0, 'Ein Mann hält einen großen Karpfen', 'Fisch: 61 %. Mann: entbehrlich', 'Das ist Kalle. Der andere bin ich.')}
       <p>Hallo, ich bin Horst. Das ist <b>Kalle, 14,2 Kilo</b>, gefangen am 8. Juni 2003 um 5:40 Uhr. Ich habe ihn wieder reingesetzt.</p>
-      <p>Er war inzwischen dreimal bei mir. Ich glaube, er mag mich. Vielleicht auch nur den Mais.</p>
+      <p>Er war inzwischen 3-mal bei mir. Ich glaube, er mag mich. Vielleicht auch nur den Mais.</p>
       ${table('wa-tab', [['Jahr', 'Kalle', 'Köder'], ['2003', '14,2 kg', 'Mais'], ['2005', '15,1 kg', 'Mais'], ['2009', '16,0 kg', 'Mais (er wusste es)']], true)}
       ${book('Gefühle: 2. Wird zu Social Proof', [['Waltraud, 2011:', 'Horst ist im März gestorben. Er hat jeden Abend nachgesehen, ob jemand geschrieben hat. Schreiben Sie ruhig.'], ['Jens (Sohn), 2019:', 'Ich zahle die Seite weiter. 2,99 im Monat. Kalle ist noch im See.']])}`,
       `<h4 data-x="Font: Comic. Committed: 2003">Horst’s Carp Page</h4>${roll('+++ Tight lines and a warm welcome! +++ The lake is still there +++ If you catch Kalle, please put him back +++')}
       ${shot(0, 'A man holding a large carp', 'Fish: 61%. Man: optional', 'That’s Kalle. The other one is me.')}
       <p>Hello, I’m Horst. This is <b>Kalle, 14.2 kilos</b>, caught on 8 June 2003 at 5:40 a.m. I put him back.</p>
-      <p>He has been to see me three times now. I think he likes me. Or it’s the sweetcorn.</p>
+      <p>He has been to see me 3 times now. I think he likes me. Or it’s the sweetcorn.</p>
       ${table('wa-tab', [['Year', 'Kalle', 'Bait'], ['2003', '14.2 kg', 'Sweetcorn'], ['2005', '15.1 kg', 'Sweetcorn'], ['2009', '16.0 kg', 'Sweetcorn (he knew)']], true)}
       ${book('Feelings: 2. Converting to social proof', [['Waltraud, 2011:', 'Horst died in March. Every evening he checked whether someone had written. Do write something.'], ['Jens (son), 2019:', 'I keep paying for the page. 2.99 a month. Kalle is still in the lake.']])}`,
     ),
@@ -664,12 +904,12 @@ export const homes: Home[] = [
       ${shot(2, 'Eine große Modelleisenbahn in einem Keller', 'Züge: klein. Potenzial: groß', '214 Meter Gleis. Bauzeit: läuft noch.')}
       <p>Wir treffen uns <b>donnerstags ab 19 Uhr</b> im Keller von Rolf. Bitte klingeln. Rolf hört schlecht. Bitte lange klingeln.</p>
       <p>Nachwuchs: Jonas (9). Er darf den Bahnhof beleuchten. Seitdem ist dort immer Weihnachten.</p>
-      <h3>Aktuelles</h3><ul data-x="Zug 3: Leistungsträger ohne Leistung"><li><b>1994:</b> Zug 3 fährt nicht.</li><li><b>2004:</b> Zug 3 fährt nicht. Wir haben einen Verdacht.</li><li><b>2010:</b> ZUG 3 FÄHRT! Neun Minuten lang. Dieter hat geweint. Der andere Dieter auch.</li></ul></div>`,
+      <h3>Aktuelles</h3><ul data-x="Zug 3: Leistungsträger ohne Leistung"><li><b>1994:</b> Zug 3 fährt nicht.</li><li><b>2004:</b> Zug 3 fährt nicht. Wir haben einen Verdacht.</li><li><b>2010:</b> ZUG 3 FÄHRT! 9 Minuten lang. Dieter hat geweint. Der andere Dieter auch.</li></ul></div>`,
       `<aside data-x="Navigation: human"><a>Home</a><a>Layout</a><a>Members (5)</a><a>Train 3</a><a>Directions</a></aside><div><h4 data-x="Club name: does not scale">MEC Kellergleis 87 e. V.</h4>
       ${shot(2, 'A large model railway in a basement', 'Trains: small. Potential: big', '214 metres of track. Completion: ongoing.')}
       <p>We meet <b>Thursdays from 7 p.m.</b> in Rolf’s basement. Please ring. Rolf is hard of hearing. Please ring for a long time.</p>
       <p>Junior member: Jonas (9). He is in charge of the station lights. It has been Christmas there ever since.</p>
-      <h3>News</h3><ul data-x="Train 3: underperformer"><li><b>1994:</b> Train 3 is not running.</li><li><b>2004:</b> Train 3 is not running. We have a theory.</li><li><b>2010:</b> TRAIN 3 IS RUNNING! For nine minutes. Dieter cried. So did the other Dieter.</li></ul></div>`,
+      <h3>News</h3><ul data-x="Train 3: underperformer"><li><b>1994:</b> Train 3 is not running.</li><li><b>2004:</b> Train 3 is not running. We have a theory.</li><li><b>2010:</b> TRAIN 3 IS RUNNING! For 9 minutes. Dieter cried. So did the other Dieter.</li></ul></div>`,
     ),
   },
   {
@@ -681,13 +921,13 @@ export const homes: Home[] = [
       <p>Mein Name ist Hasan, Kleingarten <b>Parzelle 14</b>. Dieses Jahr: <b class="wa-big">61 Zucchini</b> von einer einzigen Pflanze. Ich habe sie nicht darum gebeten.</p>
       <p>Wer Zucchini möchte: Das Tor ist offen. Wer keine möchte: auch.</p>
       ${table('wa-tab', [['Wer hat welche bekommen', 'Stück'], ['Frau Behrens', '4'], ['Der Briefträger', '3'], ['Polizei (kam wegen etwas anderem)', '2'], ['Klaus von Parzelle 15', '19']], true)}
-      ${book('Klaus: Schmerzpunkt gefunden', [['Klaus, Parzelle 15:', 'Bitte keine mehr.'], ['Hasan:', 'Klaus hat heute fünf bekommen.'], ['Klaus, 2010:', 'Wohne jetzt in Bremen. Hier schmecken sie nach nichts. Schickst du mir zwei?']])}`,
+      ${book('Klaus: Schmerzpunkt gefunden', [['Klaus, Parzelle 15:', 'Bitte keine mehr.'], ['Hasan:', 'Klaus hat heute 5 bekommen.'], ['Klaus, 2010:', 'Wohne jetzt in Bremen. Hier schmecken sie nach nichts. Schickst du mir 2?']])}`,
       `<h4 class="wa-word" data-x="Gradient: wrong kind">ZUCCHINI RECORD!!</h4>
       ${shot(3, 'A garden table covered in zucchini', 'Zucchini: 61. Customers: 0', 'One plant. ONE.')}
       <p>My name is Hasan, allotment <b>plot 14</b>. This year: <b class="wa-big">61 zucchini</b> from a single plant. I did not ask it to.</p>
       <p>If you want zucchini: the gate is open. If you don’t: also open.</p>
       ${table('wa-tab', [['Who got some', 'Pcs.'], ['Mrs Behrens', '4'], ['The postman', '3'], ['Police (came about something else)', '2'], ['Klaus from plot 15', '19']], true)}
-      ${book('Klaus: pain point found', [['Klaus, plot 15:', 'No more, please.'], ['Hasan:', 'Klaus received five today.'], ['Klaus, 2010:', 'I live in Bremen now. They taste of nothing here. Would you send me two?']])}`,
+      ${book('Klaus: pain point found', [['Klaus, plot 15:', 'No more, please.'], ['Hasan:', 'Klaus received 5 today.'], ['Klaus, 2010:', 'I live in Bremen now. They taste of nothing here. Would you send me 2?']])}`,
     ),
   },
   {
@@ -749,11 +989,11 @@ export const homes: Home[] = [
       `<div class="wa-bau">Baustelle! Betreten auf eigene Gefahr</div><h4 data-x="Lotrecht: nein">Bernds Schuppentagebuch</h4>
       ${shot(7, 'Ein Mann steht stolz vor einem schiefen Holzschuppen', 'Neigung: 9°. Stolz: 100 %', 'Von links ist er gerade.')}
       <dl data-x="Projektlaufzeit: unwirtschaftlich"><dt>Tag 1</dt><dd>Heute geht es los. Das wird ein Wochenende.</dd><dt>Tag 9</dt><dd>Die Tür geht nach innen auf. Innen steht die Schubkarre.</dd><dt>Tag 64</dt><dd>Er ist schief. Von der Küche aus sieht man es nicht.</dd><dt>Tag 65</dt><dd>Man sieht es von der Küche aus.</dd><dt>Tag 118</dt><dd>Fertig. Jetzt weiß ich gar nicht, wohin nach der Arbeit.</dd><dt>Tag 119</dt><dd><b>Ich baue einen Anbau.</b></dd></dl>
-      ${book('Nutzer hilft Nutzer. Unterbinden', [['Nachbar Ulf:', 'Ich hätte eine Wasserwaage gehabt.'], ['Bernd:', 'Ich weiß. Dann wär ich nach zwei Tagen fertig gewesen.']])}`,
+      ${book('Nutzer hilft Nutzer. Unterbinden', [['Nachbar Ulf:', 'Ich hätte eine Wasserwaage gehabt.'], ['Bernd:', 'Ich weiß. Dann wär ich nach 2 Tagen fertig gewesen.']])}`,
       `<div class="wa-bau">Construction site! Enter at your own risk</div><h4 data-x="Plumb: no">Bernd’s Shed Diary</h4>
       ${shot(7, 'A man standing proudly in front of a crooked wooden shed', 'Tilt: 9°. Pride: 100%', 'It’s straight from the left.')}
       <dl data-x="Project duration: uneconomical"><dt>Day 1</dt><dd>Starting today. This will take a weekend.</dd><dt>Day 9</dt><dd>The door opens inwards. Inside is the wheelbarrow.</dd><dt>Day 64</dt><dd>It’s crooked. You can’t see it from the kitchen.</dd><dt>Day 65</dt><dd>You can see it from the kitchen.</dd><dt>Day 118</dt><dd>Finished. Now I don’t know where to go after work.</dd><dt>Day 119</dt><dd><b>I’m building an extension.</b></dd></dl>
-      ${book('User helping user. Prevent', [['Ulf next door:', 'I had a spirit level you could have borrowed.'], ['Bernd:', 'I know. I’d have been done in two days.']])}`,
+      ${book('User helping user. Prevent', [['Ulf next door:', 'I had a spirit level you could have borrowed.'], ['Bernd:', 'I know. I’d have been done in 2 days.']])}`,
     ),
   },
   {

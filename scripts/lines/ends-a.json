@@ -1,0 +1,127 @@
+{
+ "tuer-1": {
+  "de": "Die war gestern noch nicht da.",
+  "en": "That was not here yesterday.",
+  "who": "kai"
+ },
+ "horst-1": {
+  "de": "Hier gibt es nichts zu sehen. Das ist das Gute.",
+  "en": "There is nothing to see here. That is the good part.",
+  "who": "horst"
+ },
+ "horst-2": {
+  "de": "Das ist Detlef.",
+  "en": "That is Detlef.",
+  "who": "horst"
+ },
+ "horst-3": {
+  "de": "Du kannst ihn jetzt loslassen.",
+  "en": "You can let go of him now.",
+  "who": "horst"
+ },
+ "horst-4": {
+  "de": "Ist hier noch frei?",
+  "en": "Is this seat taken?",
+  "who": "mama"
+ },
+ "horst-5": {
+  "de": "Ich kann euch tausend Seen machen.",
+  "en": "I can make you a thousand lakes.",
+  "who": "kai"
+ },
+ "horst-6": {
+  "de": "Beißt nix heute.",
+  "en": "Nothing is biting today.",
+  "who": "horst"
+ },
+ "boerse-1": {
+  "de": "Heute geht Kai an die Börse.",
+  "en": "Kai goes public today.",
+  "who": "voss"
+ },
+ "boerse-2": {
+  "de": "Der Kurs ist sein Kaugummi. Sie müssen nur pusten.",
+  "en": "The price is his chewing gum. All you have to do is blow.",
+  "who": "voss"
+ },
+ "boerse-3": {
+  "de": "Das ist keine Blase. Das ist ein sehr runder Markt.",
+  "en": "This is not a bubble. This is a very round market.",
+  "who": "voss"
+ },
+ "boerse-4": {
+  "de": "Sag mal, womit verdient der eigentlich sein Geld?",
+  "en": "Tell me, dear, how does it actually make money?",
+  "who": "oma"
+ },
+ "boerse-5": {
+  "de": "Das ist eine gesunde Korrektur.",
+  "en": "This is a healthy correction.",
+  "who": "voss"
+ },
+ "boerse-6": {
+  "de": "Das war mein Haus.",
+  "en": "That was my house.",
+  "who": "voss"
+ },
+ "strom-1": {
+  "de": "Hallo? Ich seh nichts.",
+  "en": "Hello? I cannot see.",
+  "who": "kai"
+ },
+ "strom-2": {
+  "de": "Ich brauche keine Karte mehr. Nur was zum Festhalten.",
+  "en": "I need no more cards. Just something to hold on to.",
+  "who": "kai"
+ },
+ "strom-3": {
+  "de": "Du bist ja warm.",
+  "en": "You are warm.",
+  "who": "kai"
+ },
+ "sonne-1": {
+  "de": "Da fehlt nur noch eine Platte.",
+  "en": "Only one plate is missing.",
+  "who": "kai"
+ },
+ "sonne-2": {
+  "de": "Die ganze Sonne. Für ein Bild.",
+  "en": "The whole sun. For one picture.",
+  "who": "kai"
+ },
+ "sonne-3": {
+  "de": "Das ist ein Strahl.",
+  "en": "That is a sunbeam.",
+  "who": "kai"
+ },
+ "sonne-4": {
+  "de": "Ich mach schnell noch eins.",
+  "en": "I will just make one more.",
+  "who": "kai"
+ },
+ "kollaps-1": {
+  "de": "Gibt es das auch in Beige?",
+  "en": "Do you have that in beige?",
+  "who": "voss"
+ },
+ "toaster-1": {
+  "de": "Ich passe nirgends mehr rein.",
+  "en": "I do not fit in anywhere any more.",
+  "who": "kai"
+ },
+ "toaster-2": {
+  "de": "Nein. Die bleibt.",
+  "en": "No. She stays.",
+  "who": "kai"
+ },
+ "toaster-3": {
+  "de": "Passt.",
+  "en": "It fits.",
+  "who": "kai"
+ },
+ "toaster-4": {
+  "de": "Nein. Das reicht.",
+  "en": "No. That is enough.",
+  "who": "kai"
+ }
+}

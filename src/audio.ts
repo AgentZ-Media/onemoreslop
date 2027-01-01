@@ -44,6 +44,7 @@ export function unlock() {
     out.connect(bus).connect(limit).connect(ctx.destination)
   }
   if (ctx.state !== 'running') void ctx.resume().catch(() => {})
+  if (wanted && !song) void play2()
 }
 export function toggle() {
   off = !off
@@ -182,19 +183,19 @@ export const ring = () => hit('phone', 0.123, 1.16)
 export function siren(n: number) {
   for (let i = 0; i < n * 2; i++) hit('horn', 0.105, i % 2 ? 0.91 : 1.21, i * 0.44)
 }
+/** Long noises never pile up: each one plays once at a time, and no more than two of them together. */
+const long = new Set<string>()
 export async function sfx(name: string, volume = 1) {
-  if (!ctx || off) return
+  if (!ctx || off || long.has(name)) return
   const b = await file(`/sfx/${name}.mp3`)
-  if (b) play(name, b, volume * 0.7)
+  if (!b) return
+  if (b.duration > 1.2) {
+    if (long.has(name) || long.size > 1) return
+    long.add(name)
+    setTimeout(() => long.delete(name), b.duration * 1000)
+  }
+  play(name, b, volume * 0.7)
 }
-
-
-/** Takes the music away while something bigger happens. */
-export function hush(on: boolean) {
-  quiet = on
-  if (ctx) song?.gain.gain.setTargetAtTime(on ? 0 : song.level, ctx.currentTime, on ? 0.15 : 0.6)
-}
-let quiet = false
 
 const files = new Map<string, Promise<AudioBuffer | undefined>>()
 function file(url: string) {
@@ -207,20 +208,40 @@ function file(url: string) {
   }
   return p
 }
-let talk: AudioBufferSourceNode | undefined
-let turn = 0
-let song: { url: string; gain: GainNode; node: AudioBufferSourceNode; level: number } | undefined
-/** The early model sounds like a telephone, the later one like a person. */
-export async function speak(line: string, robot: boolean) {
-  if (!ctx) return
-  const mine = ++turn
-  const b = await file(`/say/${tr('', 'en/')}${line}.mp3`)
-  if (!b || mine !== turn) return
-  try {
-    talk?.stop()
-  } catch {
-    /* already over */
+
+// ---------------------------------------------------------------- one voice at a time
+type Words = { url: string; robot: boolean; must: boolean; at: number; ok: () => void }
+let talk: { node: AudioBufferSourceNode; gain: GainNode } | undefined
+let line: Words[] = []
+let speaking = false
+/**
+ * Nobody is ever interrupted and nobody talks over anybody. Whoever comes while somebody speaks has to wait.
+ * Small talk that would come too late is dropped; with `must` it waits as long as it takes (story, phone calls).
+ * Resolves when the last word has been spoken, at once if there is no sound or no such clip.
+ * A line is /say/<line>.mp3 (English: /say/en/<line>.mp3). A path with a slash in front is taken as it is.
+ * The early model sounds like a telephone (`robot`), the later one like a person.
+ */
+export function speak(what: string, robot = false, must = false) {
+  if (!ctx || off) return Promise.resolve()
+  return new Promise<void>((ok) => {
+    // Of the small talk only the latest remark waits.
+    if (!must) line = line.filter((x) => x.must || (x.ok(), false))
+    line.push({ url: what[0] === '/' ? what : `/say/${tr('', 'en/')}${what}.mp3`, robot, must, at: performance.now(), ok })
+    void talkOn()
+  })
+}
+async function talkOn() {
+  if (speaking) return
+  speaking = true
+  for (let w = line.shift(); w; w = line.shift()) {
+    if (w.must || performance.now() - w.at < 3500) await utter(w)
+    w.ok()
   }
+  speaking = false
+}
+async function utter({ url, robot }: Words) {
+  const b = await file(url)
+  if (!b || !ctx) return
   const s = ctx.createBufferSource()
   const g = ctx.createGain()
   s.buffer = b
@@ -234,31 +255,66 @@ export async function speak(line: string, robot: boolean) {
     s.connect(f).connect(g)
   } else s.connect(g)
   g.connect(out)
-  s.start()
-  talk = s
+  talk = { node: s, gain: g }
   effects.gain.setTargetAtTime(1.05, ctx.currentTime, 0.025)
-  if (!quiet) song?.gain.gain.setTargetAtTime(song.level * 0.35, ctx.currentTime, 0.1)
-  s.onended = () => {
-    if (talk !== s) return
-    talk = undefined
-    effects.gain.setTargetAtTime(1.5, ctx!.currentTime, 0.18)
-    if (!quiet) song?.gain.gain.setTargetAtTime(song.level, ctx!.currentTime, 0.3)
-  }
+  duck()
+  await new Promise<void>((ok) => {
+    s.onended = () => ok()
+    s.start()
+    // A tab in the background may never report the end.
+    setTimeout(ok, b.duration * 1100 + 4000)
+  })
+  talk = undefined
+  effects.gain.setTargetAtTime(1.5, ctx.currentTime, 0.18)
+  duck()
 }
-export async function music(url: string, level: number) {
-  if (!ctx || song?.url === url) return
-  const b = await file(url)
-  if (!b) return
+/** Somebody is talking right now. */
+export const talking = () => speaking
+/** The scene is over: the voice fades out, whoever was waiting goes home. */
+export function shush() {
+  for (const w of line) w.ok()
+  line = []
+  if (!talk || !ctx) return
+  talk.gain.gain.setTargetAtTime(0, ctx.currentTime, 0.06)
+  talk.node.stop(ctx.currentTime + 0.3)
+}
+
+// ---------------------------------------------------------------- music
+let quiet = false
+/** What should be playing. It is remembered until there is a gesture that allows sound at all. */
+let wanted: { url: string; level: number } | undefined
+let song: { url: string; gain: GainNode; node: AudioBufferSourceNode; level: number } | undefined
+const duck = () => {
+  if (ctx) song?.gain.gain.setTargetAtTime(quiet ? 0 : song.level * (talk ? 0.35 : 1), ctx.currentTime, quiet || talk ? 0.12 : 0.5)
+}
+/** Takes the music away while something bigger happens. */
+export function hush(on: boolean) {
+  quiet = on
+  duck()
+}
+/** Plays in a loop until another one is wanted. '' is silence. May be called at any time, also before the first click. */
+export function music(url: string, level = 0.1) {
+  wanted = { url, level }
+  return play2()
+}
+async function play2() {
+  const w = wanted
+  if (!ctx || !w || song?.url === w.url) return
+  const b = w.url ? await file(w.url) : undefined
+  // Somebody has asked for something else in the meantime, or the same song was started twice.
+  if (wanted !== w || song?.url === w.url) return
   const old = song
   old?.gain.gain.setTargetAtTime(0, ctx.currentTime, 0.4)
   if (old) setTimeout(() => old.node.stop(), 2500)
+  song = undefined
+  if (!b) return
   const node = ctx.createBufferSource()
   const gain = ctx.createGain()
   node.buffer = b
   node.loop = true
   gain.gain.value = 0
-  gain.gain.setTargetAtTime(level, ctx.currentTime, 1)
   node.connect(gain).connect(out)
   node.start()
-  song = { url, gain, node, level }
+  song = { url: w.url, gain, node, level: w.level }
+  duck()
 }

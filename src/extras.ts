@@ -74,15 +74,21 @@ const extras: { when?: () => boolean; run: () => void }[] = [
       chatter('/img/bot.webp', tr('Du (automatisch)', 'You (automatic)'), any(tr(['Ich finde das gut.', 'Sehe ich genauso wie ich.', 'Dazu habe ich jetzt eine Meinung.'], ['I think this is good.', 'I agree with me here.', 'I now have views on this.'])))
     }
   } },
-  // The buy button has been improved. The shop still works.
+  // The buy button has been improved. The shop still works, and the price is back before anybody needs it.
   { when: () => !!document.querySelector('.deal:not(.gone) strong u'), run() {
-    const u = $('.deal:not(.gone) strong u')
-    const price = u.textContent
-    const e = note(tr('Kaufknopf mit KI verbessert', 'Buy button improved with AI'), `<p>${tr('Er drängt dich nicht mehr.', 'It no longer pressures you.')}</p>${button(tr('Rückgängig', 'Undo'))}`, ['tr', 'top'])
-    u.textContent = tr('Vielleicht?', 'Maybe?')
-    bump(u.parentElement!, 'of-hop')
-    steps(e, tr(['Eventuell', 'Wie du meinst', 'Alter Preis, neue Gefühle'], ['Possibly', 'If you say so', 'Old price, new feelings']), (i) => (u.textContent = i < 2 ? tr(['Eventuell', 'Na ja'], ['Possibly', 'Well…'])[i] : price))
-    void (async () => { while (e.isConnected) await wait(300); u.textContent = price })()
+    const b = $('.deal:not(.gone) strong')
+    const e = note(tr('Kaufknopf mit KI verbessert', 'Buy button improved with AI'), `<p>${tr('Er drängt dich nicht mehr. Kaufen kannst du trotzdem.', 'It no longer pressures you. You can still buy.')}</p>${button(tr('Alter Preis bitte', 'Old price, please'))}`, ['tr', 'top'])
+    let turn = 0
+    const mood = (word: string) => {
+      const mine = ++turn
+      b.dataset.say = word
+      b.classList.add('of-maybe')
+      bump(b, 'of-hop')
+      void wait(3400).then(() => mine === turn && b.classList.remove('of-maybe'))
+    }
+    mood(tr('Vielleicht?', 'Maybe?'))
+    steps(e, tr(['Den echten', 'Den mit Zahlen', 'Danke'], ['The real one', 'The one with digits', 'Thank you']), (i) => (i < 2 ? mood(tr(['Eventuell', 'Na ja'], ['Possibly', 'Well…'])[i]) : (turn++, b.classList.remove('of-maybe'))))
+    void (async () => { while (e.isConnected) await wait(300); b.classList.remove('of-maybe') })()
   } },
   // It shows where you are.
   { run() {
@@ -116,8 +122,8 @@ const extras: { when?: () => boolean; run: () => void }[] = [
   } },
   // Praise for pressing.
   { run() {
-    const e = note(tr('Lob auf Knopfdruck', 'Praise on demand'), `<p>${tr('Wirkt nach drei Anwendungen.', 'Takes effect after three doses.')}</p>${button(tr('Lob mich', 'Praise me'))}`)
-    const nice = tr([`${game.made} Bilder. Das schafft sonst nur eine Maschine.`, 'Du drückst wie jemand mit zwei Händen.', 'Ich habe allen gesagt, dass es deine Idee war.'], [`${game.made} pictures. Only a machine could do that.`, 'You press like someone with two hands.', 'I told everyone it was your idea.'])
+    const e = note(tr('Lob auf Knopfdruck', 'Praise on demand'), `<p>${tr('Wirkt nach 3 Anwendungen.', 'Takes effect after 3 doses.')}</p>${button(tr('Lob mich', 'Praise me'))}`)
+    const nice = tr([`${game.made} Bilder. Das schafft sonst nur eine Maschine.`, 'Du drückst wie jemand mit 2 Händen.', 'Ich habe allen gesagt, dass es deine Idee war.'], [`${game.made} pictures. Only a machine could do that.`, 'You press like someone with 2 hands.', 'I told everyone it was your idea.'])
     steps(e, tr(['Noch mal', 'Mehr davon', 'Genug für heute'], ['Again', 'More', 'That will do']), (i) => (say(nice[i]), heart()))
   } },
   // It may have saved something.
@@ -196,7 +202,7 @@ const extras: { when?: () => boolean; run: () => void }[] = [
       b.after(c)
       grow($('button', c))
       put(e, phone() ? ['top'] : ['tr'])
-      if (n === words.length) (say(tr('Sechs Assistenten. Keiner weiß, worum es geht.', 'Six assistants. None of them knows what this is about.')), e.stay(4500))
+      if (n === words.length) (say(tr('6 Assistenten. Keiner weiß, worum es geht.', '6 assistants. None of them knows what this is about.')), e.stay(4500))
     })
     grow($('.of-nest button', e))
   } },

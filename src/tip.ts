@@ -3,9 +3,9 @@ import './tip.css'
 import { boom, crack, done, drum, hush, letter, lick, nope, open, plop, pop, sfx, slurp, speak, tap, thud, toss } from './audio'
 import { creature } from './creature'
 import { first } from './data'
-import { $, bump, everybody, game, html, load, phone, rnd, speed } from './kit'
+import { $, bump, everybody, game, has, html, load, phone, rnd, speed, wait } from './kit'
 import { tr } from './lang'
-import { noodles, pile } from './shows'
+import { hangNoodles, noodles, pile } from './shows'
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 const page = document.documentElement
@@ -53,8 +53,23 @@ const during = (ms: number, draw: (p: number) => void) =>
   })
 const ease = (p: number) => (p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2)
 
-/** 50 %: the page tips over and Kai puts himself together. Ends on a black page (#010102) with all of act 1 gone and `act2` on the body. */
-export async function tip() {
+/** 50 %, whenever that is: the page tips over. Kai has carried it the whole time, now he has to collect his face. */
+export const tip = () => night(async (back, front) => {
+  await fall(back, front)
+  body.classList.add('tp-dark')
+  await collect(front)
+})
+/** The way into the websites: the light goes out, and somebody wants to build more. */
+export const more = () => night(async (_, front) => {
+  thud()
+  body.classList.add('tp-dark')
+  await ask(front)
+}, 'web')
+/** Everything happens in front of a page that is put back unseen, behind a black curtain that falls away at the end, or once the area `to` stands. */
+async function night(scene: (back: HTMLElement, front: HTMLElement) => Promise<void>, to?: string) {
+  // The poster of the purchase comes first. 2 shows at once would be none.
+  await wait(400)
+  while (game.paused || game.busy || game.front !== 'bild' || body.matches('.showing, .cr-on')) await wait(120)
   const before = { paused: game.paused, onPress: game.onPress, busy: game.busy }
   game.paused = game.busy = true
   hush(true)
@@ -72,19 +87,26 @@ export async function tip() {
   }
   addEventListener('pointerdown', faster, true)
   run()
-  await fall(back, front)
-  body.classList.add('act2', 'tp-dark')
-  await ask(front)
+  await scene(back, front)
   running = false
   ticks = []
   sleepers = []
+  front.append(html('<i class="tp-curtain"></i>'))
   removeEventListener('pointerdown', faster, true)
   body.classList.remove('tp-dark')
   page.classList.remove('tp-html')
   stay.forEach((e, i) => homes[i].append(e))
   back.remove()
-  setTimeout(() => front.remove(), 600)
   Object.assign(game, before)
+  hush(false)
+  if (has('nudel')) hangNoodles(phone() ? 12 : 26)
+  void (async () => {
+    for (let i = 0; to && i < 40 && game.front !== to; i++) await wait(100)
+    await wait(260)
+    front.classList.add('tp-open')
+    await wait(600)
+    front.remove()
+  })()
 }
 
 // ================================================================ the fall
@@ -132,6 +154,7 @@ function loose() {
   layer.style.setProperty('--was', getComputedStyle($('#pile')).filter)
   $('#pile').after(layer)
   pile.things = []
+  pile.waiting = []
   return layer
 }
 
@@ -144,17 +167,26 @@ async function fall(back: HTMLElement, front: HTMLElement) {
   load(first.src)
   // ---------------------------------------------------------------- silence
   const layer = loose()
-  const drift = Math.max(0, everybody() - game.gone - game.online)
-  const online = game.online
-  const half = everybody() / 2
-  body.classList.add('tp-board')
+  // Whoever comes back from another area may be well past the middle already.
+  const late = game.online < everybody() * 0.49
+  body.classList.add('tp-board', 'tp-even')
   $('#knob button > i').style.width = '0'
-  await during(360, (p) => (game.last = online + (half - online) * p))
-  body.classList.add('tp-even')
+  game.last = late ? game.online : everybody() / 2
+  const words = html(`<p class="tp-line">${late ? tr('Mehr als die Hälfte des Internets ist von mir.', 'More than half of the internet is mine.') : tr('Ab jetzt ist die Mehrheit des Internets von mir.', 'From now on, most of the internet is mine.')}</p>`)
+  await nap(420)
+  // The numbers grow and stand still for a second.
+  await nap(500)
+  boom()
+  bump(strip, 'tp-click')
+  await nap(420)
+  front.append(words)
+  await Promise.all([speak(late ? 't-more' : 't-half', false, true), nap(2700)])
+  words.classList.add('tp-gone')
+  void nap(300).then(() => words.remove())
   drum(0)
   await nap(260)
   drum(2)
-  await nap(880)
+  await nap(420)
 
   // ---------------------------------------------------------------- everything on the page, with the tilt at which it lets go
   const styles: [HTMLElement, string][] = []
@@ -163,7 +195,7 @@ async function fall(back: HTMLElement, front: HTMLElement) {
   chatLayer.append(...[...document.querySelectorAll('#chats > *')].map((c) => c.cloneNode(true)))
   $('#chats').after(chatLayer)
   $('#chats').style.visibility = 'hidden'
-  const known = '#ground, #air, #pile, #deko, #noodles, #strip, main, #chats, #toast, #pop, #show, #fx, .tp-loose, #cr-crowd, #cr-talk, #menu, script, style'
+  const known = '#ground, #air, #pile, #deko, #noodles, #strip, main, #chats, #toast, #pop, #show, #fx, .tp-loose, #cr-crowd, #cr-talk, #menu, #top, .area, script, style'
   const find = (q: string | HTMLElement, a: number, b: number) =>
     (typeof q === 'string' ? [...document.querySelectorAll<HTMLElement>(q)] : [q]).flatMap((e) => {
       if (styles.some(([o]) => o === e)) return []
@@ -181,7 +213,7 @@ async function fall(back: HTMLElement, front: HTMLElement) {
     ...find('#toast > *, #pop > *', 5, 8),
     ...[...body.children].filter((e) => !e.matches(known)).flatMap((e) => (e.clientWidth > W * 0.8 ? [...e.children] : [e])).flatMap((e) => find(e as HTMLElement, 6, 12)),
     ...find('#dock button', 6, 10),
-    ...find('.likes', 7, 7),
+    ...find('.likes, .per', 7, 8),
     ...find('#reply p, #hint, #field', 6, 9),
     ...find('.mouth', 11, 11),
     ...find('.slot', 9, 13),
@@ -244,7 +276,7 @@ async function fall(back: HTMLElement, front: HTMLElement) {
   ticks.push(rock)
 
   // People on the light side. They have seen enough and climb down.
-  const who = small ? [30, 6, 24, 1, 15, 4, 0] : [30, 14, 6, 27, 24, 11, 1, 31, 15, 4, 8, 0]
+  const who = small ? [30, 6, 24, 9, 15, 4, 0] : [30, 14, 6, 27, 24, 11, 9, 31, 15, 4, 8, 0]
   const size = (small ? 46 : 62) + 4
   const people = who.map((k, i) => {
     const el = html(`<img class="tp-folk" alt="" src="/folk/${k}.webp" style="height:${size}px">`)
@@ -473,7 +505,7 @@ async function fall(back: HTMLElement, front: HTMLElement) {
     await nap(260)
     // Let go.
     shout(tr('Oh.', 'Oh.'))
-    void speak('t-oh', false)
+    void speak('t-oh', false, true)
     await nap(330)
     ticks = ticks.filter((t) => t !== dangle && t !== stay)
     pop()
@@ -539,7 +571,6 @@ async function fall(back: HTMLElement, front: HTMLElement) {
   back.replaceChildren()
   people.forEach((f) => f.el.remove())
   straw.remove()
-  game.gone = everybody() / 2 - drift
   game.last = 0
 }
 
@@ -564,18 +595,18 @@ async function ask(front: HTMLElement) {
     }
     return p
   }
-  await type(tr('Bilder braucht keiner mehr.', 'Nobody needs pictures any more.'))
+  await type(tr('Bilder reichen mir nicht mehr.', 'Pictures are not enough for me any more.'))
   await nap(320)
   const p2 = html('<p></p>')
   p2.append(caret)
   chat.append(p2)
-  await type(tr('Was soll ich stattdessen bauen?', 'What should I build instead?'))
+  await type(tr('Was soll ich noch bauen?', 'What else should I build?'))
   await nap(160)
   caret.remove()
 
   // ---------------------------------------------------------------- your turn, for what it is worth
   const picks = tr(['Eine Webseite', 'Eine App', 'Nichts'], ['A website', 'An app', 'Nothing'])
-  const form = html<HTMLFormElement>(`<form><i class="tp-caret"></i><input maxlength="60" autocomplete="off" spellcheck="false" enterkeyhint="send" aria-label="${tr('Was soll ich stattdessen bauen?', 'What should I build instead?')}"></form>`)
+  const form = html<HTMLFormElement>(`<form><i class="tp-caret"></i><input maxlength="60" autocomplete="off" spellcheck="false" enterkeyhint="send" aria-label="${tr('Was soll ich noch bauen?', 'What else should I build?')}"></form>`)
   const row = html(`<div class="tp-picks">${picks.map((t) => `<button type="button">${t}</button>`).join('')}</div>`)
   chat.append(form, row)
   const input = $<HTMLInputElement>('input', form)
@@ -605,7 +636,24 @@ async function ask(front: HTMLElement) {
   chat.append(you, p3)
   await nap(wish === picks[0] ? 380 : 520)
   await type(tr('Tolle Idee. Eine Webseite.', 'Great idea. A website.'), 20)
-  await nap(400)
+  await nap(900)
+}
+/** His face is somewhere on the floor. */
+async function collect(front: HTMLElement) {
+  const light = html('<i class="tp-light"></i>')
+  const chat = html('<div class="tp-chat"><p></p></div>')
+  front.append(light)
+  await nap(300)
+  front.append(chat)
+  light.style.opacity = '.8'
+  await nap(500)
+  let n = 0
+  for (const c of tr('Einen Moment. Ich suche meine Augen.', 'One moment. I am looking for my eyes.')) {
+    chat.firstElementChild!.append(c)
+    if (c !== ' ') letter(n++ % 9)
+    await nap(24 + rnd(24))
+  }
+  await nap(700)
   await assemble(front, chat, light)
 }
 
@@ -796,7 +844,7 @@ async function assemble(front: HTMLElement, chat: HTMLElement, light: HTMLElemen
   chat.classList.add('tp-gone')
   chat.style.opacity = '0'
   kai.look(mid, floor)
-  await kai.say(tr('Ich bin Kai. Ich habe mir ein Gesicht gemacht. Es war noch da.', "I'm Kai. I made myself a face. It was just lying around."), 600, 't-kai')
+  await kai.say(tr('Das war schwer. Mir ist das Gesicht abgefallen. Sitzt es wieder?', 'That was heavy. My face fell off. Is it back on straight?'), 600, 't-kai')
   kai.mood('happy')
   await nap(380)
   host.classList.add('tp-off')

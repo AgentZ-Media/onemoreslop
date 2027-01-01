@@ -1,0 +1,7 @@
+ap-schnarch | winzige Garnele schnarcht sehr leise, 1 Blubbern beim Ausatmen | 3 s
+ap-wecker | alter Blechwecker rasselt direkt am Ohr, dann erschrockenes Quieken | 1,8 s
+ap-wasch | Waschmaschine schleudert und wandert dabei durchs Bad, wird schneller und rumpelt aus | 5 s
+ap-vorhang | schwerer Samtvorhang wird zugezogen, Ringe auf der Stange | 0,9 s
+ap-schnurr | Katze schnurrt nah am Mikrofon, 1 zufriedenes Einatmen | 2,5 s
+ap-scheibe | Wählscheibe eines alten Telefons dreht auf und schnurrt zurück | 0,8 s
+ap-remix | billiger Tanz-Beat aus Klopapierrollen, Einkaufswagen und 1 Kassenpiep | 4 s

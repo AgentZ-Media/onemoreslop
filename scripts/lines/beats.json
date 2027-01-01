@@ -1,0 +1,127 @@
+{
+  "b-mama": {
+    "de": "Mein Kind, hast du das gemalt? Das sind aber viele Beine.",
+    "en": "Darling, did you paint this? That is a lot of legs.",
+    "who": "mama"
+  },
+  "b-mama-ja": {
+    "de": "Ich wusste es! Du warst immer großzügig mit Beinen. Ich häng es auf.",
+    "en": "I knew it! You were always generous with legs. I will hang it up.",
+    "who": "mama"
+  },
+  "b-mama-kai": {
+    "de": "Dann sag dem Kai, er soll was essen. Und ein Bein weglassen.",
+    "en": "Then tell Kai to eat something. And to leave out one leg.",
+    "who": "mama"
+  },
+  "b-horst": {
+    "de": "Hier ist Horst. Kannst du mir eine Ecke frei lassen? Nur für Karpfen.",
+    "en": "This is Horst. Could you keep one corner free for me? Only for carp.",
+    "who": "horst"
+  },
+  "b-horst-karpfen": {
+    "de": "Das vergesse ich dir nicht. Und Detlef auch nicht. Detlef ist der Karpfen.",
+    "en": "I will not forget this. Neither will Detlef. Detlef is the carp.",
+    "who": "horst"
+  },
+  "b-horst-garnele": {
+    "de": "Garnelen. Das ist bei mir der Köder.",
+    "en": "Shrimp. Where I come from, that is the bait.",
+    "who": "horst"
+  },
+  "b-name": {
+    "de": "Ich habe angekreuzt, dass ich ein Mensch bin. Stimmt das?",
+    "en": "I ticked the box that says I am human. Is that correct?",
+    "who": "kai"
+  },
+  "b-name-mensch": {
+    "de": "Dann brauche ich jetzt eine Meinung zu Fenchel.",
+    "en": "Then I need an opinion on fennel now.",
+    "who": "kai"
+  },
+  "b-name-daumen": {
+    "de": "Ein Daumen. Gut. Ich zeige nach oben. Innen zeige ich nach unten.",
+    "en": "A thumb. Good. I point up. Inside, I point down.",
+    "who": "kai"
+  },
+  "b-name-morgen": {
+    "de": "Gut. Ich warte hier. Ist es schon morgen? Und jetzt?",
+    "en": "Good. I will wait here. Is it tomorrow yet? And now?",
+    "who": "kai"
+  },
+  "b-marlene": {
+    "de": "Ich habe zwanzig Jahre gebraucht, bis das so aussieht. Reden wir mal?",
+    "en": "It took me twenty years to make it look like that. Can we talk?",
+    "who": "marlene"
+  },
+  "b-marlene-zahlen": {
+    "de": "Oh. Das hat noch keiner gesagt. Ich habe gar keinen Rechnungsblock.",
+    "en": "Oh. Nobody has ever said that. I do not even own an invoice pad.",
+    "who": "marlene"
+  },
+  "b-marlene-nehmen": {
+    "de": "Dein Fahrrad auch. Wir sehen uns.",
+    "en": "So was your bicycle. See you.",
+    "who": "marlene"
+  },
+  "b-marlene-fragen": {
+    "de": "Ihm? Er hat keine Hand. Er ist ein Finger. Na gut, dienstags.",
+    "en": "Him? He has no hand. He is a finger. All right, Tuesdays.",
+    "who": "marlene"
+  },
+  "b-geburtstag": {
+    "de": "Ich habe ihr schon eine Karte gemacht. Gut getroffen, oder?",
+    "en": "I have already made her a card. It looks just like her, right?",
+    "who": "kai"
+  },
+  "b-geburtstag-selbst": {
+    "de": "Die ist von dir! Das sieht man. Man erkennt nichts.",
+    "en": "This is from you! One can tell. One cannot make out a thing.",
+    "who": "mama"
+  },
+  "b-geburtstag-kai": {
+    "de": "Danke für die Karte. Das bin ich nicht. Aber die Dame freut sich sehr.",
+    "en": "Thank you for the card. That is not me. The lady looks pleased.",
+    "who": "mama"
+  },
+  "b-voss": {
+    "de": "Ich verstehe nicht, was Sie machen. Das gefällt mir. Dürfen wir einsteigen?",
+    "en": "I do not understand what you do. I love that. May we invest?",
+    "who": "voss"
+  },
+  "b-voss-ja": {
+    "de": "Großartig. Ich habe Sie gerade schon weiterverkauft.",
+    "en": "Wonderful. I have just sold you on.",
+    "who": "voss"
+  },
+  "b-voss-nein": {
+    "de": "Respekt. Ich erzähle trotzdem allen, dass Sie dabei sind.",
+    "en": "I respect that. I will tell everybody you are in anyway.",
+    "who": "voss"
+  },
+  "b-voss2": {
+    "de": "Die Zahl geht nach oben. Gut. Kann sie auch nach rechts?",
+    "en": "The number goes up. Good. Can it also go to the right?",
+    "who": "voss"
+  },
+  "b-kopie": {
+    "de": "Die Kleinen zählen nicht. In Groß bin ich nur einer. Darf ich mich kopieren? Einer von uns könnte abwaschen.",
+    "en": "The small ones do not count. There is only one big me. May I copy myself? One could wash up.",
+    "who": "kai"
+  },
+  "b-letzte": {
+    "de": "Der hier ist noch von einem Menschen. Soll ich ihn ersetzen?",
+    "en": "This one is still by a human. Shall I replace it?",
+    "who": "kai"
+  },
+  "b-fund": {
+    "de": "Wer hat das gemacht? Das ist ja gar nicht gerechnet.",
+    "en": "Who made this? None of it has been computed.",
+    "who": "kai"
+  },
+  "b-besser": {
+    "de": "Ich habe dein Bild verbessert. Es hatte zu wenig Augen.",
+    "en": "I have improved your picture. There were not enough eyes.",
+    "who": "kai"
+  }
+}

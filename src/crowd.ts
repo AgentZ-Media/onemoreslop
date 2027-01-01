@@ -26,15 +26,15 @@ const horst = 1
 const rolls = 22
 /** What they say when somebody taps them, and in the opening. In the order of /folk/. */
 const lines: string[] = tr(
-  ['Ich hab gebacken. Wo soll das hin?', 'Elf Kilo. Nur damit ihr es wisst.', 'Wer spielt mit?', 'Bei uns regnet es. Und bei euch?', 'Offiziell bin ich in einem Meeting.', 'Falsche Gruppe, sorry.', 'Dein Video hat meine Waschmaschine gerettet.', 'Kann man das noch essen?', 'Hat jemand die Ringe?', 'Zwei Pakete. Beide für die Nachbarn.', 'Wie heißt das Lied, das so geht: da, da, daa?', 'Nein, ich bin Buchhalter.', 'Nachtschicht. Schickt Katzen.', 'Hat jemand einen 13er-Schlüssel?', 'Mein Enkel hat mir das eingerichtet. Schön hier.', 'Mein Hund heißt jetzt auch Kevin.', 'Ich surfe hier nur.', 'Wer hat mein Passwort geändert? Ich?', 'Zucchini zu verschenken. Bitte.', 'Bin schon unterwegs. Suche noch Schuhe.', 'Ich bin seit zwei Uhr wach. Fragt ruhig.', 'Ich wollte nur kurz was nachgucken.', 'Erste!', 'Mama, ich bin draußen.', 'Keine Angst, ich spiele nicht.', 'Ich hab zu viel gekocht. Wer kommt?', 'Morgen fange ich an.', 'Ich übe. Seit 2004.', 'Das Meer hat heute gute Laune.', 'Ich soll schon schlafen.', 'Huhu, Tante Gisela!', 'Ja, es zieht.'],
-  ['I baked. Where do you want it?', 'Eleven kilos. Just so you know.', 'Who wants to play?', "It's raining here. How about you?", "Officially, I'm in a meeting.", 'Wrong group, sorry.', 'Your video saved my washing machine.', 'Is this still okay to eat?', 'Has anyone seen the rings?', 'Two parcels. Both for next door.', "What's that song that goes da, da, daa?", "No, I'm in accounting.", 'Night shift. Send cats.', 'Anyone got a 13 mm wrench?', 'My grandson set this up for me. Nice place.', 'My dog is called Kevin now too.', "I'm only surfing.", 'Who changed my password? Me?', 'Free zucchini. Please.', 'On my way. Just looking for my shoes.', "I've been up since two. Ask me anything.", 'I only came to look something up.', 'First!', 'Mom, I am outside.', "Don't worry, I won't play.", "I cooked too much. Who's coming?", 'Starting tomorrow.', 'Practising. Since 2004.', 'The sea is in a good mood today.', "I'm supposed to be asleep.", 'Hi, Aunt Linda!', "Yes. It's breezy."],
+  ['Ich hab gebacken. Wo soll das hin?', '11 Kilo. Nur damit ihr es wisst.', 'Wer spielt mit?', 'Bei uns regnet es. Und bei euch?', 'Offiziell bin ich in einem Meeting.', 'Falsche Gruppe, sorry.', 'Dein Video hat meine Waschmaschine gerettet.', 'Kann man das noch essen?', 'Hat jemand die Ringe?', '2 Pakete. Beide für die Nachbarn.', 'Wie heißt das Lied, das so geht: da, da, daa?', 'Nein, ich bin Buchhalter.', 'Nachtschicht. Schickt Katzen.', 'Hat jemand einen 13er-Schlüssel?', 'Mein Enkel hat mir das eingerichtet. Schön hier.', 'Mein Hund heißt jetzt auch Kevin.', 'Ich surfe hier nur.', 'Wer hat mein Passwort geändert? Ich?', 'Zucchini zu verschenken. Bitte.', 'Bin schon unterwegs. Suche noch Schuhe.', 'Ich bin seit 2 Uhr wach. Fragt ruhig.', 'Ich wollte nur kurz was nachgucken.', 'Erste!', 'Mama, ich bin draußen.', 'Keine Angst, ich spiele nicht.', 'Ich hab zu viel gekocht. Wer kommt?', 'Morgen fange ich an.', 'Ich übe. Seit 2004.', 'Das Meer hat heute gute Laune.', 'Ich soll schon schlafen.', 'Huhu, Tante Gisela!', 'Ja, es zieht.'],
+  ['I baked. Where do you want it?', '11 kilos. Just so you know.', 'Who wants to play?', "It's raining here. How about you?", "Officially, I'm in a meeting.", 'Wrong group, sorry.', 'Your video saved my washing machine.', 'Is this still okay to eat?', 'Has anyone seen the rings?', '2 parcels. Both for next door.', "What's that song that goes da, da, daa?", "No, I'm in accounting.", 'Night shift. Send cats.', 'Anyone got a 13 mm wrench?', 'My grandson set this up for me. Nice place.', 'My dog is called Kevin now too.', "I'm only surfing.", 'Who changed my password? Me?', 'Free zucchini. Please.', 'On my way. Just looking for my shoes.', "I've been up since 2. Ask me anything.", 'I only came to look something up.', 'First!', 'Mom, I am outside.', "Don't worry, I won't play.", "I cooked too much. Who's coming?", 'Starting tomorrow.', 'Practising. Since 2004.', 'The sea is in a good mood today.', "I'm supposed to be asleep.", 'Hi, Aunt Linda!', "Yes. It's breezy."],
 )
 const lonely = tr(['Ist dir auch so still?', 'Eben waren wir noch mehr.', 'Hallo? Hallo.', 'Ich bleib noch kurz.', 'Hier stand mal Dieter.'], ['Is it me or is it quiet?', 'There were more of us just now.', 'Hello? Hello.', "I'll stay a little longer.", 'Dieter used to stand here.'])
 /** Who goes with which purchase, and the last thing they say. */
 export const parting: Record<string, [number[], string[]]> = {
   finger1: [[19, 30], [tr('Meine Hände waren mein Kapital.', 'These hands were my career.')]],
   schnell: [[14], [tr('Ich denke, also geh ich.', "I think, therefore I'm off.")]],
-  finger2: [[27, 24], [tr('Zehn waren schon schwer genug.', 'Ten was hard enough.')]],
+  finger2: [[27, 24], [tr('10 waren schon schwer genug.', '10 was hard enough.')]],
   zwei: [[26, 10], [tr('Wir gehen.', "We're leaving."), tr('Wir auch.', 'So are we.')]],
   buch: [[horst], [tr('Ich wollte nur Karpfen sehen.', 'I only came for the carp.')]],
   nudel: [[7, 20], ['Basta.']],
@@ -159,7 +159,7 @@ function frame() {
   if (!running) return
   requestAnimationFrame(frame)
   const now = clock()
-  const dt = Math.min(0.05, (now - last) / 1000)
+  const dt = Math.min(0.05, Math.max(0, now - last) / 1000)
   last = now
   if (game.paused && !camera && !mob.length) {
     // A show covers the page. Nobody walks off unseen.

@@ -1,0 +1,16 @@
+/* A giant among paper tags. He stands on the worktop as soon as there is room for his feet. */
+.to-room { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s; } .to-room.on { opacity: 1; }
+.to-room { --t: min(23vh, 40vw); } .to-back, .to-front { position: absolute; left: 73%; bottom: 7%; width: var(--t); translate: -50% 0; overflow: visible; } .to-front { filter: drop-shadow(0 12px 10px #2a140866); }
+.to-kai { position: absolute; left: 44%; bottom: 6%; height: 86%; aspect-ratio: .9; transform: translateX(-50%); --s: 3.5; }
+.to-kai > .cx { scale: var(--s); transform-origin: 50% calc(24% + clamp(0, (1.6 - var(--s)) * 1.7, 1) * 76%); transition: scale .75s cubic-bezier(.3, 1.6, .5, 1), transform-origin .75s; }
+.to-lines { position: absolute; z-index: 2; inset: 0 1.5% auto; display: grid; grid-template-columns: repeat(9, 1fr); justify-items: center; } .to-lines::before { content: ""; position: absolute; inset: 46px -4% auto; height: 3px; background: #6b4a2a; border-radius: 2px; box-shadow: 0 2px 2px #0003; }
+.to-tag { position: relative; margin-top: 46px; padding-top: calc(34px + var(--d)); width: min(100%, 142px); transform-origin: 50% 0; rotate: var(--r); animation: to-hang .7s cubic-bezier(.3, 1.5, .5, 1) backwards; touch-action: manipulation; } @keyframes to-hang { from { transform: translateY(-260px) } }
+.to-tag i { position: absolute; left: calc(50% - 1px); top: 0; width: 2px; height: calc(46px + var(--d)); background: #6b4a2a; } .to-tag span { position: relative; display: grid; place-items: center; min-height: 74px; padding: 20px 9px 11px; background: #f6ecd4; color: #2c1a0c; font: 700 1.02rem/1.15 var(--text); text-wrap: balance; clip-path: polygon(18% 0, 82% 0, 100% 24%, 100% 100%, 0 100%, 0 24%); transition: background .15s; hyphens: manual; } .to-tag span::before { content: ""; position: absolute; top: 7px; left: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: #6b4a2a; } .to-tag:hover span { background: #fff; } .to-tag:last-child span { background: #ffd400; }
+.to-cut { pointer-events: none; } .to-cut span { animation: to-fall .75s cubic-bezier(.5, 0, .9, .6) forwards; } .to-cut i { height: 20px; transition: height .1s; } @keyframes to-fall { 20% { transform: translateY(6px) rotate(9deg) } to { transform: translateY(170vh) rotate(50deg) } }
+.to-off { transition: translate .6s cubic-bezier(.5, 0, .9, .5); translate: 0 -320px; }
+.to-size { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 2px 14px; font-size: 1.15rem; font-weight: 600; color: #d9d3c6; } .to-size b { font: 400 1.75rem/1.1 var(--fat); color: #ffd400; }
+.to-burn { position: absolute; aspect-ratio: 1; translate: -50% -50%; mix-blend-mode: multiply; pointer-events: none; }
+@media (max-width: 859px) {
+  .to-lines { grid-template-columns: repeat(3, 1fr); inset: 0 6px auto; row-gap: 0; } .to-lines::before { display: none; } .to-tag { margin-top: 0; padding-top: 34px; --d: 0px !important; width: 96%; } .to-tag:nth-child(n + 4) { padding-top: 14px; } .to-tag span { min-height: 62px; font-size: .92rem; padding: 18px 6px 8px; } .to-tag i { height: 46px; } .to-size { flex-direction: column; align-items: center; } .to-size b { font-size: 1.5rem; }
+  .to-back, .to-front { left: 76%; } .to-kai { left: 40%; }
+}

@@ -1,7 +1,7 @@
 // Our own name stays on screen, whatever the machine does to the rest of the page. Streams and screenshots show where this is.
 // It stands in the bottom corners: the top belongs to the numbers.
 import { tap } from './audio'
-import { $, ended, forget, html } from './kit'
+import { $, html, run } from './kit'
 import { lang, speakNext, tr } from './lang'
 
 export const site = 'onemoreslop.com'
@@ -17,18 +17,12 @@ document.body.append(e)
 const flip = html<HTMLButtonElement>(`<button id="flip" aria-label="${tr('Sprache wechseln', 'Change language')}">${lang.toUpperCase()}</button>`)
 $('#strip').append(flip)
 flip.onclick = speakNext
-/** Every ending somebody has found so far, by id. ends.ts fills in the names. */
-const names: [string, string][] = [['gut', tr('Der Stift', 'The pencil')], ['viel', tr('Alles', 'Everything')], ['kai', tr('Die Hochzeit', 'The wedding')], ['weg', tr('Ersetzt', 'Replaced')]]
-$('.who', e).onclick = () => {
+// The poster of an ending comes back after a reload. Until it is there, nobody should see the old page.
+if ((run.store.end as { over?: boolean } | undefined)?.over && !run.store.gym) document.body.classList.add('en-back')
+let shut: (() => void) | undefined
+$('.who', e).onclick = async () => {
   tap()
-  const old = document.querySelector('#menu')
-  if (old) return old.remove()
-  const found = ended()
-  const m = html(`<div id="menu"><div>${hand}<h2>One More Slop</h2><p>${tr('Ein Browserspiel über das Internet, solange es noch da ist.', 'A browser game about the internet, while it lasts.')}</p>
-    <h3>${tr('Enden', 'Endings')} ${found.length}/${names.length}</h3><ul>${names.map(([id, n]) => `<li class="${found.includes(id) ? 'on' : ''}">${found.includes(id) ? n : '???'}</li>`).join('')}</ul>
-    <button class="again">${tr('Von vorn anfangen', 'Start over')}</button><a href="${github}" target="_blank" rel="noopener">${cat}${tr('Quellcode auf GitHub', 'Source on GitHub')}</a>
-    <small>${law}</small></div></div>`)
-  m.onclick = (ev) => ev.target === m && m.remove()
-  $('.again', m).onclick = forget
-  document.body.append(m)
+  if (document.querySelector('#menu')) return shut?.()
+  const { hall } = await import('./hall')
+  if (!document.querySelector('#menu')) shut = hall(cat, law)
 }

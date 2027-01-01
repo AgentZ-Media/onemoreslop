@@ -1,0 +1,7 @@
+pinsel | ein breiter, borstiger Malerpinsel mit nasser Farbe zieht 1 Strich über rauen Asphalt | 0,8 s
+pfeife | Trillerpfeife auf einer sehr kleinen Demonstration, 2 kurze Pfiffe, der zweite rutscht weg | 1 s
+papier | 1 Blatt Papier wird über einen Holztisch geschoben, nah und trocken | 0,6 s
+besen | breiter Besen schiebt Konfetti über einen leeren Saalboden, 1 langer Zug, viel Hall | 1,5 s
+tapp | 1 nasser, nackter Fuß tritt auf Holzdielen, leises Schmatzen beim Abheben | 0,4 s
+uhr | Küchenuhr an der Wand tickt in einem stillen Zimmer, genau 1 Tick pro Sekunde | 4 s
+draussen | Schleife: Garten am Nachmittag, Amseln, weit weg ein Rasenmäher und 1 Kuh, leichter Wind in Blättern | 30 s, ohne hörbare Naht

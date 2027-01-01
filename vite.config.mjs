@@ -7,8 +7,8 @@ const english = [
   ['de_DE', 'en_US'],
   ['Das KI-Slop-Spiel', 'The AI Slop Game'],
   [
-    'Ein Knopf, eine KI, 8,3 Milliarden Menschen. Kostenloses Browserspiel über das Internet, solange es noch da ist. Vier Enden, ohne Anmeldung.',
-    'One button, one AI, 8.3 billion people. A free browser game about the internet, while it lasts. Four endings, no account needed.',
+    'Ein Knopf, eine KI, 8,3 Milliarden Menschen. Kostenloses Browserspiel über das Internet, solange es noch da ist. 16 Enden, ohne Anmeldung.',
+    'One button, one AI, 8.3 billion people. A free browser game about the internet, while it lasts. 16 endings, no account needed.',
   ],
 ]
 export default defineConfig({

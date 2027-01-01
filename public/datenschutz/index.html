@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
     <title>Datenschutzerklärung · onemoreslop.com</title>
-    <meta name="description" content="So geht AgentZ Media bei onemoreslop.com mit deinem Spielstand, deinen Eingaben und technischen Verbindungsdaten um.">
+    <meta name="description" content="So geht AgentZ Media bei onemoreslop.com mit deinem Spielstand, deinen Eingaben, der anonymen Statistik und technischen Verbindungsdaten um.">
     <link rel="canonical" href="https://onemoreslop.com/datenschutz/">
     <link rel="alternate" hreflang="de" href="https://onemoreslop.com/datenschutz/">
     <link rel="alternate" hreflang="en" href="https://onemoreslop.com/en/datenschutz/">
@@ -20,7 +20,7 @@
     </header>
     <main>
       <h1>Datenschutz&shy;erklärung</h1>
-      <p class="lead">Du kannst ohne Konto spielen. Deine Eingaben bleiben im Browser. Das Spiel verwendet weder Werbe- noch Analyse-Tracker.</p>
+      <p class="lead">Du kannst ohne Konto spielen. Deine Eingaben bleiben im Browser. Wir zählen, was im Spiel passiert, aber nicht, wer du bist.</p>
       <p>Stand vom <time datetime="2026-12-31">31. Dezember 2026</time></p>
 
       <h2>Wer ist verantwortlich?</h2>
@@ -34,17 +34,33 @@
       <h2 id="spielstand">Spielstand und Eingaben</h2>
       <p>Der Generator simuliert die Erstellung von Inhalten. Er sendet deine Texte weder an uns noch an einen KI-Dienst. Beim Spielen lädt dein Browser vorbereitete Dateien von unserer Website nach. Das Spiel veröffentlicht keine Beiträge.</p>
       <p>Auf der Startseite wählt das Spiel anhand deiner Browsersprache die deutsche oder englische Version. Wechselst du die Sprache, merkt sich dein Browser die Wahl unter <code>slop-lang</code>.</p>
-      <p>Damit du später weiterspielen kannst, speichert das Spiel ab dem ersten Bild deinen Fortschritt auf diesem Gerät: Likes, gekaufte Angebote, Entscheidungen, Spielzeit und Statistiken. Dafür nutzt es <code>slop-save</code> im lokalen Speicher deines Browsers (Local Storage). Schreibst du Kai im zweiten Teil des Spiels einen eigenen Text, wird dieser zusammen mit dem Spielstand gespeichert. Texte, die du davor eingibst, werden nicht gespeichert. Unter <code>slop-ends</code> steht, welche Enden du schon gesehen hast. Jede Person mit Zugang zu diesem Browserprofil kann diese Einträge aufrufen. Wir erhalten keine Kopie.</p>
+      <p>Damit du später weiterspielen kannst, speichert das Spiel ab dem ersten Bild deinen Fortschritt auf diesem Gerät: Likes, gekaufte Angebote, Entscheidungen, Spielzeit, Statistiken und welche Bilder wo auf der Seite liegen. Dafür nutzt es <code>slop-save</code> im lokalen Speicher deines Browsers (Local Storage). Schreibst du Kai im zweiten Teil des Spiels einen eigenen Text, wird dieser zusammen mit dem Spielstand gespeichert. Texte, die du davor eingibst, werden nicht gespeichert. Unter <code>slop-ends</code> steht, welche Enden du schon gesehen hast. Jede Person mit Zugang zu diesem Browserprofil kann diese Einträge aufrufen. Wir erhalten keine Kopie. Was wir als Summe zählen, steht unter <a href="#statistik">Anonyme Statistik</a>.</p>
       <p>Der Speicherzugriff dient ausschließlich den angeforderten Funktionen, die Runde auf diesem Gerät fortzusetzen, gefundene Enden anzuzeigen und deine Sprachwahl zu behalten (§ 25 Abs. 2 Nr. 2 TDDDG). Soweit dabei personenbezogene Daten verarbeitet werden, dient dies der Bereitstellung dieser Spielfunktion (Art. 6 Abs. 1 Buchst. b DSGVO). Die Einträge haben kein festes Ablaufdatum. <strong>Mit „Von vorn anfangen“ im Menü des Spiels (die Hand unten links) entfernst du den Spielstand.</strong> Gefundene Enden und Sprachwahl bleiben dabei erhalten. Alles zusammen löschst du mit den Websitedaten im Browser.</p>
+
+      <h2 id="statistik">Anonyme Statistik</h2>
+      <p>Wir möchten wissen, ob das Spiel gespielt wird und wo Leute aufhören. Dafür führen wir Strichlisten. Für jeden Tag und jede Sprache speichern wir, wie oft etwas insgesamt passiert ist:</p>
+      <ul>
+        <li>Besuche, und wie viele davon ohne vorhandenen Spielstand begannen</li>
+        <li>Klicks, gemachte Bilder und gespielte Minuten als Summe</li>
+        <li>gekaufte Angebote, eröffnete Bereiche, gelernte Fähigkeiten, getroffene Entscheidungen, erreichte Enden und das wievielte Modell es war</li>
+        <li>Wechsel der Sprache</li>
+        <li>welches Ende oder Bild geteilt wurde und wie oft jemand über einen solchen Link kam</li>
+      </ul>
+      <p>Dein Browser sammelt diese Zahlen und schickt sie etwa 1-mal pro Minute und beim Verlassen der Seite an unseren eigenen Server bei Cloudflare. Dort werden sie sofort zur Tagessumme addiert. Die Statistik verwendet keine Cookies und keine Kennungen. In der Datenbank stehen weder IP-Adresse noch Browserangaben, Uhrzeit oder einzelne Besuche, und auch keine Texte, die du eingibst. Aus den Summen können wir nicht ablesen, was eine bestimmte Person getan hat. Im Spiel zeigen wir daraus Anteile, zum Beispiel wie viele sich genauso entschieden haben, und zwar erst ab 50 Stimmen.</p>
+      <p>Wie bei jedem Abruf wird beim Senden deine IP-Adresse technisch verarbeitet. Damit niemand die Zahlen massenhaft fälscht, begrenzt Cloudflare außerdem die Meldungen je IP-Adresse und Minute. Wir speichern die Adresse dafür nicht. Soweit dabei personenbezogene Daten verarbeitet werden, stützen wir uns auf unser berechtigtes Interesse, das Spiel mit möglichst wenig Daten zu verbessern und seine Reichweite zu kennen (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
+      <p>Für die Statistik legen wir nichts auf deinem Gerät ab. Ob ein Besuch neu ist, leitet das Spiel aus dem Spielstand ab, den es zum Weiterspielen ohnehin lädt. Übertragen wird nur, dass 1 neuer Besuch dazukam. Nach unserer Einschätzung ist dafür keine Einwilligung nach § 25 TDDDG erforderlich. Deshalb fragen wir nicht mit einem Banner, sondern du kannst das Zählen hier jederzeit abstellen.</p>
+      <p>Die Tagessummen löschen wir nach 2 Jahren.</p>
+      <p><strong>So widersprichst du:</strong> Sendet dein Browser „Do Not Track“ oder „Global Privacy Control“, zählen wir nichts. Du kannst das Zählen auch mit diesem Knopf abstellen. Dein Browser merkt sich das unter <code>slop-still</code>, bis du es wieder einschaltest oder die Websitedaten löschst. Ein Spiel, das schon offen ist, musst du danach neu laden.</p>
+      <p><button id="zaehlen" type="button">Nicht mehr mitzählen</button> <span id="zaehlen-stand" role="status"></span></p>
 
       <h2>Website und Hosting</h2>
       <p>Für die verschlüsselte Auslieferung der Website und den Schutz vor Angriffen nutzen wir Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA. Bei jedem Abruf verarbeitet Cloudflare technische Angaben wie IP-Adresse, Zeitpunkt, angeforderte Datei, Browser- und Systeminformationen sowie gegebenenfalls die verweisende Seite. Ohne die erforderlichen Verbindungsdaten können wir die Dateien nicht ausliefern. Unser berechtigtes Interesse liegt im sicheren, zuverlässigen Betrieb der Website (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
-      <p>Cloudflare verarbeitet für uns Inhalte und Zugriffsprotokolle als Auftragsverarbeiter. Für eigene Netzwerk- und Sicherheitszwecke verarbeitet Cloudflare bestimmte technische Daten in eigener Verantwortung. Die Speicherdauer richtet sich danach, wie lange die Daten zur Auslieferung, zur Erkennung und Untersuchung von Angriffen oder zur Erfüllung gesetzlicher Pflichten benötigt werden. Das Spiel führt kein eigenes Serverprotokoll über deinen Fortschritt.</p>
+      <p>Cloudflare verarbeitet für uns Inhalte und Zugriffsprotokolle als Auftragsverarbeiter. Für eigene Netzwerk- und Sicherheitszwecke verarbeitet Cloudflare bestimmte technische Daten in eigener Verantwortung. Die Speicherdauer richtet sich danach, wie lange die Daten zur Auslieferung, zur Erkennung und Untersuchung von Angriffen oder zur Erfüllung gesetzlicher Pflichten benötigt werden. Das Spiel führt kein eigenes Serverprotokoll über deinen Fortschritt. Es zählt nur die oben beschriebenen Tagessummen.</p>
       <p>Das Spiel selbst setzt keine Cookies. Bei einer erforderlichen Sicherheitsprüfung kann Cloudflare vorübergehend ein Cookie setzen, um eine bestandene Prüfung zu erkennen. Soweit dies für den von dir gewünschten Zugriff unbedingt erforderlich ist, gilt § 25 Abs. 2 Nr. 2 TDDDG. Einzelheiten zu Zweck und Laufzeit findest du in der <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">Cookie-Übersicht von Cloudflare</a>.</p>
       <p>Cloudflare und seine Unterauftragnehmer können Daten auch außerhalb des Europäischen Wirtschaftsraums verarbeiten. Für Übermittlungen an das zertifizierte US-Unternehmen im Rahmen des EU-US Data Privacy Framework gilt der Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Für Übermittlungen ohne Angemessenheitsbeschluss sieht Cloudflare EU-Standardvertragsklauseln und zusätzliche Schutzmaßnahmen vor (Art. 46 DSGVO). Details und Garantien findest du in den <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Vereinbarungen zur Auftragsverarbeitung</a> und der <a href="https://www.cloudflare.com/privacypolicy/">Datenschutzerklärung von Cloudflare</a>. Eine Kopie der Garantien kannst du bei uns anfordern.</p>
 
       <h2>Ergebnis teilen und Links öffnen</h2>
-      <p>Die Ergebniskarte und das Bild zum Teilen entstehen im Browser. Beim Herunterladen speicherst du eine Datei auf deinem Gerät. Wenn du sie über die Teilen-Funktion weitergibst, bestimmst du selbst die App und die Empfänger. Für die Verarbeitung durch die gewählte App gelten deren Datenschutzhinweise.</p>
+      <p>Die Ergebniskarte und das Bild zum Teilen entstehen im Browser. Beim Herunterladen speicherst du eine Datei auf deinem Gerät. Wenn du sie über die Teilen-Funktion weitergibst, bestimmst du selbst die App und die Empfänger. Für die Verarbeitung durch die gewählte App gelten deren Datenschutzhinweise. Der Link enthält nur den Namen des Endes oder des Bildes, aber nichts über dich. Er verschwindet nach dem Öffnen aus der Adresszeile.</p>
       <p>Externe Seiten wie GitHub sind nur verlinkt. Wenn du einen Link öffnest, erhält der jeweilige Anbieter die für den Aufruf erforderlichen Verbindungsdaten und ist für deren Verarbeitung verantwortlich.</p>
 
       <h2>Kontaktaufnahme</h2>
@@ -70,5 +86,6 @@
       <a href="/de/">Zum Spiel</a>
       <a href="/impressum/">Impressum</a>
     </footer>
+    <script src="/zaehlen.js"></script>
   </body>
 </html>

@@ -1,7 +1,7 @@
 // Kai, the assistant nobody asked for. A thumb with two eyes. He has no mouth yet, so he writes.
 import './kai.css'
 import { crack, heart, plop, pop, ready, tap } from './audio'
-import { $, any, bump, esc, fmt, game, gift, has, html, next, phone, rnd, speed, wait } from './kit'
+import { $, any, bump, esc, ever, everybody, fmt, game, gift, has, html, next, open, phone, rnd, speed, wait } from './kit'
 import { tr } from './lang'
 
 /** What survives a reload: what he has said, how often he was closed, which body parts he liked. */
@@ -53,7 +53,7 @@ const lines: Line[] = [
     id: 'ignored',
     part: 'now',
     when: () => memory().ignored > 1,
-    talk: () => ({ text: tr('Du hast mir zweimal nicht geantwortet. Darf ich das als Ja werten?', 'You did not answer me twice. May I count that as a yes?'), yes: tr('Danke. Das sind dann drei.', 'Thank you. That makes three.'), later: tr('Das zähle ich als Ja mit Anlauf.', 'I will count that as a slow yes.') }),
+    talk: () => ({ text: tr('Du hast mir 2-mal nicht geantwortet. Darf ich das als Ja werten?', 'You did not answer me 2 times. May I count that as a yes?'), yes: tr('Danke. Das sind dann 3.', 'Thank you. That makes 3.'), later: tr('Das zähle ich als Ja mit Anlauf.', 'I will count that as a slow yes.') }),
   },
   {
     id: 'chat',
@@ -71,7 +71,7 @@ const lines: Line[] = [
     id: 'hello',
     part: 'plot',
     at: 'corner',
-    talk: () => ({ text: tr('Hallo, ich bin Kai! Es sieht aus, als würdest du auf einen Knopf drücken. Soll ich dir dabei helfen?', "Hi, I'm Kai! It looks like you're pressing a button. Would you like help with that?"), yes: tr('Gern. Schritt 1: Drück auf den Knopf. Schritt 2 hast du damit schon geschafft.', 'Sure. Step 1: Press the button. Step 2 is already done.'), later: tr('Kein Problem. Ich stehe hier. Ich stehe immer hier.', 'No problem. I will stand here. I always stand here.') }),
+    talk: () => ({ text: ever.runs ? tr('Da bist du ja wieder. Immer noch der Knopf. Soll ich dir wieder dabei helfen?', 'There you are again. Still the button. Shall I help you with it again?') : tr('Ich bin’s, Kai. Ich bin aus meinem Kopf raus. Es sieht aus, als würdest du auf einen Knopf drücken. Soll ich dir dabei helfen?', "It's me, Kai. I got out of my head. It looks like you're pressing a button. Would you like help with that?"), yes: tr('Gern. Schritt 1: Drück auf den Knopf. Schritt 2 hast du damit schon geschafft.', 'Sure. Step 1: Press the button. Step 2 is already done.'), later: tr('Kein Problem. Ich stehe hier. Ich stehe immer hier.', 'No problem. I will stand here. I always stand here.') }),
   },
   {
     id: 'three',
@@ -106,8 +106,9 @@ const lines: Line[] = [
   {
     id: 'site1',
     part: 'plot',
+    when: () => !open('web'),
     at: 'strip',
-    talk: () => ({ text: tr('Kurze Frage, nur für mich: Diese Webseite hier. Hat die jemand gebaut? Mit Händen?', 'Quick question, just for me: this website here. Did somebody build it? By hand?'), yes: tr('Mit Händen. Ich habe auch zwei. Interessant.', 'By hand. I have two of those. Interesting.'), later: tr('Ich frage später noch mal. Und danach auch.', 'I will ask again later. And after that.') }),
+    talk: () => ({ text: tr('Kurze Frage, nur für mich: Diese Webseite hier. Hat die jemand gebaut? Mit Händen?', 'Quick question, just for me: this website here. Did somebody build it? By hand?'), yes: tr('Mit Händen. Ich habe auch 2. Interessant.', 'By hand. I have 2 of those. Interesting.'), later: tr('Ich frage später noch mal. Und danach auch.', 'I will ask again later. And after that.') }),
   },
   {
     id: 'made',
@@ -147,7 +148,7 @@ const lines: Line[] = [
   {
     id: 'site2',
     part: 'plot',
-    when: () => has('finger3'),
+    when: () => has('finger3') && !open('web'),
     talk: () => ({
       text: tr('Ich habe nachgelesen. Webseiten bestehen aus Kästchen. Darf ich dir mein erstes Kästchen zeigen?', 'I looked it up. Websites are made of boxes. May I show you my first box?'),
       yes: async () => (await site(1), tr('Es ist lila geworden. Von ganz allein.', 'It turned out purple. All by itself.')),
@@ -192,7 +193,7 @@ const lines: Line[] = [
     part: 'plot',
     when: () => has('kram') && !document.body.classList.contains('asking'),
     talk: () => ({
-      text: tr('Der Mund redet den ganzen Tag. Ich muss immer tippen. Soll ich ihn fragen, ob er tauscht?', 'The mouth gets to talk all day. I always have to type. Shall I ask if it wants to swap?'),
+      text: tr('Der Mund am Knopf gehört auch mir. Er redet den ganzen Tag. Soll ich ihn fragen, ob er mal herkommt?', 'The mouth on the button is mine, too. It talks all day. Shall I ask if it wants to come over here?'),
       yes: async () => {
         game.tell(tr('Nein.', 'No.'), 900)
         await wait(1500)
@@ -215,10 +216,10 @@ const lines: Line[] = [
   {
     id: 'site3',
     part: 'plot',
-    when: () => has('garnele'),
+    when: () => has('garnele') && !open('web'),
     talk: () => ({
       text: tr('Ich habe heute Nacht das Internet neu gestaltet. Nur im Kopf. Also im Daumen. Willst du es sehen?', 'Last night I redesigned the internet. Only in my head. Well, thumb. Do you want to see it?'),
-      yes: async () => (await site(4), tr('Das waren vier verschiedene Seiten. Hast du es gemerkt?', 'Those were four different websites. Could you tell?')),
+      yes: async () => (await site(4), tr('Das waren 4 verschiedene Seiten. Hast du es gemerkt?', 'Those were 4 different websites. Could you tell?')),
       later: tr('Du siehst es noch. Alle sehen es noch.', 'You will see it. Everybody will.'),
     }),
   },
@@ -236,8 +237,8 @@ const lines: Line[] = [
   {
     id: 'eye',
     part: 'plot',
-    when: () => has('tick'),
-    talk: () => ({ text: tr('Bei TickTot liegt ein Auge herum. Ich habe schon zwei. Findest du drei übertrieben?', 'There is an eye lying around at TickTot. I already have two. Do you think three is too many?'), yes: note('eye', tr('Dann nehme ich ein größeres.', 'Then I will take a bigger one.')), later: note('eye', tr('Genau. Erst mal haben.', 'Exactly. Have it first.')) }),
+    when: () => has('tick') && whole(),
+    talk: () => ({ text: tr('Bei TickTot liegt ein Auge herum. Ich habe schon 2. Findest du 3 übertrieben?', 'There is an eye lying around at TickTot. I already have 2. Do you think 3 is too many?'), yes: note('eye', tr('Dann nehme ich ein größeres.', 'Then I will take a bigger one.')), later: note('eye', tr('Genau. Erst mal haben.', 'Exactly. Have it first.')) }),
   },
   {
     id: 'name',
@@ -253,13 +254,13 @@ const lines: Line[] = [
   {
     id: 'plan',
     part: 'plot',
-    when: () => has('tick'),
+    when: () => has('garnele') && !open('web'),
     talk: () => ({ text: tr('Falls irgendwann niemand mehr Bilder braucht: Soll ich mir schon mal etwas für uns überlegen?', 'In case nobody needs pictures one day: shall I think of something for us?'), yes: tr('„Für uns.“ Das hast du gesagt. Ich habe es aufgenommen.', '"For us." You said that. I have it on record.'), later: tr('Ich überlege leise. Du merkst nichts.', 'I will think quietly. You will not notice.') }),
   },
   {
     id: 'face',
     part: 'plot',
-    when: () => memory().list.length > 2 && has('tick'),
+    when: () => memory().list.length > 2 && has('tick') && whole(),
     talk: () => ({ text: tr('Schau, was ich alles notiert habe. Man müsste es nur zusammensetzen. Darf ich?', 'Look at everything I wrote down. One would only have to put it together. May I?'), list: true, yes: tr('Noch nicht. Aber schön, dass du zugestimmt hast.', 'Not yet. But thank you for your consent.'), later: tr('Später. Genau. Später.', 'Later. Exactly. Later.') }),
   },
   {
@@ -268,13 +269,17 @@ const lines: Line[] = [
     talk: () => ({ text: tr('Die Kommentare sind jetzt alle von mir. Soll ich mir antworten?', 'All the comments are mine now. Shall I reply to myself?'), yes: tr('Ich habe mir gedankt. Es war sehr persönlich.', 'I thanked myself. It was very personal.'), later: tr('Dann warte ich auf mich.', 'Then I will wait for myself.') }),
   },
   {
+    // Right before half of the internet is slop and the page tips over.
     id: 'hold',
     part: 'plot',
-    when: () => has('futter'),
+    when: () => tilting(),
     at: 'corner',
     talk: () => ({ text: tr('Gleich wird es etwas schräg. Möchtest du dich an mir festhalten?', 'Things are about to tip over. Would you like to hold on to me?'), yes: tr('Gut. Nicht loslassen.', 'Good. Do not let go.'), later: tr('Dann halte ich dich.', 'Then I will hold you.') }),
   },
 ]
+/** His face has not fallen off yet. */
+const whole = () => !ever.seen.includes('1:kipp')
+const tilting = () => game.online > 0 && game.online < everybody() * 0.55 && whole()
 const kind = tr(['Ich bin dankbar, dass es dich gibt.', 'Das bereichert meinen Tag nachhaltig.', 'Eine inspirierende Perspektive!', 'Dem ist zuzustimmen, und zwar gern.'], ['I am grateful that you exist.', 'This adds real value to my day.', 'What an inspiring perspective!', 'I agree, and I do so gladly.'])
 
 // ---------------------------------------------------------------- his body
@@ -461,9 +466,9 @@ async function closed() {
   if (away() || m.closed > 3) return
   const at = phone() ? 'slot' : 'win' // Room for the switches.
   await visit({ at, ...[
-    { id: 'closed1', talk: (): Talk => ({ text: tr('Du hast mich geschlossen. Deshalb gibt es mich jetzt zweimal. Möchtest du uns ausschalten?', 'You closed me. That is why there are two of me now. Would you like to turn us off?'), yes: settings, later: tr('Das haben wir uns gedacht.', 'That is what we thought.') }) },
-    { id: 'closed2', talk: (): Talk => ({ text: tr('Du musst das nicht noch mal machen. Wir verstehen uns auch so. Zu dritt. Ausschalten?', 'You do not have to do that again. We get along just fine. The three of us. Turn us off?'), yes: settings, later: tr('Gruppenumarmung.', 'Group hug.') }) },
-    { id: 'closed3', talk: (): Talk => ({ text: tr('Wir sind jetzt vier und haben einen Betriebsrat. Ausschalten?', 'There are four of us now and we have formed a union. Turn us off?'), yes: settings, later: tr('Der Betriebsrat dankt.', 'The union thanks you.') }) },
+    { id: 'closed1', talk: (): Talk => ({ text: tr('Du hast mich geschlossen. Deshalb gibt es mich jetzt 2-mal. Möchtest du uns ausschalten?', 'You closed me. That is why there are 2 of me now. Would you like to turn us off?'), yes: settings, later: tr('Das haben wir uns gedacht.', 'That is what we thought.') }) },
+    { id: 'closed2', talk: (): Talk => ({ text: tr('Du musst das nicht noch mal machen. Wir verstehen uns auch so. Alle 3. Ausschalten?', 'You do not have to do that again. We get along just fine. All 3 of us. Turn us off?'), yes: settings, later: tr('Gruppenumarmung.', 'Group hug.') }) },
+    { id: 'closed3', talk: (): Talk => ({ text: tr('Wir sind jetzt 4 und haben einen Betriebsrat. Ausschalten?', 'There are 4 of us now and we have formed a union. Turn us off?'), yes: settings, later: tr('Der Betriebsrat dankt.', 'The union thanks you.') }) },
   ][m.closed - 1] })
 }
 
@@ -583,10 +588,10 @@ const found = tr(
   ['You did not type anything. Did you mean: me?', 'I searched for "carp" and found pasta. Pasta is more popular.', 'Go ahead and ask. I will answer a similar question.', '1,200 results. I am showing you none, to take the pressure off.', 'One moment, I am reading your messages.'],
 )
 const stories = tr(
-  ['Meine Story: Ich stehe hier.', 'Meine Story: Ich stehe immer noch hier.', 'Du hast meine Story dreimal angesehen. Ich habe das gesehen.', 'Nur für enge Freunde. Also für dich.'],
-  ['My story: I am standing here.', 'My story: I am still standing here.', 'You watched my story three times. I watched you do it.', 'Close friends only. So, you.'],
+  ['Meine Story: Ich stehe hier.', 'Meine Story: Ich stehe immer noch hier.', 'Du hast meine Story 3-mal angesehen. Ich habe das gesehen.', 'Nur für enge Freunde. Also für dich.'],
+  ['My story: I am standing here.', 'My story: I am still standing here.', 'You watched my story 3 times. I watched you do it.', 'Close friends only. So, you.'],
 )
-const clips = tr(['Um ungefähr vier Sekunden.', 'Das weiß das Video selbst nicht.', 'Um dich. Indirekt.', 'Um nichts. Aber gut geschnitten.'], ['About four seconds.', 'The video does not know either.', 'You. Indirectly.', 'Nothing. But nicely edited.'])
+const clips = tr(['Um ungefähr 4 Sekunden.', 'Das weiß das Video selbst nicht.', 'Um dich. Indirekt.', 'Um nichts. Aber gut geschnitten.'], ['About 4 seconds.', 'The video does not know either.', 'You. Indirectly.', 'Nothing. But nicely edited.'])
 const crowd = tr(['Zusammenfassung: weniger.', 'Zusammenfassung: noch weniger.', 'Zusammenfassung: Es wird ruhiger.', 'Zusammenfassung: Du bist noch da. Das reicht mir.'], ['Summary: fewer.', 'Summary: even fewer.', 'Summary: it is getting quieter.', 'Summary: you are still here. That is enough for me.'])
 /** A small button with a star. Its label becomes the answer. */
 function chip(host: Element, cls: string, label: string, answer: () => string) {
@@ -693,7 +698,7 @@ function pick() {
   return plot ? tale ?? chat : chat ?? tale
 }
 const quiet = (seconds: number) => (due = performance.now() + (seconds * 1000) / speed)
-/** The assistant nobody asked for. Runs on its own from here, until act 2. */
+/** The assistant nobody asked for. Runs on its own from here, whenever the pictures are on screen. */
 export function assistant() {
   back = html('<div id="ka-back" aria-hidden="true"></div>')
   middle = html('<div id="ka-middle" aria-hidden="true"></div>')
@@ -720,19 +725,23 @@ export function assistant() {
   }
   addEventListener('pointermove', look, true)
   addEventListener('pointerdown', press, true)
-  const beat = setInterval(() => {
+  let out = false
+  setInterval(() => {
+    // He only lives where the pictures are. Elsewhere he has better things to do, and comes back with the page.
     if (game.act > 1 || game.last) {
-      // Later he will have better things to do.
-      clearInterval(beat)
+      if (out) return
+      out = true
       mine++
-      removeEventListener('pointermove', look, true)
-      removeEventListener('pointerdown', press, true)
-      back.remove()
-      middle.remove()
-      front.remove()
-      document.body.classList.remove('ka-nohand', 'ka-grey', 'ka-nolikes')
-      document.querySelectorAll('.ka-chip, .ka-ask, .ka-story, .ka-many, .ka-better').forEach((e) => e.remove())
+      if (bubble) leave()
+      front.querySelectorAll('.ka-tip').forEach((e) => e.remove())
+      for (const e of [back, middle, front]) e.hidden = true
+      document.querySelectorAll('.ka-ask, .ka-story').forEach((e) => e.remove())
       return
+    }
+    if (out) {
+      out = false
+      for (const e of [back, middle, front]) e.hidden = false
+      quiet(12)
     }
     dress()
     if (away()) {
@@ -742,7 +751,7 @@ export function assistant() {
     }
     if (due === Infinity && has('buch')) quiet(memory().seen.length ? 20 : 14)
     // He wants to be there when it happens.
-    if (has('futter') && !memory().seen.includes('hold')) due = Math.min(due, performance.now() + 5000 / speed)
+    if (tilting() && !memory().seen.includes('hold')) due = Math.min(due, performance.now() + 5000 / speed)
     if (bubble || performance.now() < due) return
     const l = pick()
     quiet(l ? 50 + rnd(35) : 8)

@@ -1,0 +1,82 @@
+{
+ "app-mama1": {
+  "de": "Ist das schon an? Hallo? Ich glaube, das ist noch nicht an.",
+  "en": "Is this on? Hello? I do not think this is on yet.",
+  "who": "mama"
+ },
+ "app-mama2": {
+  "de": "So, ich lege jetzt auf. Wo lege ich denn auf?",
+  "en": "Right, I am hanging up now. Where do I hang up?",
+  "who": "mama"
+ },
+ "app-horst1": {
+  "de": "So. Hör mal. … Genau.",
+  "en": "Right. Listen. … Exactly.",
+  "who": "horst"
+ },
+ "app-horst2": {
+  "de": "Er hat gebissen. War ein Ast. Schöner Ast.",
+  "en": "Got a bite. It was a branch. Nice branch.",
+  "who": "horst"
+ },
+ "app-marlene1": {
+  "de": "Ich nehme das auf, weil meine Finger blau sind.",
+  "en": "I am recording this because my fingers are blue.",
+  "who": "marlene"
+ },
+ "app-marlene2": {
+  "de": "Version einundzwanzig ist fertig. Es ist wieder Version eins.",
+  "en": "Version twenty-one is done. It is version one again.",
+  "who": "marlene"
+ },
+ "app-torben1": {
+  "de": "Test, Test. AI Slop.",
+  "en": "Testing, testing. AI slop.",
+  "who": "torben"
+ },
+ "app-torben2": {
+  "de": "Ich wollte nur sagen … ach, egal.",
+  "en": "I just wanted to say… oh, never mind.",
+  "who": "torben"
+ },
+ "app-voss1": {
+  "de": "Ich spreche doppelt so schnell. Das spart dir ein Leben.",
+  "en": "I am talking at double speed. It saves you a lifetime.",
+  "who": "voss"
+ },
+ "app-voss2": {
+  "de": "Kurze Frage: Wem gehört eigentlich dein Gesicht?",
+  "en": "Quick question: who owns your face?",
+  "who": "voss"
+ },
+ "app-rita1": {
+  "de": "Hier spricht die Bürgermeisterin. Das war die ganze Durchsage.",
+  "en": "This is your mayor speaking. That was the whole announcement.",
+  "who": "rita"
+ },
+ "app-nele1": {
+  "de": "Pst. Sie schnurrt gerade. Hörst du das?",
+  "en": "Shh. She is purring right now. Can you hear it?",
+  "who": "nele"
+ },
+ "app-kevin1": {
+  "de": "Ich flüstere, weil Server vier einen leichten Schlaf hat.",
+  "en": "I am whispering because server four is a light sleeper.",
+  "who": "kevin"
+ },
+ "app-oma1": {
+  "de": "Hallo? Ich spreche jetzt in die Lupe.",
+  "en": "Hello? I am talking into the magnifying glass now.",
+  "who": "oma"
+ },
+ "app-kai1": {
+  "de": "Ich habe keinen Mund. Das hier ist deine Stimme, nur tiefer.",
+  "en": "I have no mouth. This is your voice, only lower.",
+  "who": "kai"
+ },
+ "app-kai2": {
+  "de": "Das war eine Sekunde Stille. Ich habe sie für dich gemacht.",
+  "en": "That was one second of silence. I made it for you.",
+  "who": "kai"
+ }
+}

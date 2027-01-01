@@ -1,0 +1,3 @@
+.sr-veil { position: absolute; inset: 0; } .sr-veil i { position: absolute; background: #050507; border-radius: 14px; } .sr-veil .sr-night { inset: 0; border-radius: 0; opacity: 0; transition: opacity .5s; } .sr-out { background: #050507; }
+.sr-kai { position: absolute; left: 50%; bottom: -4%; height: 88%; aspect-ratio: .9; translate: -50% 0; --w: 0; filter: brightness(calc(.13 + var(--w) * .72)) sepia(calc(.5 - var(--w) * .25)); pointer-events: none; }
+@media (max-width: 859px) { .sr-kai { height: 78%; bottom: 4%; } }

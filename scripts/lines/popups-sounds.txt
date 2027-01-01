@@ -1,0 +1,2 @@
+schuss | Kurzer trockener Pistolenschuss wie im Western, ohne langen Hall (liegt schon in public/sfx) | 0,5 s
+querschlaeger | Kugel prallt an Blech ab und pfeift weg (liegt schon in public/sfx) | 0,8 s

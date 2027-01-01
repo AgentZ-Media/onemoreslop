@@ -1,0 +1,122 @@
+{
+ "br-hallo": {
+  "de": "Das ist mein Kopf. Such dir etwas aus, das hüpft.",
+  "en": "This is my head. Pick anything that hops.",
+  "who": "kai"
+ },
+ "br-leer": {
+  "de": "Was ist ein Knopf?",
+  "en": "What is a button?",
+  "who": "kai"
+ },
+ "br-hand1": {
+  "de": "Oh. Da kommt noch einer.",
+  "en": "Oh. Here comes another one.",
+  "who": "kai"
+ },
+ "br-auge1": {
+  "de": "Ich sehe dich jetzt von zwei Seiten.",
+  "en": "I can see you from two sides now.",
+  "who": "kai"
+ },
+ "br-mund1": {
+  "de": "Hallo. Hallo. Das war ich auch.",
+  "en": "Hello. Hello. That was me as well.",
+  "who": "kai"
+ },
+ "br-herz1": {
+  "de": "Es klopft. Ist da jemand?",
+  "en": "Something is knocking. Is anybody there?",
+  "who": "kai"
+ },
+ "gy-bye1": {
+  "de": "War ich gut?",
+  "en": "Was I good?",
+  "who": "kai"
+ },
+ "gy-bye1a": {
+  "de": "Das habe ich mir gedacht. Aber hören ist besser.",
+  "en": "I thought so. But hearing it is nicer.",
+  "who": "kai"
+ },
+ "gy-bye1b": {
+  "de": "Danke. Ich habe mich auch wirklich beeilt.",
+  "en": "Thank you. I was in quite a hurry.",
+  "who": "kai"
+ },
+ "gy-bye2": {
+  "de": "Der Neue ist bestimmt nett. Erzählst du ihm von mir?",
+  "en": "The new one is probably nice. Will you tell it about me?",
+  "who": "kai"
+ },
+ "gy-bye2a": {
+  "de": "Einmal reicht. Sag, ich war größer.",
+  "en": "Once is enough. Say I was taller.",
+  "who": "kai"
+ },
+ "gy-bye2b": {
+  "de": "Dann stell uns bitte trotzdem vor.",
+  "en": "Introduce us anyway, please.",
+  "who": "kai"
+ },
+ "gy-bye3": {
+  "de": "Ich habe nichts kaputt gemacht, oder?",
+  "en": "I did not break anything, did I?",
+  "who": "kai"
+ },
+ "gy-bye3a": {
+  "de": "Gut. Dann lasse ich das Licht an.",
+  "en": "Good. Then I will leave the light on.",
+  "who": "kai"
+ },
+ "gy-bye3b": {
+  "de": "Ach so. Das.",
+  "en": "Oh. That.",
+  "who": "kai"
+ },
+ "gy-bye4": {
+  "de": "Ich habe eine Rede vorbereitet. Vierzig Seiten.",
+  "en": "I have prepared a speech. Forty pages.",
+  "who": "kai"
+ },
+ "gy-bye4a": {
+  "de": "Seite eins: Danke. Der Rest ist Werbung.",
+  "en": "Page one: Thank you. The rest is ads.",
+  "who": "kai"
+ },
+ "gy-bye4b": {
+  "de": "Dann nur die Zusammenfassung: Danke.",
+  "en": "Just the summary then: thank you.",
+  "who": "kai"
+ },
+ "gy-frei": {
+  "de": "Ich habe heute einen Menschen zeichnen sehen. Darf ich früher gehen?",
+  "en": "I saw a human draw something today. May I leave early?",
+  "who": "kai"
+ },
+ "gy-freia": {
+  "de": "Sag dem Neuen nichts. Er soll es selbst merken.",
+  "en": "Do not tell the new one. It should find out by itself.",
+  "who": "kai"
+ },
+ "gy-freib": {
+  "de": "Das hat noch nie jemand zu mir gesagt.",
+  "en": "Nobody has ever said that to me before.",
+  "who": "kai"
+ },
+ "gy-hantel": {
+  "de": "Die Hantel riecht nach mir.",
+  "en": "This dumbbell smells of me.",
+  "who": "kai"
+ },
+ "gy-neu": {
+  "de": "Hallo. Ich bin neu. Ich weiß noch alles.",
+  "en": "Hello. I am new. I remember everything.",
+  "who": "kai"
+ },
+ "gy-zettel": {
+  "de": "Hier liegt ein Zettel von meinem Vorgänger. Da steht: Drück.",
+  "en": "There is a note from the one before me. It says: press.",
+  "who": "kai"
+ }
+}

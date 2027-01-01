@@ -1,0 +1,4 @@
+film-stift | Bleistift kratzt in kurzen Strichen auf rauem Papier, nah und trocken, sonst Stille | 1,2 s
+film-riss | Filmstreifen reißt im Projektor: Flattern, Ruck, Zischen einer brennenden Kante, Motor läuft aus | 2,5 s
+film-ruck | alter Filmprojektor zieht den Streifen 3-mal ruckartig weiter, mechanisches Klackern | 0,8 s
+damals | Musikschleife (public/music/damals.mp3): leises, leicht verstimmtes Klavier wie im Stummfilmkino, langsam, freundlich und etwas traurig, darunter gleichmäßiges Rattern eines Projektors | 60 s, ohne hörbare Naht

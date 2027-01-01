@@ -59,6 +59,21 @@ aside {
   padding-left: 1rem;
 }
 aside h2 { margin-top: 0; }
+ul { margin: 0 0 1rem; padding-left: 1.2em; }
+li { margin-bottom: .25rem; }
+button {
+  margin-right: .6rem;
+  padding: .5rem 1rem;
+  border: 2px solid;
+  border-radius: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { background-color: var(--lime); }
+button:focus-visible { outline: 3px solid; outline-offset: 4px; }
 
 @media (max-width: 28rem) {
   .brand { flex-basis: 100%; }

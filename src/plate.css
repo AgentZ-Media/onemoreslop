@@ -1,0 +1,48 @@
+/* prefix pl-. A wall chart: one flat colour behind it, photographs on it, and labels of white paper. The owner sets --cloth. */
+.pl { position: absolute; inset: 0; overflow: clip; cursor: grab; touch-action: none; } .pl-drag { cursor: grabbing; }
+.pl > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pl-world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.pl-n { position: absolute; width: var(--w); height: var(--w); translate: -50% -50%; cursor: pointer; touch-action: none; } .pl-drag .pl-n { cursor: grabbing; }
+.pl-n:focus-visible { outline: 0; } .pl-n:focus-visible span b { outline: 3px solid var(--ink); outline-offset: 2px; }
+.pl-pic { position: absolute; inset: 0; transition: scale .22s cubic-bezier(.2, 1.600, .4, 1), opacity .3s; } .pl-pic > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.pl-pic > img { filter: drop-shadow(0 3px 3px #0d2b2466); } .pl-pic > canvas { display: none; } .pl-n:hover .pl-pic, .pl-n.on .pl-pic { scale: 1.120; }
+/* Paper labels. Their size is corrected against the zoom. */
+.pl-n > span { position: absolute; z-index: 1; left: 50%; top: calc(100% - 2px); translate: -50% 0; transform: scale(var(--k, 1)); transform-origin: 50% 0; display: grid; justify-items: center; width: max-content; max-width: 172px; font: 700 15px/1.150 var(--text); text-align: center; pointer-events: none; }
+/* Eyes grow upwards, so their labels stand above them. */
+.pl-nerve:not([data-s=secret]) > span { top: auto; bottom: calc(100% + 1px); transform-origin: 50% 100%; }
+.pl-n b { font-weight: 750; background: #fff; padding: 4px 9px 5px; border-radius: 5px; box-shadow: 0 1px 2px #0d2b2440; } .pl-n em { font-style: normal; } .pl-n em:empty { display: none; }
+.pl-n.on b { background: var(--ink); color: #fff; }
+.pl-n .pl-tag { background: #fff; border-radius: 99px; padding: 4px 11px 5px; margin-top: 3px; font-weight: 850; font-size: 14px; box-shadow: 0 1px 2px #0d2b2440; } .pl-n.rich .pl-tag { background: var(--heart); color: #fff; }
+
+/* Alive. Every kind has its own way of being it. */
+.pl-n[data-s=own] .pl-pic > img { animation: pl-twitch calc(3.800s * var(--v)) var(--d) infinite; transform-origin: 50% 88%; }
+@keyframes pl-twitch { 0%, 62%, 100% { transform: none } 66% { transform: rotate(-7deg) } 70% { transform: rotate(5deg) } 74% { transform: rotate(-4deg) scale(1.040) } 78% { transform: none } }
+.pl-nerve[data-s=own] .pl-pic > img { animation-name: pl-blink; transform-origin: 50% 50%; translate: var(--g, 0 0); transition: translate .16s; } @keyframes pl-blink { 0%, 90%, 100% { transform: none } 93% { transform: scale(1.060, .060) } 96% { transform: scale(.98, 1.040) } }
+.pl-tongue[data-s=own] .pl-pic > img { animation-name: pl-talk; transform-origin: 50% 50%; } @keyframes pl-talk { 0%, 48%, 100% { transform: none } 52%, 64%, 78% { transform: scale(1.050, .84) } 58%, 71%, 86% { transform: scale(.96, 1.100) } }
+.pl-vein[data-s=own] .pl-pic > img { animation-name: pl-beat; animation-duration: 1.180s; transform-origin: 50% 50%; } @keyframes pl-beat { 0%, 44%, 100% { transform: none } 10% { transform: scale(1.120) } 20% { transform: scale(.98) } 28% { transform: scale(1.070) } }
+.pl-muscle[data-s=own] .pl-pic > img { animation-name: pl-flex; animation-duration: calc(2.200s * var(--v)); transform-origin: 50% 50%; } @keyframes pl-flex { 0%, 100% { transform: none } 40%, 60% { transform: scale(1.080, .95) } }
+/* Can be learned: it hops until somebody comes. */
+.pl-n[data-s=can] .pl-pic > img { animation: pl-lure 1.900s var(--d) infinite; transform-origin: 50% 100%; } @keyframes pl-lure { 0%, 56%, 100% { transform: none } 64% { transform: scale(1.080, .88) } 74% { transform: translateY(-13px) scale(.95, 1.070) rotate(-4deg) } 84% { transform: scale(1.060, .93) } 92% { transform: none } }
+/* Not yet: no blood in it. */
+.pl-n[data-s=near] .pl-pic { opacity: .72; } .pl-n[data-s=near] .pl-pic > img { filter: grayscale(1) brightness(1.250) contrast(.8); } .pl-n[data-s=near] b { background: none; box-shadow: none; padding: 2px 4px 1px; font-weight: 700; } .pl-n[data-s=near] em { font-weight: 600; font-size: 13px; } .pl-n[data-s=near] > span { background: var(--cloth); border-radius: 5px; padding: 0 3px 3px; }
+.pl-n[data-s=near].on b { background: var(--ink); padding: 4px 9px 5px; }
+.pl-n:is([data-s=far], [data-s=secret]) .pl-pic > img { display: none; } .pl-n:is([data-s=far], [data-s=secret]) .pl-pic > canvas { display: block; opacity: .74; } .pl-n:is([data-s=far], [data-s=secret]):is(:hover, .on) .pl-pic > canvas { opacity: 1; }
+.pl-n[data-s=far] > span { visibility: hidden; } .pl-n[data-s=far]:is(:hover, .on, :focus-visible) > span { visibility: visible; }
+.pl-n[data-s=secret] > span { top: 50%; translate: -50% -50%; transform-origin: 50% 50%; } .pl-n[data-s=secret] b { font: 400 26px/1 var(--fat); padding: 4px 11px 7px; color: #3b4391; } .pl-n[data-s=secret].on b { color: #fff; }
+.pl-n[data-s=secret] em { display: none; }
+.pl-away .pl-n[data-s=near] > span { visibility: hidden; } .pl-away .pl-n:is(:hover, .on) > span { visibility: visible; } .pl-n:is(:hover, .on, :focus-visible) { z-index: 3; }
+.pl-n.born .pl-pic { animation: pl-born .8s cubic-bezier(.2, 1.300, .4, 1); } @keyframes pl-born { 0% { transform: scale(.7) } 30% { transform: scale(1.550) rotate(-10deg) } 55% { transform: scale(.92) rotate(6deg) } 75% { transform: scale(1.100) } }
+
+.pl-card { position: fixed; z-index: 59; right: 26px; top: 50%; translate: 0 -46%; width: 340px; background: #fff; border-radius: calc(var(--r) * 1.300); box-shadow: 0 2px 4px #0d2b2426, 0 18px 44px #0d2b2433; padding: 0 28px 28px; display: grid; justify-items: start; animation: pl-in .24s cubic-bezier(.2, .9, .3, 1); cursor: default; }
+@keyframes pl-in { from { transform: translateX(34px); opacity: 0 } }
+.pl-card > img { height: 150px; max-width: 220px; object-fit: contain; margin: -56px 0 14px -6px; filter: drop-shadow(0 4px 5px #0d2b2440); } .pl-card small { font: 700 .95rem/1.200 var(--text); color: #5b5361; } .pl-card h2 { font: 400 1.950rem/1.050 var(--fat); margin: 4px 0 10px; text-wrap: balance; hyphens: auto; overflow-wrap: anywhere; }
+.pl-does { font: 700 1.140rem/1.300 var(--text); } .pl-card dl { margin: 16px 0 0; width: 100%; border-top: 2px solid #17131a14; border-bottom: 2px solid #17131a14; padding: 12px 0 13px; } .pl-card dt { font-weight: 600; font-size: .95rem; line-height: 1.250; color: #5b5361; margin-bottom: 6px; } .pl-card dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; font: 800 1.300rem/1.100 var(--text); letter-spacing: -.015em; } .pl-card dd span { color: #6b6372; font-weight: 700; } .pl-card dd svg { width: 21px; color: #6b6372; } .pl-card dd b { font-weight: 900; font-size: 1.500rem; }
+.pl-joke { margin-top: 14px; line-height: 1.350; color: #5b5361; font-weight: 550; } .pl-more { margin-top: 14px; font-weight: 600; line-height: 1.350; } .pl-more button { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; min-height: 28px; } .pl-more button:hover { color: var(--red); }
+.pl-act { justify-self: stretch; margin-top: 20px; min-height: 58px; border-radius: 99px; background: var(--red); color: #fff; font: 400 1.450rem/1.050 var(--fat); padding: 10px 22px 14px; box-shadow: 0 7px 0 var(--red-d); transition: transform .05s, box-shadow .05s; } .pl-act:active { transform: translateY(6px); box-shadow: 0 1px 0 var(--red-d); } .pl-act.no { background: #ececef; color: #5b5361; box-shadow: none; font: 750 1.050rem/1.200 var(--text); padding: 12px 20px; cursor: default; } .pl-act.no:active { transform: none; } .pl-act.shake { animation: no .24s steps(4); }
+.pl-x { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; } .pl-x svg { width: 20px; } .pl-x:hover { background: #f1eff3; }
+@media (max-width: 859px) {
+  .pl-card { right: 8px; left: 8px; top: auto; bottom: 8px; translate: none; width: auto; padding: 16px 18px 18px; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; animation-name: pl-up; } @keyframes pl-up { from { transform: translateY(60px); opacity: 0 } }
+  .pl-card > img { grid-row: 1 / 3; width: 84px; height: 84px; margin: 0; } .pl-card small { align-self: end; font-size: .88rem; padding-right: 40px; } .pl-card h2 { align-self: start; font-size: 1.500rem; margin: 2px 0 0; } .pl-card > :is(.pl-does, dl, .pl-joke, .pl-more, .pl-act) { grid-column: 1 / 3; }
+  .pl-does { margin-top: 10px; font-size: 1.050rem; } .pl-card dl { margin-top: 10px; padding: 8px 0 9px; } .pl-card dd { font-size: 1.100rem; } .pl-card dd b { font-size: 1.250rem; } .pl-joke { margin-top: 9px; font-size: .95rem; } .pl-more { margin-top: 9px; } .pl-act { margin-top: 13px; min-height: 52px; font-size: 1.300rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pl-pic > img, .pl-card, .pl-n.born .pl-pic { animation: none !important; } }

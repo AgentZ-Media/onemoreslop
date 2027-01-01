@@ -2,36 +2,20 @@
 import { boom, burp, crack, drum, hush, letter, music, plop, pop, sfx, siren, slurp, speak, thud, toss } from './audio'
 import { middle, tongue } from './body'
 import { exits, type Line, type Up } from './data'
+import { known, stamp } from './shop'
 import { openApp, swapFaces } from './feed'
 import { parting } from './crowd'
-import { $, bump, cut, everybody, game, html, icon, load, phone, rnd, speed, wait } from './kit'
+import { $, bump, cut, ever, everybody, game, html, icon, load, phone, rnd, speed, wait } from './kit'
 import { lang, tr } from './lang'
 import { Noodles } from './noodles'
 import { Pile } from './pile'
+import { add, during, stagings, strike } from './stagings'
 
 export const pile = new Pile($<HTMLCanvasElement>('#pile'))
 export const noodles = new Noodles($<HTMLCanvasElement>('#noodles'))
 const stage = $('#show')
 const knob = $('#knob')
 const body = document.body
-
-const add = (s: string) => {
-  const e = html(s)
-  stage.append(e)
-  return e
-}
-/** Runs `draw` every frame for `ms`, with progress from 0 to 1. */
-const during = (ms: number, draw: (p: number) => void) =>
-  new Promise<void>((ok) => {
-    const t0 = performance.now()
-    const f = () => {
-      const p = Math.min(1, ((performance.now() - t0) * speed) / ms)
-      draw(p)
-      if (p < 1) requestAnimationFrame(f)
-      else ok()
-    }
-    f()
-  })
 
 // ---------------------------------------------------------------- the poster
 async function poster(u: Up, from: Element) {
@@ -61,15 +45,15 @@ async function poster(u: Up, from: Element) {
 /** Everybody who goes offline because of this. One shelf, one heart each, one number that falls. */
 function gallery(id: string) {
   const many = game.leaves(id)
-  game.gone += exits[id][0]
   const end = Math.max(1, everybody() - game.gone)
   const small = phone()
   const n = many < 2 ? 1 : Math.min(small ? 14 : 22, Math.round(Math.log10(many) * (small ? 1.5 : 2.3)))
   const first = parting[id]?.[0] ?? []
-  const others = Array.from({ length: 32 }, (_, i) => i).filter((i) => ![1, 2, 22, 29].includes(i) && !first.includes(i)).sort(() => Math.random() - 0.5)
+  const others = Array.from({ length: 32 }, (_, i) => i).filter((i) => ![1, 2, 21, 22, 29].includes(i) && !first.includes(i)).sort(() => Math.random() - 0.5)
   const who = [...first, ...others].slice(0, n).sort(() => Math.random() - 0.5)
   const num = (x: number) => Math.round(x).toLocaleString(lang).replace(/\D/g, '<s>$&</s>')
-  const el = html(`<div class="exodus${n < 2 ? ' one' : ''}"><div class="ex-n"><b>${num(end + many)}</b><span>${tr('echte Menschen online', 'real people online')}</span><u>−0</u></div><div class="ex-row">${who.map((k, i) => `<i style="--i:${i}"><img alt="" src="/folk/${k}.webp"></i>`).join('')}</div><p class="ex-why">${exits[id][1]}</p></div>`)
+  const el = html(`<div class="exodus${n < 2 ? ' one' : ''}"><div class="ex-n"><b>${num(end + many)}</b><span>${tr('echte Menschen online', 'real people online')}</span><u>−0</u></div><div class="ex-row">${who.map((k, i) => `<i style="--i:${i}"><img alt="" src="/folk/${k}.webp"></i>`).join('')}</div><p class="ex-why">${exits[id][1]}</p><div class="ex-gun"><img alt="" src="/cut/arm.webp"><u></u></div></div>`)
+  const gun = $('.ex-gun', el)
   const total = $('.ex-n b', el)
   const minus = $('.ex-n u', el)
   let hurry = false
@@ -86,24 +70,52 @@ function gallery(id: string) {
     minus.innerHTML = '−' + num(at)
     if (rolling) requestAnimationFrame(roll)
   }
+  /** Powder smoke, a few puffs that drift up and get lost. */
+  const smoke = (x: number, y: number, n = 3) => {
+    for (let k = 0; k < n; k++) {
+      const p = html(`<i class="ex-smoke" style="left:${x + rnd(16) - 8}px;top:${y}px;--x:${rnd(70) - 35}px;--z:${30 + rnd(44)}px"></i>`)
+      el.append(p)
+      void wait(1100).then(() => p.remove())
+    }
+  }
+  /** The finger is loaded. It aims, kicks back and smokes; a like flies out of it. */
   const shoot = async (i: HTMLElement, k: number) => {
     const a = i.getBoundingClientRect()
+    const [x, y] = [a.left + a.width / 2, a.top + a.height * 0.34]
+    const g = gun.offsetHeight
+    const from = innerWidth / 2 + (x - innerWidth / 2) * 0.55
+    const turn = Math.atan2(x - from, innerHeight - y) * 0.9
+    const tip = [from + Math.sin(turn) * g, innerHeight - Math.cos(turn) * g]
+    gun.style.transform = `translateX(${from}px) rotate(${turn}rad)`
+    bump(gun, 'kick')
+    void sfx('schuss', 0.75)
+    smoke(tip[0], tip[1], small ? 2 : 3)
     const shot = html(`<span class="ex-shot">${icon.heart}</span>`)
     el.append(shot)
-    const [x, y] = [a.left + a.width / 2 - 22, a.top + a.height * 0.34 - 22]
-    const from = innerWidth / 2 - 22 + (x - innerWidth / 2) * 0.3
-    await shot.animate([{ transform: `translate(${from}px,${innerHeight + 20}px) scale(1.7)` }, { transform: `translate(${x}px,${y}px) scale(.7)` }], { duration: 130 / speed, easing: 'linear' }).finished
+    const h = shot.offsetWidth / 2
+    await shot.animate([{ transform: `translate(${tip[0] - h}px,${tip[1] - h}px) scale(1.5)` }, { transform: `translate(${x - h}px,${y - h}px) scale(.7)` }], { duration: 95 / speed, easing: 'linear' }).finished
     shot.remove()
     i.className = 'down'
     goal = (many * (k + 1)) / n
     bump(total, 'hit')
-    drum(k)
     crack(k)
+    // Now and then one glances off the shelf and goes looking for something else.
+    if (k % 4 === 2) {
+      void sfx('querschlaeger', 0.6)
+      const s = html('<i class="ex-spark"></i>')
+      el.append(s)
+      const way = (Math.random() < 0.5 ? -1 : 1) * (0.5 + Math.random() * 0.5)
+      void s.animate([{ transform: `translate(${x}px,${a.bottom}px) rotate(${way * 60}deg)` }, { transform: `translate(${x + way * innerWidth * 0.7}px,${a.bottom - innerHeight * 0.5}px) rotate(${way * 60}deg)` }], { duration: 360 / speed }).finished.then(() => s.remove())
+    }
   }
   return {
     el,
     async run() {
       roll()
+      // Silent, so that the first shot does not come late.
+      void sfx('schuss', 0)
+      gun.style.transform = `translateX(${innerWidth / 2}px)`
+      gun.classList.add('up')
       await pause(n > 1 ? 520 : 900)
       const targets = ([...$('.ex-row', el).children] as HTMLElement[]).sort(() => Math.random() - 0.5)
       for (const [k, i] of targets.entries()) {
@@ -118,6 +130,11 @@ function gallery(id: string) {
         await pause(Math.max(55, 1500 / n) * (1.25 - (0.5 * k) / n))
       }
       await pause(260)
+      gun.style.transform = `translateX(${innerWidth / 2}px)`
+      smoke(innerWidth / 2, innerHeight - gun.offsetHeight, 5)
+      // The finger steps back, otherwise it stands in the middle of the sentence.
+      await wait(hurry ? 0 : 260)
+      gun.classList.add('away')
       $('.ex-why', el).classList.add('on')
       thud()
       await wait(hurry ? 700 : 1650)
@@ -398,6 +415,7 @@ async function readers() {
 }
 /** What happens before the poster, and what stays afterwards. */
 const before: Record<string, () => Promise<void>> = {
+  ...stagings,
   finger1: () => sprout(two),
   schnell: brainFalls,
   finger2: () => sprout(three, 350),
@@ -448,9 +466,17 @@ export function install(u: Up) {
   if (u.id === 'nudel') hangNoodles(phone() ? 12 : 26)
   body.classList.add('u-' + u.id)
   $('#ground').style.background = u.ground
+  $('meta[name=theme-color]').setAttribute('content', u.ground)
   after[u.id]?.()
 }
 export async function perform(u: Up, from: Element) {
+  if (known(u)) {
+    stamp(u, from)
+    boom()
+    if (u.area === 'bild') install(u)
+    return
+  }
+  ever.seen.push('o:' + u.id)
   game.paused = game.busy = true
   body.classList.add('showing')
   const at = from.getBoundingClientRect()
@@ -460,6 +486,7 @@ export async function perform(u: Up, from: Element) {
     await before[u.id]?.()
   } finally {
     stage.textContent = ''
+    strike()
     body.classList.remove('showing', 'rumble', 'alarm', 'close')
     body.classList.add('u-' + u.id)
     if (u.id !== 'ruhe') hush(false)

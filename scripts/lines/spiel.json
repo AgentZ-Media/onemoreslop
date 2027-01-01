@@ -1,0 +1,14 @@
+{
+  "sp-hallo": { "de": "Ich mache jetzt Spiele. Testen musst du. Ich habe Angst davor.", "en": "I make games now. You do the testing. I am scared of them.", "who": "kai" },
+  "sp-bauen": { "de": "Vier Sekunden. Andere brauchen dafür Jahre und eine Toilette.", "en": "Four seconds. Others need years, and a bathroom.", "who": "kai" },
+  "sp-gewonnen": { "de": "Du hast gewonnen. Das war nicht vorgesehen.", "en": "You won. That was not part of the plan.", "who": "kai" },
+  "sp-feature": { "de": "Das ist kein Fehler. Das kostet extra.", "en": "That is not a bug. That costs extra.", "who": "kai" },
+  "sp-serie": { "de": "Noch eins. Und noch eins. Ich blinzle dabei nicht.", "en": "Another one. And another one. I do not blink.", "who": "kai" },
+  "sp-early": { "de": "Drei Fehler. Glückwunsch, das ist jetzt Early Access.", "en": "Three mistakes. Congratulations, this is now early access.", "who": "kai" },
+  "sp-kiste": { "de": "Was ist drin? Ich weiß es. Eine Kiste.", "en": "What is inside? I know. It is a box.", "who": "kai" },
+  "sp-preis": { "de": "Und das Spiel des Jahres ist von mir. Ich bin überrascht.", "en": "And the game of the year is by me. I am surprised.", "who": "kai" },
+  "sp-selbst": { "de": "Ich teste jetzt selbst. Finger weg. Also deine.", "en": "I test them myself now. Fingers off. Yours, I mean.", "who": "kai" },
+  "sp-raus": { "de": "Ich habe dich entfernt. Das Spiel macht jetzt mehr Spaß.", "en": "I removed you. The game is more fun now.", "who": "kai" },
+  "sp-bug": { "de": "Der Käfer ist jetzt Abteilungsleiter. Er grüßt mich nicht mehr.", "en": "The bug is a manager now. It no longer says hello.", "who": "kai" },
+  "sp-teil9": { "de": "Ein neuer Teil ist da. Niemand hat gefragt. Ich auch nicht.", "en": "A new part is out. Nobody asked. Neither did I.", "who": "kai" }
+}

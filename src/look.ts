@@ -1,8 +1,8 @@
 // Moments in which a single picture gets all the attention: the premiere, and the close look at one from the floor.
 import { transcript } from './answers'
-import { burp, close, lick, mark, open, sfx, speak, tap, thud, toss } from './audio'
+import { burp, close, lick, mark, open, sfx, speak, shush, tap, thud, toss } from './audio'
 import { ups, voice, type Line, type Pic } from './data'
-import { facts, infoOf, marks, type Info } from './facts'
+import { facts, infoOf, marks, spotAt, type Info } from './facts'
 import { $, bump, cut, esc, game, gift, html, load, own, phone, rnd, speed, wait } from './kit'
 import { tr } from './lang'
 import type { Thing } from './pile'
@@ -31,7 +31,7 @@ export async function premiere(p: Pick<Pic, 'src' | 'wish' | 'reply'>, line: str
   const skip = new Promise<void>((ok) => void wait(650).then(() => (e.onpointerdown = () => ((skipped = true), ok()))))
   const talk = async () => {
     await wait(380)
-    void speak(line as Line, !own.has('nudel') && line !== 'first')
+    const said = speak(line as Line, !own.has('nudel') && line !== 'first')
     const words = p.reply.split(/(?<=\s)/)
     const m = $('.mouth', e)
     for (const [i, w] of words.entries()) {
@@ -44,9 +44,11 @@ export async function premiere(p: Pick<Pic, 'src' | 'wish' | 'reply'>, line: str
       if (/[.,!?:]\s*$/.test(w)) ((m.dataset.m = '0'), await wait(260))
     }
     m.dataset.m = '3'
-    await wait(1100)
+    // The picture stays until the sentence is over.
+    await Promise.all([said, wait(1100)])
   }
   await Promise.race([talk(), skip])
+  if (skipped) shush()
   const r = pic.getBoundingClientRect()
   e.classList.add('off')
   toss()
@@ -93,6 +95,7 @@ export async function look(i: Info, from: DOMRect, it?: Thing) {
   e.onclick = (ev) => ev.target === e && end()
   const esc2 = (ev: KeyboardEvent) => ev.key === 'Escape' && end()
   addEventListener('keydown', esc2)
+  let known = false
   const names = [...marks[i.ask ? 'text' : (i.era ?? 'augen')]].sort(() => Math.random() - 0.5)
   pane[chat ? 'onclick' : 'onpointerdown'] = (ev: MouseEvent) => {
     if (chat && (ev.target as Element).closest('button')) return
@@ -104,7 +107,12 @@ export async function look(i: Info, from: DOMRect, it?: Thing) {
     const w = 34 + rnd(14)
     const wob = () => (Math.random() - 0.5) * 9
     pane.append(html(`<svg class="scribble" viewBox="-60 -60 120 120" style="left:${x}px;top:${y}px"><path pathLength="100" d="M${wob()} ${-w}C${w * 1.3} ${-w + wob()} ${w * 1.35} ${w + wob()} ${wob()} ${w}S${-w * 1.4} ${-w + wob()} ${10 + wob()} ${-w - 5}l16 7"/></svg>`))
-    pane.append(html(`<b class="name" style="left:${Math.max(12, Math.min(88, (x / r.width) * 100))}%;top:${y + (ev.clientY - r.top > r.height * 0.7 ? -w - 34 : w + 6)}px">${names[n % names.length]}</b>`))
+    const real = known ? undefined : spotAt(i, (x / r.width) * 100, (y / r.height) * 100)
+    known ||= !!real
+    const tag = html(`<b class="name" style="left:${Math.max(12, Math.min(88, (x / r.width) * 100))}%;top:${y + (ev.clientY - r.top > r.height * 0.7 ? -w - 34 : w + 6)}px">${real ?? names[n % names.length]}</b>`)
+    pane.append(tag)
+    const half = tag.offsetWidth / 2 + 8
+    tag.style.left = `${Math.max(half, Math.min(r.width - half, x))}px`
     $(`.three i:nth-child(${n + 1})`, e).classList.add('on')
     game.earn(gift(1), new DOMRect(ev.clientX - 20, ev.clientY - 60, 40, 40))
     if (++n < 3) return
@@ -112,7 +120,7 @@ export async function look(i: Info, from: DOMRect, it?: Thing) {
     void clean()
   }
   const clean = async () => {
-    task!.innerHTML = tr('<b>Drei Fehler.</b> Moment.', '<b>Three mistakes.</b> One moment.')
+    task!.innerHTML = tr('<b>3 Fehler.</b> Moment.', '<b>3 mistakes.</b> One moment.')
     await wait(650)
     const r = skin.getBoundingClientRect()
     const t = html(`<img class="tongue huge" alt="" src="/cut/tongue.webp" style="left:${r.left + r.width / 2}px;top:${innerHeight + 30}px;width:${r.width * 0.62}px;height:${innerHeight - r.top + 60}px">`)
@@ -122,12 +130,11 @@ export async function look(i: Info, from: DOMRect, it?: Thing) {
     await go(t, [{ translate: '-50% 6%', rotate: '9deg' }, { translate: '-50% -99%', rotate: '-7deg', offset: 0.5 }, { translate: '-50% -96%', rotate: '6deg', offset: 0.62 }, { translate: '-50% 6%', rotate: '-6deg' }], 1000, 'ease-in-out').finished
     t.remove()
     task!.innerHTML = tr('<b>Fehler behoben.</b> Gern geschehen.', '<b>Mistakes removed.</b> You are welcome.')
-    if (!licked++) void speak('lecken', false)
-    else burp()
+    const said = licked++ ? burp() : speak('lecken', false)
     skin.append(html(`<b class="stamp">${tr('Geprüft', 'Approved')}</b>`))
     if (it) it.clean = true
     game.earn(gift(4), r)
-    await wait(1900)
+    await Promise.all([said, wait(1900)])
     end()
   }
   if (i.kid) {
@@ -145,15 +152,16 @@ export async function look(i: Info, from: DOMRect, it?: Thing) {
         $('figcaption', e).textContent = tr('Familienfoto, verbessert', 'Family photo, improved')
         $('.label > p', e).textContent = voice.besser
         $('dl', e).innerHTML = tr('<dt>Zähne vorher</dt><dd>0</dd><dt>Zähne jetzt</dt><dd>212</dd><dt>Mama</dt><dd>4, eine davon hinten</dd>', '<dt>Teeth before</dt><dd>0</dd><dt>Teeth now</dt><dd>212</dd><dt>Dad</dt><dd>twice, to be safe</dd>')
-        void speak('besser', false)
+        const said = speak('besser', false)
         game.earn(gift(25), pane.getBoundingClientRect())
-        await wait(4600)
+        await Promise.all([said, wait(4600)])
         end()
       })
     }
   }
   await closed
   removeEventListener('keydown', esc2)
+  shush()
   close()
   const r = pic.getBoundingClientRect()
   e.classList.add('off')
@@ -169,7 +177,7 @@ export function drawing() {
   $('#chats').append(b)
   toss()
   b.onclick = async () => {
-    const i: Info = { src: '/img/kind.svg', wish: tr('Für Mama', 'For Mama'), reply: tr('Drei Menschen, ein Haus, eine Katze mit vier Beinen. Alles stimmt.', 'Three people, one house, a cat with four legs. Everything is correct.'), kid: true }
+    const i: Info = { src: '/img/kind.svg', wish: tr('Für Mama', 'For Mama'), reply: tr('3 Menschen, ein Haus, eine Katze mit 4 Beinen. Alles stimmt.', '3 people, one house, a cat with 4 legs. Everything is correct.'), kid: true }
     const r = b.getBoundingClientRect()
     b.style.visibility = 'hidden'
     await look(i, r)
@@ -224,7 +232,7 @@ pile.knock = (power) => {
   if (power > 0.45) thud()
   else tap()
 }
-const on = (e: Event) => !(e.target instanceof Element && e.target.closest(solid)) && !game.paused
+const on = (e: Event) => !(e.target instanceof Element && e.target.closest(solid)) && !game.paused && game.front === 'bild'
 document.addEventListener('click', (e) => {
   const t = e.target as Element
   const near = t.closest?.('.slot.done img, .buch .pic, .kram .pic img')

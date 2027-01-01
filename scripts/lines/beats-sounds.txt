@@ -1,0 +1,3 @@
+b-klingel | alte Wohnungsklingel, 2-mal kurz: Ding-Dong, dann Schritte im Treppenhaus | 1,6 s
+b-lichter | in einem Dorf gehen nacheinander Lichter an: weiche Relais, warmes Summen, in der Ferne Jubel und 1 kleine Kirchenglocke | 3 s
+b-ente | 1 Ente quakt trocken und etwas beleidigt, 2-mal | 0,8 s

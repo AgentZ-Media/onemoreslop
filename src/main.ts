@@ -5,20 +5,30 @@ import './style.css'
 import './clones.css'
 import './brand.css'
 import './brand'
+import './marks'
+import './stats'
 import { ask, done as answered, held, infoFor, isQuestion, open as chatWindow, own as replyTo, seconds as writes, snippet, stream, worth, type Ask } from './answers'
-import { buy, done, nope, press, ready, release, speak, tap, thud, toggle, toss, unlock } from './audio'
+import { buy, done, music, nope, press, ready, release, speak, tap, thud, toggle, toss, unlock } from './audio'
 import { flinch, live } from './body'
 import { shake, step as chat } from './chats'
-import { eras, exits, first, spoken, ups, voice, type Line, type Pic, type Up } from './data'
-import type { EndId } from './act2'
+import { exits, first, voice, type Line, type Pic } from './data'
+import { ahead, back, bring, lost, nextPic, ready as arrived, spare, starPic, type Era } from './deck'
+import * as eco from './eco'
+import { offers, type Offer } from './goods'
+import { asleep, go as walk, live as pass, start as open_ } from './hub'
+import { known, next as offered, price, shop as market } from './shop'
 import { intro, people } from './crowd'
 import { bought, direct, viral } from './events'
 import { publish, rotate } from './feed'
 import { infoOf } from './facts'
+import type { Packed } from './pile'
+import { training } from './improve'
 import { assistant } from './kai'
 import { premiere } from './look'
-import { $, any, bump, dev, everybody, fmt, game, gift, has, html, icon, load, next, own, phone, rnd, endAt, save, saved, speed, startAt, wait } from './kit'
+import { $, bump, dev, emit, ever, everybody, first as once, fmt, game, gift, has, html, icon, load, next, on, own, phone, rnd, endAt, rule, run, S, saved, speed, startAt, tight, touch, wait } from './kit'
 import { lang, tr } from './lang'
+import { skills } from './skills'
+import { fetched, small } from './small'
 import { hangNoodles, install, noodles, perform, pile, saidEarly } from './shows'
 
 // One page, one button. Press, get a picture, get likes, buy something that makes it worse.
@@ -27,59 +37,35 @@ document.documentElement.style.setProperty('--burst', `polygon(${Array.from({ le
   const a = (i / 36) * Math.PI * 2
   return `${(50 + r * Math.cos(a)).toFixed(1)}% ${(50 + r * Math.sin(a)).toFixed(1)}%`
 }).join()})`)
-game.likes = dev('l')
-const seconds = () => (has('bots') ? 0.42 : has('auto') ? 1.1 : has('schnell') ? 1.6 : 3.2)
+if (dev('l')) game.likes = game.total = dev('l')
+const seconds = () => (has('bots') ? 0.42 : has('auto') ? 1.1 : has('schnell') ? 1.6 : 3.2) / Math.min(3, S().pace)
 
 // ---------------------------------------------------------------- what comes next
-/** Hands out the pictures of an era in order, newest era most often. */
-type Era = keyof typeof eras
-const at: Record<string, number> = {}
-function fromEra(id: Era) {
-  const list = eras[id]
-  at[id] = (at[id] ?? -1) + 1
-  return list[at[id] % list.length]
-}
-let fresh: Era[] = []
-function nextPic(): Pic {
-  const now = fresh.shift()
-  if (now) return fromEra(now)
-  const open: Era[] = ['augen']
-  if (has('finger1')) open.push('finger')
-  if (has('nudel')) open.push('nudel')
-  if (has('kram')) open.push('kram')
-  if (has('garnele')) open.push('garnele')
-  if (has('futter')) return fromEra('brei')
-  return fromEra(Math.random() < 0.66 ? open.at(-1)! : any(open.slice(-4)))
-}
-type Job = { pics: Pic[]; ask?: Ask; star?: boolean }
+/** `line` is what the voice says, `kid` a drawing of the player that has been improved. */
+type Job = { pics: Pic[]; ask?: Ask; star?: boolean; kid?: boolean; line?: string }
 let rounds = 0
 let lastStar = 0
 let stars = 0
 /** The newest era gets its premiere right away, afterwards one follows now and then. */
-let due = false
-const shownBig = new Set<string>()
+let due: Era | undefined
+/** The first question comes right after the chatbot has been bought. */
+let asked = false
 const stem = (p: Pic) => p.src.replace(/^.*\/|\.\w+$/g, '')
-function starPic() {
-  const owned: Era[] = ['augen', ...(['finger', 'hand', 'nudel', 'kram', 'garnele'] as const).filter((e) => has(e === 'finger' ? 'finger1' : e === 'hand' ? 'finger3' : e))]
-  for (const e of owned.reverse()) {
-    const p = eras[e].find((x) => spoken.includes(stem(x)) && !shownBig.has(x.src))
-    if (p) return p
-  }
-}
 function plan(): Job {
   rounds++
   if (rounds === 1) return { pics: [first], star: true }
   const t = performance.now()
   if (!has('bots') && has('finger1') && !game.busy && (due || t - lastStar > 38_000 / speed)) {
-    const p = starPic()
+    const p = starPic(due)
     if (p) {
-      due = false
+      due = undefined
       lastStar = t
-      shownBig.add(p.src)
       return { pics: [p], star: true }
     }
   }
-  if (has('schnell') && !has('bots') && rounds % (has('auto') ? 14 : 10) === 0) return { pics: [], ask: ask() }
+  const kid = game.busy ? undefined : training()
+  if (kid) return { pics: [kid.pic], kid: true, star: kid.first && !has('bots'), line: 'bild-deins' }
+  if (has('chat') && !has('bots') && (rounds % (has('auto') ? 14 : 9) === 0 || asked)) return ((asked = false), { pics: [], ask: ask() })
   return { pics: Array.from({ length: game.slots() }, nextPic) }
 }
 
@@ -110,7 +96,7 @@ let later: Job | undefined
 let ownText = false
 let working = false
 let p = 0
-type Slot = { el: HTMLElement; ask?: Ask; wish?: string; pic?: Pic; img?: HTMLImageElement; g?: CanvasRenderingContext2D; tiny?: HTMLCanvasElement }
+type Slot = { el: HTMLElement; ask?: Ask; wish?: string; pic?: Pic; img?: HTMLImageElement; g?: CanvasRenderingContext2D; tiny?: CanvasRenderingContext2D; small?: HTMLCanvasElement }
 let open: Slot[] = []
 
 /** Every wish fits, however long: first the letters get smaller, then there are more lines. */
@@ -206,10 +192,11 @@ function begin() {
   p = 0
   typing++
   const text = ownText && !has('zwei') ? input.value.trim() : ''
-  if (text && isQuestion(text)) {
+  if (text && has('chat') && isQuestion(text)) {
     later = job
     job = { pics: [], ask: replyTo(text) }
   }
+  job.pics = job.pics.map((x) => (lost(x.src) ? nextPic() : x))
   fillIn(text || wanted())
   document.body.classList.add('started')
   // The last pictures join the pile.
@@ -230,7 +217,7 @@ function begin() {
     open = job.pics.map((x) => {
       const el = html('<div class="slot"><canvas width="112" height="112"></canvas><p class="cap"></p></div>')
       stage.append(el)
-      return { el, pic: x, wish: text || x.wish, img: load(x.src), g: ($('canvas', el) as HTMLCanvasElement).getContext('2d')!, tiny: document.createElement('canvas') }
+      return { el, pic: x, wish: text || x.wish, img: load(x.src), g: ($('canvas', el) as HTMLCanvasElement).getContext('2d', calc)!, tiny: document.createElement('canvas').getContext('2d', calc)! }
     })
   }
   label.textContent = has('bots') ? tr('Läuft.', 'Running.') : game.made ? tr('Schneller!', 'Faster!') : tr('Moment …', 'One moment …')
@@ -296,6 +283,24 @@ function dreaming(now: number) {
 }
 
 let lastPaint = 0
+/** These canvases are read back all the time, so they live where that costs nothing. */
+const calc: CanvasRenderingContext2DSettings = { willReadFrequently: true }
+const N = 112
+/** Noise, rolled once. Every frame starts somewhere else in it. */
+const grain = Float32Array.from({ length: N * N * 3 + 9973 }, () => Math.random() - 0.5)
+/** The picture at the size of the noise, as soon as there is a small copy of it. Drawings are small enough themselves. */
+function little(large: HTMLImageElement) {
+  const i = small(large.src) ?? (large.src.startsWith(location.origin + '/') ? undefined : large)
+  if (!i) return
+  const [w, h] = i instanceof HTMLImageElement ? [i.naturalWidth, i.naturalHeight] : [i.width, i.height]
+  const c = document.createElement('canvas')
+  c.width = c.height = N
+  const g = c.getContext('2d', calc)!
+  const cut = Math.min(w, h)
+  g.imageSmoothingQuality = 'medium'
+  g.drawImage(i, (w - cut) / 2, (h - cut) / 2, cut, cut, 0, 0, N, N)
+  return c
+}
 /** From noise to picture. Progress is the only input, so pressing really speeds it up. */
 function paint(now: number) {
   if (now - lastPaint < 45) return
@@ -303,30 +308,43 @@ function paint(now: number) {
   if (job.ask) return stream(p)
   for (const s of open) {
     const g = s.g!
-    const n = 112
     const cap = $('.cap', s.el)
-    if (cap.textContent !== s.wish) cap.textContent = s.wish!.slice(0, Math.ceil(s.wish!.length * p * 2.6))
+    const said = s.wish!.slice(0, Math.ceil(s.wish!.length * p * 2.6))
+    if (cap.textContent !== said) cap.textContent = said
     if (s.img!.complete && s.img!.naturalWidth) {
       const w = Math.max(2, Math.round(3 + 95 * p ** 2))
-      s.tiny!.width = s.tiny!.height = w
-      const i = s.img!
-      const cut = Math.min(i.naturalWidth, i.naturalHeight)
-      s.tiny!.getContext('2d')!.drawImage(i, (i.naturalWidth - cut) / 2, (i.naturalHeight - cut) / 2, cut, cut, 0, 0, w, w)
-      g.drawImage(s.tiny!, 0, 0, n, n)
+      s.small ??= little(s.img!)
+      if (s.small) {
+        s.tiny!.canvas.width = s.tiny!.canvas.height = w
+        s.tiny!.drawImage(s.small, 0, 0, w, w)
+        g.drawImage(s.tiny!.canvas, 0, 0, N, N)
+      }
     }
-    const d = g.getImageData(0, 0, n, n)
+    const d = g.getImageData(0, 0, N, N)
+    const px = d.data
     const a = (1 - p) ** 1.2 * 230
-    for (let k = 0; k < d.data.length; k += 4) {
-      const v = (Math.random() - 0.5) * a
-      d.data[k] += v + (Math.random() - 0.5) * a * 0.6
-      d.data[k + 1] += v
-      d.data[k + 2] += v + (Math.random() - 0.5) * a * 0.6
-      d.data[k + 3] = 255
+    for (let k = 0, j = rnd(9973); k < px.length; k += 4, j += 3) {
+      const v = grain[j] * a
+      px[k] += v + grain[j + 1] * a * 0.6
+      px[k + 1] += v
+      px[k + 2] += v + grain[j + 2] * a * 0.6
+      px[k + 3] = 255
     }
     g.putImageData(d, 0, 0)
   }
 }
 
+/** A file that is still on its way is left out. Something else is always there. */
+function inTime(now: Job) {
+  for (const [i, s] of open.entries()) {
+    if (!s.pic || arrived(s.pic.src)) continue
+    const x = spare()
+    if (!x) continue
+    back([s.pic])
+    if (s.wish === s.pic.wish) s.wish = x.wish
+    s.img = load((s.pic = now.pics[i] = x).src)
+  }
+}
 let streak = 0
 let shownAt = 0
 let queued = false
@@ -334,6 +352,7 @@ function finish() {
   working = false
   shownAt = performance.now()
   const now = job
+  inTime(now)
   const typed = ownText ? input.value.trim() : ''
   knob.classList.remove('working')
   const planName = document.body.dataset.plan
@@ -342,7 +361,11 @@ function finish() {
   fill.style.width = '0'
   done(++streak % 8)
   release(skin())
-  const each = game.perPic() * (now.ask ? worth(now.ask) * game.slots() : 1)
+  const lucky = golden(now)
+  const fifth = rule('kette') && !now.star && ++chain % 5 === 0 ? 2 : 1
+  // Faster than 3 times is not possible any more. What is left over counts as likes.
+  const each = game.perPic() * (now.ask ? worth(now.ask) * game.slots() : 1) * lucky * heat() * fifth * Math.max(1, S().pace / 3)
+  emit('round', open.length)
   for (const [i, s] of open.entries()) {
     if (s.img) {
       const el = s.img.cloneNode() as HTMLImageElement
@@ -354,24 +377,28 @@ function finish() {
     if (open.length < 4) game.earn(each, s.el.getBoundingClientRect())
   }
   if (open.length > 3) game.earn(each * open.length, stage.getBoundingClientRect())
+  if (lucky > 1) shine()
   game.made += open.length
   // A text answer has said enough by itself.
   if (typed && !now.ask) void tell(tr(`„${typed}“, tolle Idee! Ich habe stattdessen Folgendes gemacht: ${now.pics[0].wish}.`, `“${typed}”. What a great idea! I made this instead: ${now.pics[0].wish}.`), 3000)
   // Later the mouth only speaks when it matters. Otherwise nobody would listen.
-  else if (!has('schnell') && !now.star && !now.ask) void tell(now.pics[0].reply)
+  else if (now.kid && !now.star) {
+    void tell(now.pics[0].reply, 3000)
+    shownAt += 3000 / speed // Even the bots wait for this one.
+  } else if (!has('schnell') && !now.star && !now.ask) void tell(now.pics[0].reply)
   if (!now.ask) publish(now.pics)
-  if (now.star) void big(now.pics[0])
+  if (now.star) void big(now.pics[0], now.line)
   milestones()
   job = later ?? plan()
   later = undefined
-  job.pics.forEach((x) => load(x.src))
+  job.pics.forEach((x) => void fetched(load(x.src).src))
   const mine = game.made
   void wait(game.made === 1 ? 900 : 260).then(() => {
     if (!working && mine === game.made) void wish(wanted())
   })
 }
 /** One picture leaves the machine and takes the whole stage. */
-async function big(x: Pic) {
+async function big(x: Pic, line = x === first ? 'first' : 'bild-' + stem(x)) {
   const s = open[0]
   const wish = s.wish!
   await wait(420)
@@ -379,16 +406,42 @@ async function big(x: Pic) {
   // The next one starts to form while everybody looks at this one.
   if (open[0] === s) dream()
   stars++
-  await premiere({ ...x, wish }, x === first ? 'first' : 'bild-' + stem(x), r, x === first ? 0 : gift(9))
+  await premiere({ ...x, wish }, line, r, x === first ? 0 : gift(9))
   shownAt = performance.now() - 5000
   if (stars % 4 === 0) viral()
 }
-const prizes: [number, Line, string][] = [[1000, 'tausend', tr('1.000 Likes', '1,000 likes')], [1_000_000, 'million', tr('1 Mio. Likes', '1 million likes')]]
+// ---------------------------------------------------------------- what the model has learned about pictures
+let chain = 0
+/** Now and then a round is golden. */
+function golden(now: Job) {
+  if (!rule('gold') || now.ask) return 1
+  return Math.random() < (rule('wimper') ? 0.1 : 0.05) ? (rule('rausch') ? 25 : 10) : 1
+}
+function shine() {
+  ready()
+  for (const o of open) o.el.classList.add('golden')
+  bump($('.likes'))
+}
+/** Working without a break: grows with every round, falls when nobody presses. */
+let warm = 0
+const heat = () => (rule('serie') ? 1 + warm * (rule('m-stur') ? 5 : 2) : 1)
+const meter = html('<i class="heat"><u></u></i>')
+knob.append(meter)
+function cool(dt: number) {
+  if (!rule('serie')) return
+  const idle = performance.now() - lastInput
+  if (idle > 2500 / speed) warm = Math.max(rule('memo') ? 0.35 : 0, warm - dt * 0.12)
+  else warm = Math.min(1, warm + dt / 45)
+  if (news('warm', warm.toFixed(2))) meter.style.setProperty('--h', wrote.warm)
+  meter.classList.toggle('on', warm > 0.02)
+}
+const prizes: [number, Line, string][] = [[1000, 'tausend', tr('1.000 Likes', '1,000 likes')], [1_000_000, 'million', tr('1M Likes', '1 million likes')]]
 /** Round numbers win a golden finger. */
 function awards() {
   const next = prizes[0]
   if (!next || game.act > 1 || game.total < next[0] || game.paused || game.busy || working) return
   prizes.shift()
+  if (!once(next[1])) return
   void premiere({ src: 'trophy', wish: next[2], reply: voice[next[1]] }, next[1], likesEl.getBoundingClientRect(), 0, true)
 }
 const skin = () => (has('nudel') ? 'noodle' : has('finger1') ? 'flesh' : 'plain')
@@ -423,7 +476,7 @@ function go() {
     }
     return
   }
-  p = Math.min(1, p + (has('auto') ? 0.16 : 0.1))
+  p = Math.min(1, p + (has('auto') ? 0.16 : 0.1) * (rule('druck') ? 2 : 1))
   press(p, skin())
   const r = button.getBoundingClientRect()
   spark(r.left + r.width * (0.2 + Math.random() * 0.6), r.top + 6)
@@ -433,7 +486,11 @@ button.addEventListener('pointerdown', (e) => {
   e.preventDefault()
   unlock()
   go()
+  clearInterval(holding)
+  if (rule('halten')) holding = window.setInterval(go, 210 / speed)
 })
+let holding = 0
+for (const x of ['pointerup', 'pointercancel', 'blur']) addEventListener(x, () => clearInterval(holding))
 // Keyboard users press Enter or Space; the pointer is already handled above.
 button.addEventListener('click', (e) => {
   if (e.detail === 0) go()
@@ -478,132 +535,142 @@ const share = () => 100 * (1 - online / everybody())
 /** Before a purchase drives a whole group away, the first of them already leave. */
 let drift = 0
 game.leaves = (id) => {
-  const n = Math.max(1, Math.round(exits[id][0] - drift))
+  const n = Math.max(1, Math.round(exits[id][0] * S().stay - drift))
   drift = 0
   return n
 }
 let online = everybody()
+const [bar, slop, folk, who] = ['#strip > i', '.share', '.people b', '.people em'].map((q) => $(q))
+/** Written only when it is different. A page that changes is a page that has to be laid out again. */
+const put = (e: HTMLElement, v: string) => e.textContent !== v && (e.textContent = v)
+const wrote: Record<string, string> = {}
+const news = (k: string, v: string) => wrote[k] !== v && !!(wrote[k] = v)
 function numbers(dt: number) {
   shown += (game.likes - shown) * Math.min(1, dt * 9)
   if (Math.abs(game.likes - shown) < 0.6) shown = game.likes
   const t = fmt(shown)
   if (likesEl.textContent !== t) likesEl.textContent = t
   const s = share()
-  $('#strip > i').style.width = Math.max(0.4, s) + '%'
+  const wide = Math.max(0.4, s).toFixed(2) + '%'
+  if (news('bar', wide)) bar.style.width = wide
   const digits = s < 0.1 ? 4 : s < 1 ? 2 : 1
-  $('.share').innerHTML = `<b>${s.toLocaleString(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits })}${tr(' %', '%')}</b> ${phone() ? tr('Slop', 'slop') : tr('des Internets sind Slop', 'of the internet is slop')}`
-  const nextUp = ups.find((u) => !has(u.id))
-  if (nextUp && !game.paused) drift = Math.max(drift, exits[nextUp.id][0] * 0.4 * Math.min(1, game.likes / nextUp.cost))
+  const text = `<b>${s.toLocaleString(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits })}${tr(' %', '%')}</b> ${tight() ? tr('Slop', 'slop') : tr('des Internets sind Slop', 'of the internet is slop')}`
+  if (news('slop', text)) slop.innerHTML = text
+  const nextUp = offered(game.front)[0]
+  if (nextUp && !game.paused) drift = Math.max(drift, exits[nextUp.id][0] * S().stay * 0.4 * Math.min(1, game.likes / price(nextUp)))
   const goal = everybody() - game.gone - drift
   online = game.online = game.last || online + (Math.max(2, goal) - online) * Math.min(1, dt * 2.6)
-  const full = !phone() || !game.made
-  $('.people b').textContent = full ? Math.round(online).toLocaleString(lang) : fmt(online)
-  $('.people em').textContent = online < 1.5 ? tr('echter Mensch online', 'real person online') : !full ? tr('Menschen online', 'people online') : has('finger1') ? tr('echte Menschen online', 'real people online') : tr('echte Menschen online. Noch.', 'real people online. For now.')
+  const full = !tight() || !game.made
+  put(folk, full ? Math.round(online).toLocaleString(lang) : fmt(online))
+  put(who, online < 1.5 ? tr('echter Mensch online', 'real person online') : !full ? tr('Menschen online', 'people online') : has('finger1') ? tr('echte Menschen online', 'real people online') : tr('echte Menschen online. Noch.', 'real people online. For now.'))
 }
 
 // ---------------------------------------------------------------- the shop
-const shop = $('#shop')
-const cards = new Map<string, HTMLElement>()
+const counter = market('bild', $('#shop'), sold)
 function stock() {
   if (game.made < 2) return
   document.body.classList.add('shop')
   if (has('bots')) $('#shop h2').innerHTML = tr('Angebote <small>Nur noch für Maschinen</small>', 'Offers <small>Machines only</small>')
-  for (const u of ups.filter((x) => !has(x.id) && (!x.late || has('bots'))).slice(0, Math.min(phone() && innerHeight < 820 ? 2 : 3, own.size + 1))) {
-    if (cards.has(u.id)) continue
-    const c = html(`<button class="deal" data-id="${u.id}"><img alt="" src="/cut/up-${u.id}.webp"><span><b>${u.name}</b><em>${u.gain}</em><small>${u.joke}</small></span><strong><i></i><u>${fmt(u.cost)}</u>${icon.heart}</strong></button>`)
-    c.onclick = () => void purchase(u, c)
-    shop.append(c)
-    cards.set(u.id, c)
-  }
+  counter.stock()
 }
-async function purchase(u: Up, c: HTMLElement) {
-  if (has(u.id) || game.paused) return
-  if (game.likes < u.cost) {
-    nope()
-    bump(c, 'no')
-    return
-  }
-  game.likes -= u.cost
-  own.add(u.id)
-  cards.delete(u.id)
-  c.classList.add('gone')
+/** The first pictures after a purchase show what it was for. */
+const brings: Partial<Record<string, Era>> = { finger1: 'finger', finger2: 'finger', finger3: 'hand', nudel: 'nudel', kram: 'kram', garnele: 'garnele', gelb: 'gelb', blister: 'blister', brumm: 'brumm', glanz: 'glanz', futter: 'brei' }
+async function sold(u: Offer, c: HTMLElement) {
   buy()
   hint.textContent = ''
-  if (u.id.startsWith('finger')) fresh = [u.id === 'finger3' ? 'hand' : 'finger']
-  if (u.id === 'nudel') fresh = ['nudel', 'nudel', 'nudel']
-  if (u.id === 'kram') fresh = ['kram', 'kram', 'kram', 'kram']
-  if (u.id === 'garnele') fresh = ['garnele', 'garnele', 'garnele', 'garnele']
-  due = ['finger1', 'finger3', 'nudel', 'kram', 'garnele'].includes(u.id)
+  const brief = known(u)
+  const era = brings[u.id]
+  if (era) bring(era, era === 'hand' ? 1 : Math.max(4, game.slots()))
+  if (era && !ever.seen.includes('o:' + u.id) && u.id !== 'finger2' && u.id !== 'futter') due = era
   if (u.id === 'zwei') ownText = false
-  const room = Math.max(0.45, Math.min(1.5, (innerWidth * innerHeight) / 1_166_400))
-  pile.limit = Math.round((12 + own.size * 3.2) * room)
+  if (u.id === 'chat') asked = true
+  pile.limit = roomy()
   await perform(u, c)
-  c.remove()
-  stock()
   bought(u.id)
   shownAt = performance.now()
-  if (u.id === 'bots') {
-    pile.limit = phone() ? 130 : 260
-    void tell(tr('Ab jetzt kommentieren Bots. Die sind viel höflicher und haben immer Zeit.', 'Bots do the commenting now. They are very polite and they never sleep.'), 5000)
-  } else if (!saidEarly(u.id)) say(u.id as Line)
-  if (u.id === 'futter') void wait(26_000).then(() => second(false))
-  if (due && !working) {
+  if (u.id === 'bots') pile.limit = phone() ? 130 : 260
+  if (!brief && !saidEarly(u.id) && voice[u.id as Line]) say(u.id as Line)
+  if (era && !working) {
+    back(job.pics)
     job = plan()
     void wish(wanted())
   }
 }
-/** Half of the internet is slop. Nobody needs a picture button any more. */
-async function second(resume: boolean) {
-  while (game.busy || game.paused) await wait(400)
-  game.act = 2
-  const { start } = await import('./act2')
-  await start(resume, shownStats)
+/** How many things may lie on the table. */
+const roomy = () => Math.round((12 + Math.min(20, own.size) * 3.2) * Math.max(0.45, Math.min(1.5, (innerWidth * innerHeight) / 1_166_400)))
+/** Bought by the self-starter: it still has to be put in place, as soon as somebody looks at the pictures. */
+on('auto', (id) => void (async () => {
+  while (game.front !== 'bild' || game.paused || game.busy) await wait(400)
+  const u = offers.find((x) => x.id === id)!
+  install(u)
+  if (id === 'zwei') ownText = false
+  pile.limit = id === 'bots' ? (phone() ? 130 : 260) : roomy()
+  bought(id)
+  stock()
+})())
+/** The song of the picture machine. After a reload and after a walk it comes back by itself. */
+const tune = () => void (has('ruhe') ? music('') : has('garnele') ? music('/music/brainrot.mp3', 0.09) : has('buch') ? music('/music/herz.mp3', 0.1) : music(''))
+on('front', (a) => a === 'bild' && tune())
+on('opened', (a) => {
+  // The first way into a new area is part of the show.
+  void (async () => {
+    while (game.paused || game.busy) await wait(300)
+    if (a === 'web' && once('web')) {
+      const { more } = await import('./tip')
+      await more()
+    }
+    walk(a)
+  })()
+})
+
+/** Half of the internet is slop: the page tips over. Not because of a purchase, but when it is true. */
+function balance() {
+  if (!has('finger1') || game.front !== 'bild' || game.paused || game.busy || !game.online || game.online > everybody() / 2 || !once('kipp')) return
+  void import('./tip').then((m) => m.tip())
 }
-function shelves() {
-  for (const [id, c] of cards) {
-    const u = ups.find((x) => x.id === id)!
-    c.style.setProperty('--f', String(Math.min(1, shown / u.cost)))
-    const can = game.likes >= u.cost
-    if (can && !c.classList.contains('can')) ready()
-    c.classList.toggle('can', can)
-  }
-}
+/** 1 million pixels are enough to find somebody in there. */
+on('grade', (w) => {
+  if (w !== 'bild' || 64 * 1.3 ** (run.lv['q-bild'] ?? 0) < 1e6 || !once('pixel')) return
+  void (async () => {
+    while (game.paused || game.busy || game.front !== 'bild') await wait(300)
+    const { pixel } = await import('./pixel')
+    await pixel(job.pics[0]?.src ?? first.src)
+  })()
+})
 
 // ---------------------------------------------------------------- pacing
-const shownStats = () => ({ seconds: (saved?.seconds ?? 0) + Math.round((performance.now() - began) / 1000), pictures: game.made, likes: game.total })
 let lastInput = performance.now()
-let hundred = false
 let nagged = false
 function milestones() {
   const n = game.made
   if (n === 1) {
     hint.textContent = tr('Drück noch mal. Jedes Bild bringt Likes.', 'Press again. Every picture earns likes.')
   }
-  if (n === 2) say('drueck')
+  if (n === 2 && once('drueck')) say('drueck')
   if (n === 4 && !has('finger1')) {
-    say('menschen')
+    if (once('menschen')) say('menschen')
     bump($('.people'), 'nod')
   }
   if (n >= 2 && !has('finger1')) hint.textContent = tr('Von Likes kaufst du mehr Finger.', 'Likes buy more fingers.')
-  if (n >= 100 && !hundred && !has('bots')) {
-    hundred = true
-    say('hundert')
-  }
+  if (n >= 100 && !has('bots') && once('hundert')) say('hundert')
   stock()
 }
 const began = performance.now()
 let last = began
 function loop(now: number) {
   requestAnimationFrame(loop) // first, so that one mishap never stops the game
-  const dt = Math.min(0.1, (now - last) / 1000) * speed
+  const gap = Math.max(0, now - last) / 1000
+  const dt = Math.min(0.1, gap) * speed
+  // The tab was in the background, or the computer was asleep.
+  if (gap > 3) asleep(gap)
   last = now
-  if (working && !game.paused) {
+  if (working && !game.paused && game.front === 'bild') {
     const time = job.ask ? writes(job.ask) : game.made ? seconds() : 3.8
     p = Math.min(1, p + dt / time)
     fill.style.width = p * 100 + '%'
     if (p < 1) paint(now)
     else finish()
-  } else dreaming(now)
+  } else if (game.front === 'bild' && !game.covered) dreaming(now)
   if (!working && !game.paused && !nagged && !game.made && now - lastInput > 9000) {
     nagged = true
     void speak('warten', true)
@@ -611,14 +678,18 @@ function loop(now: number) {
   }
   autopilot(now)
   awards()
+  cool(dt)
+  numbers(dt)
+  if (!game.paused || game.front !== 'bild') pass(dt)
+  if (game.front !== 'bild' || game.covered) return
   chat(Math.min(0.05, dt))
   pile.step(Math.min(0.05, dt))
   noodles.step(dt)
-  numbers(dt)
-  shelves()
+  counter.step()
 }
 /** After a reload there is a wish in the field and something in the frame. */
 function resume() {
+  tune()
   document.body.classList.add('started')
   job = plan()
   if (job.star) job = { pics: [nextPic()] }
@@ -626,49 +697,53 @@ function resume() {
   fillIn(wanted())
   dream()
 }
-if (startAt) {
-  for (const u of ups) {
-    if (u.id === startAt) {
-      game.likes = u.cost
-      game.total = u.cost * 2
-      break
-    }
-    own.add(u.id)
-    game.gone += exits[u.id][0]
-    install(u)
-  }
-  game.made = 30
+// The page used to tip over on the way to the websites.
+if (ever.seen.includes('tip')) (once('kipp'), once('web'))
+// Older saves do not know yet what has been said.
+if (saved && (ever.runs || game.made >= 100)) for (const x of ['drueck', 'menschen', 'hundert', ...(ever.runs ? ['tausend', 'million'] : [])]) once(x)
+const list = offers.filter((o) => o.id !== startAt).sort((x, y) => x.cost - y.cost)
+if (startAt || endAt) {
+  // ?at=nudel stands right before that purchase, ?at=keller-in goes straight into an area, ?end=beige plays an ending.
+  const inside = startAt.endsWith('-in') ? (startAt.slice(0, -3) as eco.Area) : undefined
+  const goal = offers.find((o) => o.id === (inside ?? startAt)) ?? offers.at(-1)!
+  for (const u of list) if (u.cost < goal.cost || (inside && u.id === inside)) (own.add(u.id), ever.seen.push('o:' + u.id))
+  touch()
+  run.total = goal.cost * 4
+  eco.learn(run, S())
+  run.likes = price(goal) * (inside ? 3 : 1)
+  if (goal.cost > 1e5) (run.lv.karte = 8 + Math.floor(Math.log2(goal.cost)), (run.cards.bild = run.lv.karte), (run.lv['p-dose'] = 4), (run.lv['p-hamster'] = 6))
+  // Whoever got this far has also spent something on the way.
+  for (let k; (k = skills.filter((x) => !run.skills.has(x.id) && x.cost <= run.aha && (!x.area || eco.open(run, x.area as eco.Area)) && (!x.needs.length || x.needs.some((y) => run.skills.has(y)))).sort((p, q) => p.cost - q.cost)[0]); touch()) (run.aha -= k.cost, run.skills.add(k.id))
+  for (const x of eco.works) while (eco.open(run, x) && eco.qualityCost(run, S(), x) < goal.cost * 0.1) (run.lv['q-' + x] = (run.lv['q-' + x] ?? 0) + 1, touch())
+  run.made = 30
+  for (const u of offers) if (has(u.id) && u.area === 'bild') install(u)
+  online = everybody() - game.gone
   while (prizes[0]?.[0] < game.total) prizes.shift()
   lastStar = performance.now()
   rounds = 5
+  if (online < everybody() / 2) once('kipp')
+  if (has('web')) once('web')
   resume()
-}
-else if (saved?.own.length || saved?.made) {
-  const s = saved!
-  for (const u of ups) if (s.own.includes(u.id)) (own.add(u.id), (game.gone += exits[u.id][0]), install(u))
-  Object.assign(game, { likes: s.likes, total: s.total, made: s.made, act: s.act, store: s.store })
-  if (s.plan) document.body.dataset.plan = s.plan
-  while (prizes[0]?.[0] <= game.total) prizes.shift()
+  if (inside) walk(inside)
+} else if (saved?.run.made || run.own.size) {
+  for (const u of offers) if (has(u.id) && u.area === 'bild') install(u)
+  if (saved?.plan) document.body.dataset.plan = saved.plan
+  while (prizes[0]?.[0] <= game.total) once(prizes.shift()![1])
+  pile.limit = roomy()
   online = everybody() - game.gone
   lastStar = performance.now()
   rounds = 5
   resume()
-  if (s.act > 1) void second(true)
-  else if (has('futter')) void wait(6000).then(() => second(false))
 }
-/** ?at=tip plays the great change, ?at=act2 starts right after it. */
 if (endAt) {
   document.body.classList.add('started')
-  for (const u of ups) (own.add(u.id), install(u))
-  game.act = 2
-  void import('./ends').then((m) => m.finale(endAt as EndId, { seconds: 1140, pictures: 1464, likes: 859_000_000 }))
+  void import('./ends').then((m) => m.finale(endAt))
 }
-if (startAt === 'tip' || startAt === 'act2') void second(startAt === 'act2')
 setInterval(() => {
-  save(shownStats().seconds)
   if (game.act > 1 || game.last) return // Somebody else runs the page now.
   rotate()
   live(performance.now())
+  balance()
   void direct()
 }, 500)
 const ton = $('#ton img')
@@ -679,14 +754,41 @@ $('#ton').onclick = () => {
 const rects = (q: string) => [...document.querySelectorAll(q)].map((e) => e.getBoundingClientRect()).filter((r) => r.width)
 pile.front = () => rects('.win.front, #shop h2, .deal:not(.gone), #knob, .slot, #field, #reply p')
 pile.clear = () => rects('.likes, #hint, .mouth')
+// The table is the same after a reload. Drawings are kept with the save already, here they are only named.
+on('save', () => {
+  run.store.pile = { lang, list: pile.pack(phone() ? 40 : 80, (src) => {
+    const own = ever.drawings.indexOf(src)
+    return own >= 0 ? 'd' + own : src.startsWith(location.origin + '/') ? src.slice(location.origin.length) : undefined
+  }) }
+})
+const table = run.store.pile as { lang: string; list: Packed[] } | undefined
+if (table) {
+  const real = (src: string) => (src[0] === '/' ? src : ever.drawings[+src.slice(1)])
+  void pile.unpack(table.list, (src) => (real(src) ? load(real(src)) : undefined), (p) => (p[5] & 1 ? (table.lang === lang ? p[6] : undefined) : p[0][0] === '/' ? infoOf(p[0]) : undefined))
+}
 load(first.src)
-for (const x of eras.augen.slice(0, 3)) load(x.src)
+ahead()
 for (const f of ['finger-a', 'finger-b', 'up-finger1']) load(`/cut/${f}.webp`)
 // The rest of the props arrive while the first pictures are being made.
-void wait(6000).then(() => ['finger-c', 'arm', 'brain', 'tangle-a', 'tangle-b', 'fork', 'shrimp', 'jesus', 'tongue', 'ear-shut', 'nose', 'pout', 'eye', 'trophy', ...ups.map((u) => 'up-' + u.id)].forEach((f) => load(`/cut/${f}.webp`)))
-if (saved?.made || startAt || endAt) people()
-else game.paused = true, fillIn(first.wish), void intro().then(() => ((game.paused = false), (lastInput = performance.now()), people(), wish(first.wish)))
-if (game.act < 2) assistant()
+void wait(6000).then(() => ['finger-c', 'arm', 'brain', 'tangle-a', 'tangle-b', 'fork', 'shrimp', 'jesus', 'tongue', 'ear-shut', 'nose', 'pout', 'eye', 'trophy', ...list.slice(own.size, own.size + 12).map((u) => 'up-' + u.id)].forEach((f) => load(`/cut/${f}.webp`)))
+if (saved?.run.made || ever.runs || startAt || endAt) (people(), open_())
+else {
+  game.paused = true
+  fillIn(first.wish)
+  // Dark until the first picture of the film is there.
+  document.body.classList.toggle('in-film', !ever.seen.includes('film'))
+  void (async () => {
+    const { film } = await import('./film')
+    await film()
+    await intro()
+    game.paused = false
+    lastInput = performance.now()
+    people()
+    open_()
+    void wish(first.wish)
+  })()
+}
+assistant()
 addEventListener('resize', fit)
 void document.fonts.ready.then(fit)
 requestAnimationFrame(loop)

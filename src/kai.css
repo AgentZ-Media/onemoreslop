@@ -59,4 +59,4 @@ ka-head { position: relative; display: block; width: 30px; aspect-ratio: 1; bord
 @media (max-height: 770px) and (min-width: 860px) { .ka-better { width: 34px; height: 34px; bottom: 5px; } .stories .ka-story { width: 50px; } .stories .ka-story > span { width: 46px; } }
 @media (max-width: 859px) { .ka-many { display: none; } .ka-say footer > button { min-height: 40px; } .ka-chip::after { content: ""; position: absolute; inset: -7px 0; } .ka-better { width: 32px; height: 32px; right: 4px; bottom: 4px; } .ka-better::after { content: ""; position: absolute; inset: -4px; } }
 @media (prefers-reduced-motion: reduce) { .ka-kai > div, ka-eye::after { animation: none; } }
-@media (max-width: 859px) { body:has(#ka-front > .ka-say) #toast { visibility: hidden; } }
+@media (max-width: 859px) { body.m-kai:not(#_) #toast { visibility: hidden; } }

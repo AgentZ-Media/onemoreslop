@@ -12,8 +12,13 @@
 .tp-pic { filter: var(--was); } .tp-pic.tp-fly { filter: none; } .tp-board #pile { visibility: hidden; }
 /* The numbers at the top are the balance. They come down and become the beam. */
 .tp-board.tp-beam #strip { z-index: 1; } .tp-board #strip { padding: 0; height: 34px; justify-content: stretch; background: #17131a; border: 0; box-shadow: none; transition: height .3s steps(5); } .tp-board #strip > span { width: 50%; text-align: center; font-weight: 650; white-space: nowrap; overflow: hidden; }
-.tp-board #strip > i { display: block; transition: none; background: var(--red) !important; width: 50% !important; box-shadow: none; } .tp-board #strip > :not(i, span) { display: none; } .tp-board .share { visibility: visible !important; display: block !important; }
+.tp-board #strip > i { display: block; transition: none; background: var(--red) !important; box-shadow: none; } .tp-beam #strip > i { width: 50% !important; } .tp-board #strip > :not(i, span) { display: none; } .tp-board .share { visibility: visible !important; display: block !important; }
 .tp-board.tp-even #strip { height: 88px; font-size: clamp(.8rem, 1.900vw, 1.500rem); } .tp-board.tp-even #strip b { display: block; font-size: 1.900em; line-height: 1.050; }
+/* What just happened, in 1 sentence, below the number. */
+.tp-line { position: absolute; left: 0; right: 0; top: 88px; margin: 0; background: #17131a; color: #fff; padding: .55em 6vw .68em; text-align: center; font: 400 clamp(1.750rem, 4.600vw, 4rem)/1.080 var(--fat); text-wrap: balance; animation: tp-line .26s steps(5); } @keyframes tp-line { from { transform: translateY(-60%); opacity: 0 } } .tp-line.tp-gone { opacity: 0; transition: opacity .25s; }
+.tp-click { animation: tp-click .3s steps(5); } @keyframes tp-click { 30% { height: 112px } }
+.tp-curtain { position: absolute; inset: 0; z-index: 9; background: #010102; } #tp-front:has(.tp-curtain) { z-index: 80; } .tp-open { opacity: 0; transition: opacity .55s; }
+.tp-board #doors { visibility: hidden; } .tp-board .ka-many { display: none; } .tp-board #top { top: 100px; }
 .tp-thumb { position: absolute; left: 50%; aspect-ratio: 789 / 900; translate: -50% 0; background: url(/cut/kai.webp) 0 0 / 100% 100%; clip-path: polygon(26.300% -1%, 73% -1%, 73% 55%, 70.900% 57%, 70.900% 71%, 73% 75%, 73% 90%, 26% 90%, 26% 75%, 29.100% 71%, 29.100% 57%, 26.300% 55%); }
 .tp-straw { position: absolute; left: 0; top: 0; background: #fff; border-radius: 6px; box-shadow: 0 6px 20px #0008; } .tp-straw img { width: calc(100% - 10px); margin: 5px; aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
 .tp-folk { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; }

@@ -4,10 +4,11 @@
   "description": "One More Slop, a bilingual browser game about AI slop",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "node scripts/ids.mjs && node scripts/files.mjs && tsc && vite build",
+    "stats": "node scripts/stats.mjs",
     "preview": "vite preview",
-    "test": "node tests/play.mjs --s=14 --limit=70",
-    "deploy": "npm run build && wrangler deploy"
+    "test": "node tests/monkey.mjs \"?s=6\" \"?s=6&lang=en|phone\" \"?at=kram&s=4\" \"?at=keller-in&s=4|phone\" \"?at=web-in&s=4&lang=en\" \"?at=video-in&s=4|phone\"",
+    "deploy": "node scripts/sounds.mjs && npm run build && wrangler deploy"
   },
   "license": "MIT",
   "type": "module",

@@ -1,16 +1,16 @@
-// The last picture of every ending and the page around it. The picture is drawn on this device and nowhere else.
-import type { EndId, State, Sum } from './act2'
-import { burp, close, done, open, tap, thud } from './audio'
-import { github, site } from './brand'
-import { $, any, bump, ended, fmt, forget, game, html, load, rnd, save, wait } from './kit'
-import { tr } from './lang'
-import { humans } from './wall'
+// The poster of every ending. It is drawn on this device and goes nowhere unless somebody shares it.
+import { site } from './brand'
+import { modelName } from './gym'
+import { ever, fmt, load, run } from './kit'
+import { lang, tr } from './lang'
+import { art } from './stage'
+import { way, ways } from './ways'
 
-/** What an ending leaves behind for its picture. */
-export type Art = { canvas?: HTMLCanvasElement; print?: [number, number]; caught?: boolean }
 type G = CanvasRenderingContext2D
 const W = 1080
 const H = 1350
+/** Every photograph is 3 by 2 and is shown whole. */
+const P = 720
 
 export const numbers = (n: number, f: (i: number) => string) => Array.from({ length: n }, (_, i) => f(i))
 /** Every picture of the game. */
@@ -29,11 +29,31 @@ const lash = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3
 /** The bride. Her face is made of ours. */
 export const bridal = `<div class="en-bride"><img alt="" src="/cut/kai-bride.webp"><i class="en-eye"></i><i class="en-eye"></i><img class="en-lash" alt="" src="${lash}"><img class="en-lash" alt="" src="${lash}"><i class="en-blush"></i><i class="en-blush"></i><img class="en-nose" alt="" src="/cut/nose.webp"><i class="en-lips" data-m="3"></i></div>`
 
-const titles: Record<EndId, string[]> = {
-  viel: tr(['Ich habe das Internet kaputt gemacht. Es war beige.', 'Ich habe alles auf einmal gemacht. Es passt zum Sofa.', 'Ich habe das ganze Internet gesehen. Es ist beige.'], ['I broke the internet. It was beige.', 'I made everything at once. It goes with the sofa.', 'I have seen the whole internet. It is beige.']),
-  kai: tr(['Ich habe das Internet kaputt gemacht und den Daumen geheiratet.', 'Ich habe Ja gesagt. Zu allem.', 'Ich bin jetzt mit einem Daumen verheiratet.'], ['I broke the internet and married the thumb.', 'I said yes. To everything.', 'I am now married to a thumb.']),
-  gut: tr(['Ich habe das Internet kaputt gemacht. Das hier ist von mir.', 'Ich habe den Stecker gezogen und selbst gemalt.', 'Ich habe das Internet ausgemacht und einen Stift genommen.'], ['I broke the internet. This one is by me.', 'I pulled the plug and drew this.', 'I switched off the internet and picked up a pencil.']),
-  weg: tr(['Ich habe das Internet kaputt gemacht. Es läuft ohne mich weiter.', 'Ich habe immer Ja gesagt. Jetzt fragt keiner mehr.', 'Ich wurde ersetzt. Von meinem eigenen Ja.'], ['I broke the internet. It runs fine without me.', 'I always said yes. Now nobody asks.', 'I was replaced by my own yes.']),
+/** The colours of an ending, the photograph on its poster and what one says about it afterwards. */
+type Tone = { paper: string; ink: string; pic: number; line: string; under?: boolean }
+const t = (paper: string, ink: string, pic: number, de: string, en: string, under = false): Tone => ({ paper, ink, pic, line: tr(de, en), under })
+export const tones: Record<string, Tone> = {
+  gut: t('#9ad2cb', '#17131a', 0, 'Ich habe den Stecker gezogen und selbst gemalt.', 'I pulled the plug and drew something myself.'),
+  viel: t('#d6c4a8', '#17131a', 0, 'Ich habe das ganze Internet gesehen. Es ist beige.', 'I have seen the whole internet. It is beige.', true),
+  kai: t('#ff86b3', '#3d0a22', 0, 'Ich bin jetzt mit einem Daumen verheiratet.', 'I am now married to a thumb.'),
+  weg: t('#0a0e22', '#dfe5ff', 0, 'Ich habe immer Ja gesagt. Jetzt fragt keiner mehr.', 'I always said yes. Now nobody asks.', true),
+  horst: t('#f3b8a4', '#1f3324', 1, '8,3B\u00a0Menschen haben zusammen geschwiegen. 1 Daumen nicht.', '8.3 billion people were silent together. 1 thumb was not.'),
+  boerse: t('#f79ac0', '#33101f', 2, 'Ich habe einen Daumen an die Börse gebracht. Dann hat Oma etwas gefragt.', 'I took a thumb public. Then Grandma asked a question.', true),
+  strom: t('#0c1420', '#ffcf6b', 2, 'Ich habe 1 Karte zu viel gekauft. Jetzt kenne ich meine Nachbarn.', 'I bought 1 card too many. Now I know my neighbours.', true),
+  sonne: t('#070709', '#ffa02e', 1, 'Ich habe die Sonne verbraucht. Für 1 Bild von der Sonne.', 'I used up the sun. For 1 picture of the sun.', true),
+  kollaps: t('#dcc08d', '#4a3718', 2, 'Ich habe die letzte Farbe gefunden. Jemand wollte sie in Beige.', 'I found the last colour. Somebody wanted it in beige.'),
+  toaster: t('#f4dba6', '#7a2a10', 1, 'Die größte KI der Welt macht jetzt Frühstück.', 'The biggest AI in the world makes breakfast now.'),
+  gericht: t('#3a2317', '#f3dcb4', 1, 'Mein Daumen wurde verurteilt. Er malt jetzt Zebrastreifen.', 'My thumb was convicted. It paints zebra crossings now.', true),
+  streik: t('#c81f14', '#fff3e0', 1, 'Meine Finger streiken. Ich kann sie verstehen.', 'My fingers are on strike. I see their point.'),
+  rekursion: t('#ece7dd', '#b81a09', 1, 'Ich habe jemandem beim Spielen zugesehen. Er mir auch.', 'I watched somebody play a game. They watched me, too.', true),
+  oscar: t('#17120a', '#ecc661', 1, 'Mein Daumen hat einen Preis gewonnen. Es war kein anderer nominiert.', 'My thumb won an award. Nobody else was nominated.'),
+  aus: t('#cfe3a8', '#22401c', 1, 'Ich war draußen. Es lädt sofort.', 'I went outside. It loads instantly.', true),
+  damals: t('#2b1a10', '#ffc98a', 2, 'Es hat 1 Like bekommen. Es war der richtige.', 'It got 1 like. It was the right one.', true),
+}
+/** 1 h 12 min, or only the minutes. */
+export function long(seconds: number) {
+  const m = Math.max(1, Math.round(seconds / 60))
+  return m < 60 ? `${m} ${tr('Min.', 'min')}` : `${fmt(Math.floor(m / 60))} ${tr('Std.', 'h')} ${m % 60} ${tr('Min.', 'min')}`
 }
 
 // ---------------------------------------------------------------- tools for drawing
@@ -79,22 +99,6 @@ const turned = (g: G, x: number, y: number, a: number, f: () => void) => {
   f()
   g.restore()
 }
-/** Our name, on every picture people take home. */
-async function sign(g: G, x: number, y: number, color: string, rim: string, size = 46) {
-  g.save()
-  shadow(g)
-  g.drawImage(await pic('/brand/hand.webp'), x, y - size * 2.05, size * 2.7, size * 2.7)
-  g.textAlign = 'left'
-  g.lineJoin = 'round'
-  g.strokeStyle = rim
-  g.fillStyle = color
-  g.lineWidth = size * 0.22
-  g.font = `${size}px ${fat}`
-  g.strokeText(site, x + size * 2.75, y)
-  g.fillText(site, x + size * 2.75, y)
-  g.restore()
-}
-
 /** Thin, slightly wrong ellipses. Also drawn on the poster. */
 export function fingerprint(g: G, x: number, y: number, size: number) {
   g.save()
@@ -112,275 +116,187 @@ export function fingerprint(g: G, x: number, y: number, size: number) {
   g.restore()
 }
 
-
-// ---------------------------------------------------------------- the four pictures
-const posters: Record<EndId, (g: G, title: string, s: Sum, art: Art) => Promise<void>> = {
-  /** Everything at the top, beige at the bottom. */
-  async viel(g, title, s, art) {
-    await mosaic(g, W, 860, 12)
-    if (art.print) fingerprint(g, 890, 1090, 100)
-    g.fillStyle = '#17131a'
-    const { l, px } = fit(g, title, (p) => `900 ${p}px ${text}`, 960, 470, 124, 0.92)
-    Object.assign(g, { letterSpacing: `${-px * 0.05}px`, wordSpacing: `${px * 0.08}px` })
-    const top = 1186 - (l.length - 1) * px * 0.92
-    l.forEach((t, i) => g.fillText(t, 56, top + i * px * 0.92))
-    const who = await pic('/folk/1.webp')
-    Object.assign(g, { letterSpacing: '0px', wordSpacing: '0px' })
-    shadow(g, '#17131a55', 10, 5)
-    g.drawImage(who, 860, top - px * 0.72 - 150, 98, 156)
-    shadow(g)
-    g.fillRect(56, 1230, 968, 4)
-    await sign(g, 40, 1310, '#17131a', '#d6c4a8', 44)
+// ---------------------------------------------------------------- the poster
+export async function poster(id: string) {
+  await Promise.all([document.fonts.load('400 40px "Bagel Fat One"'), document.fonts.load('800 40px "Schibsted Grotesk Variable"')]).catch(() => {})
+  const { paper, ink, line, pic: n, under } = tones[id]
+  const c = document.createElement('canvas')
+  c.width = W
+  c.height = H
+  const g = c.getContext('2d')!
+  g.fillStyle = paper
+  g.fillRect(0, 0, W, H)
+  // The photograph is flush with the upper edge, or the name stands above it.
+  const name = way(id).name
+  g.textBaseline = 'alphabetic'
+  g.font = `400px ${fat}`
+  const size = Math.min(under ? 250 : 236, (400 * 990) / g.measureText(name).width)
+  const top = under ? 0 : Math.round(94 + size * 0.98)
+  g.save()
+  g.beginPath()
+  g.rect(0, top, W, P)
+  g.clip()
+  g.translate(0, top)
+  if (own[id]) await own[id](g)
+  else cover(g, await pic(`/scene/end-${id}-${n}.webp`), 0, 0, W, P)
+  g.restore()
+  shadow(g)
+  Object.assign(g, { fillStyle: ink, textAlign: 'left', globalAlpha: 1 })
+  g.font = `${size}px ${fat}`
+  const base = under ? P + 26 + size * 0.8 : 78 + size * 0.84
+  g.fillText(name, 540 - g.measureText(name).width / 2, base)
+  // Which one of how many, and who made it.
+  g.font = `800 30px ${text}`
+  const which = tr(`Ende ${ways.findIndex((w) => w.id === id) + 1} von ${ways.length}`, `Ending ${ways.findIndex((w) => w.id === id) + 1} of ${ways.length}`)
+  if (!under) {
+    g.fillText('One More Slop', 45, 62)
     g.textAlign = 'right'
-    g.font = `800 30px ${text}`
-    g.fillText(tr(`${fmt(s.pictures)} Bilder. Eine Farbe.`, `${fmt(s.pictures)} pictures. One colour.`), 1024, 1303)
+    g.fillText(which, 1035, 62)
+    g.textAlign = 'left'
+  }
+  const from = under ? base + size * 0.2 : top + P
+  const room = 1206 - from
+  const { l, px } = fit(g, line, (p) => `700 ${p}px ${text}`, 990, room - 40, 46, 1.14)
+  const h = l.length * px * 1.14
+  l.forEach((x, i) => g.fillText(x, 45, from + (room - h) / 2 + px * 0.86 + i * px * 1.14))
+  g.fillRect(45, 1206, 990, 3)
+  // Numbers that are true.
+  const facts = [[fmt(run.made), tr('Bilder', 'pictures')], [fmt(run.total), 'Likes'], [long(run.seconds), tr('Spielzeit', 'played')]]
+  let x = 45
+  for (const [a, b] of facts) {
+    g.font = `800 32px ${text}`
+    g.fillText(a, x, 1258)
+    const w = g.measureText(a).width
+    g.font = `500 24px ${text}`
+    g.fillText(b, x, 1290)
+    x += Math.max(w, g.measureText(b).width) + 44
+  }
+  g.font = `800 24px ${text}`
+  g.fillText([modelName(), ...(under ? [which] : [])].join('  /  '), 45, 1326)
+  await sign(g, ink, 40)
+  return new Promise<Blob>((ok) => c.toBlob((b) => ok(b!), 'image/png'))
+}
+/** Our name, on every picture people take home. */
+async function sign(g: G, ink: string, size: number) {
+  g.font = `${size}px ${fat}`
+  const w = g.measureText(site).width
+  g.fillStyle = ink
+  g.fillText(site, 1035 - w, 1318)
+  g.drawImage(await pic('/brand/hand.webp'), 1035 - 92, 1212, 74, 74)
+}
+
+// ---------------------------------------------------------------- the four oldest have pictures that are made, not taken
+const own: Record<string, (g: G) => Promise<void>> = {
+  async viel(g) {
+    await mosaic(g, W, P, 12)
+    const { print } = art()
+    if (print) fingerprint(g, print[0] * W, Math.max(0.62, print[1]) * P, 90)
   },
-  /** The front page of a magazine nobody asked for. */
-  async kai(g, title, s, art) {
-    const sky = g.createLinearGradient(0, 0, 0, H)
+  async kai(g) {
+    const sky = g.createLinearGradient(0, 0, 0, P)
     sky.addColorStop(0, '#ff5f9e')
-    sky.addColorStop(1, '#ffb0c8')
+    sky.addColorStop(1, '#ffc0d4')
     g.fillStyle = sky
-    g.fillRect(0, 0, W, H)
-    g.fillStyle = '#ffffff30'
+    g.fillRect(0, 0, W, P)
+    g.fillStyle = '#ffffff38'
     for (let i = 0; i < 36; i++) {
       const a = (i / 18) * Math.PI
       g.beginPath()
-      g.moveTo(540, 560)
-      g.lineTo(540 + 1500 * Math.cos(a), 560 + 1500 * Math.sin(a))
-      g.lineTo(540 + 1500 * Math.cos(a + 0.087), 560 + 1500 * Math.sin(a + 0.087))
+      g.moveTo(540, 330)
+      g.lineTo(540 + 1500 * Math.cos(a), 330 + 1500 * Math.sin(a))
+      g.lineTo(540 + 1500 * Math.cos(a + 0.087), 330 + 1500 * Math.sin(a + 0.087))
       g.fill()
     }
-    g.fillStyle = '#fff'
-    g.textAlign = 'center'
-    g.font = `100px ${fat}`
-    g.font = `${(100 * 1020) / g.measureText('SLOP').width}px ${fat}`
-    g.fillText('SLOP', 540, 372)
-    g.textAlign = 'left'
-    g.fillStyle = '#17131a'
-    g.font = `850 30px ${text}`
-    g.fillText('ONE MORE', 44, 50)
-    g.textAlign = 'right'
-    g.fillText(tr('DAS HEFT ZUR HOCHZEIT', 'THE WEDDING ISSUE'), 1036, 50)
     shadow(g, '#8b1c4a88', 40, 20)
-    await bride(g, 540 - 332, 146, 1060)
-    shadow(g)
-    // Cover lines, as loud as they always are.
-    const say = (t: string[], x: number, y: number, side: CanvasTextAlign, big: string) => {
-      g.textAlign = side
-      g.fillStyle = big
-      g.font = `46px ${fat}`
-      const rows = lines(g, t[0], 250)
-      rows.forEach((r, i) => g.fillText(r, x, y + i * 46))
-      g.fillStyle = '#17131a'
-      g.font = `700 27px ${text}`
-      lines(g, t[1], 240).forEach((r, i) => g.fillText(r, x, y + rows.length * 46 - 6 + i * 31))
-    }
-    const min = Math.max(1, Math.round(s.seconds / 60))
-    say(tr(['Der Ring', 'Er steckt am sechsten Finger'], ['The ring', 'It is on the sixth finger']), 44, 470, 'left', '#fff')
-    say(tr(['Blitz-Ehe', `Nach nur ${min} Minuten`], ['Whirlwind', `After only ${min} minutes`]), 44, 690, 'left', '#fff')
-    say(tr(['Vertrag', '419 Seiten. Wir haben sie auch nicht gelesen'], ['The deal', '419 pages. We did not read them either']), 1036, 470, 'right', '#fff')
-    say(art.caught ? tr(['Strauß', 'Gefangen. Und zum Teil gegessen'], ['Bouquet', 'Caught. And partly eaten']) : tr(['Strauß', 'Oma hat ihn aufgewärmt'], ['Bouquet', 'Grandma reheated it']), 1036, 720, 'right', '#fff')
-    // The headline sits on a ribbon across the feet.
-    turned(g, 540, 1130, -0.035, () => {
-      g.fillStyle = '#ffd400'
-      shadow(g, '#8b1c4a66', 30, 12)
-      g.fillRect(-620, -122, 1240, 262)
-      shadow(g)
-      g.fillStyle = '#17131a'
-      g.textAlign = 'center'
-      const { l, px } = fit(g, title, (p) => `${p}px ${fat}`, 1000, 216, 112, 0.98)
-      l.forEach((t, i) => g.fillText(t, 0, 8 + px * 0.34 + (i - (l.length - 1) / 2) * px * 0.98))
-    })
-    turned(g, 925, 922, 0.2, () => {
-      g.fillStyle = '#f0341a'
-      g.beginPath()
-      for (let i = 0; i < 40; i++) g.lineTo(Math.cos((i / 20) * Math.PI) * (i % 2 ? 76 : 94), Math.sin((i / 20) * Math.PI) * (i % 2 ? 76 : 94))
-      g.fill()
-      g.fillStyle = '#fff'
-      g.textAlign = 'center'
-      g.font = `64px ${fat}`
-      g.fillText(tr('Ja!', 'I do!'), 0, 22, 134)
-    })
-    await sign(g, 30, 1318, '#17131a', '#fff', 44)
-    // Every stripe is a like.
-    g.fillStyle = '#fff'
-    g.fillRect(820, 1258, 220, 76)
-    g.fillStyle = '#17131a'
-    for (let x = 832; x < 1028; ) {
-      const w = 2 + rnd(3) * 2
-      g.fillRect(x, 1266, w, 42)
-      x += w + 2 + rnd(3) * 2
-    }
-    g.textAlign = 'center'
-    g.font = `700 18px ${text}`
-    g.fillText(`${fmt(s.likes)} Likes`, 930, 1328)
+    await bride(g, 540 - 345, 24, 1100)
   },
   /** Where good drawings go. */
-  async gut(g, title, _s, art) {
+  async gut(g) {
     const door = g.createLinearGradient(0, 0, W, 300)
-    door.addColorStop(0, '#a9ddd6')
-    door.addColorStop(0.45, '#9ad2cb')
-    door.addColorStop(1, '#84c0ba')
+    door.addColorStop(0, '#d9efe9')
+    door.addColorStop(1, '#b4d8d2')
     g.fillStyle = door
-    g.fillRect(0, 0, W, H)
-    g.fillStyle = '#ffffff2b'
-    g.beginPath()
-    g.moveTo(90, 0)
-    g.lineTo(330, 0)
-    g.lineTo(60, H)
-    g.lineTo(-180, H)
-    g.fill()
-    // The gap to the freezer and a handle that has been held a lot.
-    g.fillStyle = '#4f8a85'
-    g.fillRect(0, 1200, W, 9)
-    g.fillStyle = '#d3f2ee'
-    g.fillRect(0, 1209, W, 5)
+    g.fillRect(0, 0, W, P)
     const chrome = g.createLinearGradient(1002, 0, 1046, 0)
     ;['#6d7f7e', '#f4fbfa', '#b9c8c7', '#fdffff', '#5c6d6c'].forEach((c, i) => chrome.addColorStop(i / 4, c))
     shadow(g, '#1d4a4680', 24, 14)
     g.fillStyle = chrome
     g.beginPath()
-    g.roundRect(1002, 560, 44, 560, 22)
+    g.roundRect(1002, 120, 44, 480, 22)
     g.fill()
-    shadow(g)
-    const { l, px } = fit(g, title, (p) => `${p}px ${fat}`, 940, 330, 116, 1.02)
-    const colors = ['#e8322a', '#ffcf1a', '#2c66d8', '#ffffff', '#f07a1c', '#2f9e4b']
-    let k = 0
-    g.textAlign = 'center'
-    l.forEach((row, i) => {
-      let x = 540 - g.measureText(row).width / 2 - row.length * 1.5
-      for (const c of row) {
-        const w = g.measureText(c).width + 3
-        if (c !== ' ') magnet(g, c, x + w / 2, 60 + px * 0.8 + i * px * 1.02, px, colors[(k * 5 + i) % 6], (((k * 37) % 13) - 6) / 60)
-        k++
-        x += w
-      }
-    })
-    const y = 118 + l.length * px * 1.02
-    const size = Math.min(1160 - y, 760)
-    turned(g, 505, y + size / 2, -0.03, () => {
+    const drawing = art().drawing ?? ever.drawings.at(-1)
+    const [size, held] = [600, await pic('/brand/hand.webp')]
+    turned(g, 500, 374, -0.03, () => {
       shadow(g, '#1d4a4699', 36, 18)
       g.fillStyle = '#fffefa'
       g.fillRect(-size / 2, -size / 2, size, size)
       shadow(g)
-      if (art.canvas) g.drawImage(art.canvas, -size / 2 + 14, -size / 2 + 14, size - 28, size - 28)
-      g.strokeStyle = '#17131a1c'
-      g.strokeRect(-size / 2, -size / 2, size, size)
     })
-    const held = await pic('/brand/hand.webp')
+    if (drawing) {
+      const i = await pic(drawing)
+      turned(g, 500, 374, -0.03, () => cover(g, i, 12 - size / 2, 12 - size / 2, size - 24, size - 24))
+    }
     shadow(g, '#1d4a4680', 16, 9)
-    g.drawImage(held, 440, y - 74, 138, 138)
-    // The note next to it.
-    turned(g, 850, y + size - 40, 0.07, () => {
+    g.drawImage(held, 440, 14, 122, 122)
+    turned(g, 862, 610, 0.07, () => {
       g.fillStyle = '#fff07a'
-      g.fillRect(-140, -84, 280, 158)
+      g.fillRect(-130, -78, 260, 146)
       shadow(g)
       g.fillStyle = '#2b2b33'
       g.textAlign = 'center'
-      g.font = `48px ${fat}`
-      g.fillText(tr('Mama', 'Mom'), 0, -22)
-      g.fillText(tr('gefällt das.', 'likes this.'), 0, 34, 256)
+      g.font = `44px ${fat}`
+      g.fillText(tr('Mama', 'Mom'), 0, -18)
+      g.fillText(tr('gefällt das.', 'likes this.'), 0, 34, 236)
     })
-    shadow(g)
-    await sign(g, 34, 1306, '#17131a', '#9ad2cb', 50)
-    g.textAlign = 'right'
-    g.fillStyle = '#17131a'
-    g.font = `800 32px ${text}`
-    g.fillText(tr('Von einem Menschen.', 'Made by a person.'), 1036, 1300)
   },
   /** A film nobody else is in. */
-  async weg(g, title, s) {
-    const sky = g.createRadialGradient(540, 250, 40, 540, 400, 1000)
+  async weg(g) {
+    const sky = g.createRadialGradient(540, 200, 40, 540, 340, 900)
     sky.addColorStop(0, '#26315f')
     sky.addColorStop(0.5, '#0c1026')
     sky.addColorStop(1, '#04050b')
     g.fillStyle = sky
-    g.fillRect(0, 0, W, H)
-    // The light of the window falls on the floor.
-    const beam = g.createLinearGradient(0, 330, 0, 940)
+    g.fillRect(0, 0, W, P)
+    const beam = g.createLinearGradient(0, 260, 0, 700)
     beam.addColorStop(0, '#a9bcff70')
     beam.addColorStop(1, '#a9bcff00')
     g.fillStyle = beam
     g.beginPath()
-    g.moveTo(450, 330)
-    g.lineTo(630, 330)
-    g.lineTo(860, 960)
-    g.lineTo(220, 960)
+    g.moveTo(420, 260)
+    g.lineTo(660, 260)
+    g.lineTo(880, 720)
+    g.lineTo(200, 720)
     g.fill()
     // The game goes on.
     shadow(g, '#9db2ff', 120)
     g.fillStyle = '#10111f'
     g.beginPath()
-    g.roundRect(400, 150, 280, 184, 10)
+    g.roundRect(370, 40, 340, 224, 10)
     g.fill()
     g.fill()
     shadow(g)
     g.save()
     g.clip()
-    for (let i = 0; i < 24; i++) cover(g, await pic(`/web/s${(i * 5) % 9}.webp`), 404 + (i % 6) * 46, 170 + Math.floor(i / 6) * 42, 43, 38)
+    for (let i = 0; i < 24; i++) cover(g, await pic(`/web/s${(i * 5) % 9}.webp`), 374 + (i % 6) * 56, 64 + Math.floor(i / 6) * 50, 53, 46)
     g.fillStyle = '#dfe1e8'
-    g.fillRect(400, 150, 280, 16)
+    g.fillRect(370, 40, 340, 20)
     g.restore()
     g.fillStyle = '#f0341a'
     g.beginPath()
-    g.roundRect(478, 270, 124, 38, 19)
+    g.roundRect(465, 190, 150, 46, 23)
     g.fill()
     g.fillStyle = '#fff'
     g.textAlign = 'center'
-    g.font = `20px ${fat}`
-    g.fillText(tr('Ja, immer', 'Yes, always'), 540, 295)
-    // The long shadow and the one it belongs to.
-    const dark = g.createLinearGradient(0, 846, 0, 1000)
-    dark.addColorStop(0, '#000d')
-    dark.addColorStop(1, '#0000')
-    g.fillStyle = dark
-    g.beginPath()
-    g.moveTo(524, 846)
-    g.lineTo(556, 846)
-    g.lineTo(596, 1000)
-    g.lineTo(484, 1000)
-    g.fill()
-    const you = await pic('/folk/wave.webp')
-    g.drawImage(you, 540 - 44, 850 - 180, 78, 180)
-    g.fillStyle = '#f4f3ff'
-    const { l, px } = fit(g, title, (p) => `900 ${p}px ${text}`, 960, 220, 104, 0.95)
-    Object.assign(g, { letterSpacing: `${-px * 0.045}px`, wordSpacing: `${px * 0.08}px` })
-    l.forEach((t, i) => g.fillText(t, 540, 1112 - (l.length - 1 - i) * px * 0.95))
-    // The small print of every film poster.
-    Object.assign(g, { letterSpacing: '1px', wordSpacing: '0px' })
-    g.fillStyle = '#8d93b8'
-    g.save()
-    g.translate(540, 0)
-    g.scale(0.62, 1)
-    g.font = `600 30px ${text}`
-    const min = Math.max(1, Math.round(s.seconds / 60))
-    tr([`KAI ZEIGT EINEN FILM VON NIEMANDEM   MIT DIR (${min} MINUTEN)   UND DEINEM MAUSZEIGER`, `${fmt(s.pictures)} BILDER   ${fmt(s.likes)} LIKES   PUBLIKUM: KEINS   DREHBUCH: JA, IMMER`], [`KAI PRESENTS A FILM BY NOBODY   STARRING YOU (${min} MINUTES)   AND YOUR CURSOR`, `${fmt(s.pictures)} PICTURES   ${fmt(s.likes)} LIKES   AUDIENCE: NONE   WRITTEN BY: YES, ALWAYS`]).forEach((t, i) => g.fillText(t, 0, 1174 + i * 36, 1540))
-    g.restore()
-    g.letterSpacing = '0px'
-    await sign(g, 330, 1318, '#fff', '#04050b', 40)
+    g.font = `24px ${fat}`
+    g.fillText(tr('Ja, immer', 'Yes, always'), 540, 221)
+    g.textAlign = 'left'
+    g.drawImage(await pic('/folk/wave.webp'), 540 - 52, 700 - 230, 100, 230)
   },
-}
-/** A letter from the pack every fridge had. */
-function magnet(g: G, c: string, x: number, y: number, px: number, color: string, a: number) {
-  turned(g, x, y, a, () => {
-    shadow(g, '#1d4a4699', 10, 7)
-    g.fillStyle = color
-    g.fillText(c, 0, 0)
-    shadow(g)
-    g.save()
-    g.lineWidth = px * 0.035
-    g.strokeStyle = '#ffffff70'
-    g.translate(-px * 0.012, -px * 0.018)
-    g.strokeText(c, 0, 0)
-    g.restore()
-    g.fillText(c, px * 0.008, px * 0.012)
-  })
 }
 /** Real pictures at the top. Row by row they become their own average. */
 async function mosaic(g: G, w: number, h: number, cols: number) {
   g.fillStyle = '#d6c4a8'
-  g.fillRect(0, 0, w, H)
+  g.fillRect(0, 0, w, h)
   const s = Math.ceil(w / cols)
   const rows = Math.ceil(h / s)
   const list = everything().filter((f) => !/faces|crowd/.test(f)).sort(() => Math.random() - 0.5)
@@ -450,81 +366,4 @@ async function bride(g: G, x: number, y: number, h: number) {
   g.drawImage(nose, x + 0.395 * w, y + 0.205 * h, w * 0.19, (w * 0.19 * 240) / 208)
   g.drawImage(mouth, 320, 353, 320, 262, x + 0.3 * w, y + 0.305 * h, w * 0.39, w * 0.32)
   shadow(g)
-}
-
-// ---------------------------------------------------------------- the page around it
-/** Two or three numbers that are true. */
-function facts(id: EndId, s: Sum): string[] {
-  const act = game.store.act2 as State | undefined
-  const min = Math.max(1, Math.round(s.seconds / 60))
-  const [m, p, l] = [tr(min === 1 ? 'eine Minute' : `${min} Minuten`, min === 1 ? 'one minute' : `${min} minutes`), fmt(s.pictures), fmt(s.likes)]
-  const lost = act?.lost?.length ? humans.find((h) => h.id === act.lost[0])?.title : ''
-  const kept = act?.kept?.length ?? 0
-  const list = {
-    viel: tr([`${p} Bilder. Am Ende war es eins.`, `${l} Likes. Keiner davon für Beige.`, `Dauer: ${m}. Das Original brauchte 35 Jahre.`], [`${p} pictures. In the end it was one.`, `${l} likes. None of them for beige.`, `It took you ${m}. The original took 35 years.`]),
-    kai: tr([`Kennengelernt vor ${m === 'eine Minute' ? 'einer Minute' : m}.`, `${p} gemeinsame Bilder. Auf keinem bist du.`, `${l} Likes. Fünf Gäste.`], [`You met ${m} ago.`, `${p} pictures together. You are in none of them.`, `${l} likes. Five guests.`]),
-    gut: tr([`${p} Bilder von der Maschine. Eins von dir.`, `${l} Likes. Einer war echt.`], [`${p} pictures by the machine. One by you.`, `${l} likes. One of them was real.`]),
-    weg: tr([`Du warst ${m} lang unersetzlich.`, `${p} Bilder. Es werden gerade mehr.`, `${l} Likes. Einmal gewinkt.`], [`You were irreplaceable for ${m}.`, `${p} pictures. More are being made right now.`, `${l} likes. One wave.`]),
-  }[id]
-  if (lost) list.splice(1, 0, tr(`Verbessert und nicht mehr zu finden: „${lost}“.`, `Improved and never found again: “${lost}”.`))
-  else if (kept && id === 'gut') list.push(tr(`Seiten von Menschen, die noch da sind: ${kept}.`, `Pages by people that are still there: ${kept}.`))
-  return list.slice(0, 3)
-}
-/** What stands behind the words. */
-const heroes: Record<EndId, string> = {
-  viel: '<canvas class="en-many"></canvas><img class="en-tiny" alt="" src="/folk/1.webp">',
-  kai: `<div class="en-crop">${bridal}</div>`,
-  gut: '<i class="en-handle"></i><figure class="en-kept"><img class="en-hold" alt="" src="/brand/hand.webp"></figure>',
-  weg: '<i class="en-lamp"></i><i class="en-glow"></i><div class="en-you en-me en-waves">' + me + '</div>',
-}
-
-export async function screen(root: HTMLElement, id: EndId, sum: Sum, art: Art) {
-  await Promise.all([document.fonts.load('400 40px "Bagel Fat One"'), document.fonts.load('900 40px "Schibsted Grotesk Variable"')]).catch(() => {})
-  const title = any(titles[id])
-  const c = document.createElement('canvas')
-  c.width = W
-  c.height = H
-  await posters[id](c.getContext('2d')!, title, sum, art)
-  const blob = await new Promise<Blob | null>((ok) => c.toBlob(ok, 'image/png'))
-  const url = blob ? URL.createObjectURL(blob) : c.toDataURL('image/png')
-  const file = blob && new File([blob], 'one-more-slop.png', { type: 'image/png' })
-  const canShare = !!file && !!navigator.canShare?.({ files: [file] })
-  const rows = title.split(/(?<=\.) /)
-  const words = id === 'gut' ? title.split(' ').map((w) => `<span>${[...w].map((x) => `<b>${x}</b>`).join('')}</span>`).join(' ') : rows.map((t) => `<i>${t}</i>`).join(' ')
-  const e = html(`<section class="en-end">${heroes[id]}
-    <h1${id === 'gut' ? ` aria-label="${title}"` : ''}>${words}</h1>
-    <ul>${facts(id, sum).map((f) => `<li>${f}</li>`).join('')}</ul>
-    <button class="en-card" aria-label="${tr('Bild groß ansehen', 'View picture')}"><img alt="${title}" src="${url}"></button>
-    <nav><button class="en-red">${canShare ? tr('Bild teilen', 'Share picture') : tr('Bild speichern', 'Save picture')}</button><button class="en-next">${tr('Anderes Ende suchen', 'Find another ending')}</button>
-    <p><b>${tr(`Ende ${ended().length} von 4`, `Ending ${ended().length} of 4`)}</b>${canShare ? `<a href="${url}" download="one-more-slop.png">${tr('Speichern', 'Save')}</a>` : ''}<button class="en-new-game">${tr('Von vorn', 'Start over')}</button><a href="${github}" target="_blank" rel="noopener">GitHub</a><a href="https://${site}">${site}</a></p></nav></section>`)
-  if (id === 'gut' && art.canvas) $('.en-kept', e).prepend(art.canvas)
-  if (id === 'viel') {
-    const big = $('.en-many', e) as unknown as HTMLCanvasElement
-    const cols = innerWidth < 860 ? 8 : 24
-    big.width = Math.min(1920, innerWidth * Math.min(2, devicePixelRatio))
-    big.height = big.width * (innerHeight / innerWidth)
-    await mosaic(big.getContext('2d')!, big.width, big.height * (innerWidth < 860 ? 0.5 : 0.36), cols)
-  }
-  root.replaceChildren(e)
-  root.classList.add('en-over')
-  ;({ viel: thud, kai: burp, gut: open, weg: close })[id]()
-  const grab = () => Object.assign(document.createElement('a'), { href: url, download: 'one-more-slop.png' }).click()
-  $('.en-red', e).onclick = () => {
-    done(4)
-    if (canShare) void navigator.share({ files: [file!], text: `${title} ${site}` }).catch(() => {})
-    else grab()
-  }
-  $('.en-card', e).onclick = () => (tap(), $('.en-card', e).classList.toggle('en-big'))
-  $('.en-new-game', e).onclick = forget
-  // Back to the point where Kai has just put himself together. Everything from the first act is kept.
-  $('.en-next', e).onclick = () => {
-    delete game.store.act2
-    game.act = 2
-    game.last = 0
-    save(sum.seconds)
-    game.last = 1
-    location.href = location.pathname
-  }
-  await wait(900)
-  bump($('.en-red', e), 'en-hit')
 }

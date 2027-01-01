@@ -1,0 +1,20 @@
+/* The award. prefix os- */
+.os { cursor: default; touch-action: none; }
+.os .bu-view { container-type: size; }
+.os-sign { position: absolute; z-index: 4; left: 50%; bottom: -47cqh; height: 76cqh; aspect-ratio: 174 / 420; margin-left: calc(76cqh * -.207); transform-origin: 50% 130%; transform: rotate(-3deg); transition: transform .16s cubic-bezier(.2, .8, .3, 1.2); pointer-events: none; filter: drop-shadow(0 12px 22px #000a); }
+.os-sign.os-up { transform: translateY(-40cqh) rotate(1.500deg); }
+.os-sign img { width: 100%; height: 100%; }
+.os-sign b { position: absolute; left: 0; right: 0; top: 11%; translate: 0 -50%; text-align: center; font: 400 6.200cqh/1 var(--fat); color: #1d1a17; }
+.os-list { position: absolute; z-index: 5; right: 7cqw; top: 9cqh; bottom: -30px; width: clamp(300px, 27cqw, 440px); padding: 24px 28px 40px; background: #f7f2e6; color: #1d1a17; box-shadow: 0 20px 60px #000b; display: flex; flex-direction: column; font-variant-numeric: tabular-nums; }
+.os-list header { padding-bottom: 12px; border-bottom: 1.500px solid #1d1a17; } .os-list header b { display: block; font: 750 1.500rem/1.200 var(--text); } .os-list header span { font: 550 1rem/1.300 var(--text); }
+.os-names { flex: 1; min-height: 0; overflow: hidden; } .os-list ol { list-style: none; margin: 0; padding: 0; } .os-list li { height: 30px; font: 500 1.120rem/30px var(--text); white-space: nowrap; }
+.os-list .os-last { height: auto; padding-top: 18px; white-space: normal; } .os-last b { display: block; font: 750 1.700rem/1.200 var(--text); } .os-last span { font: 500 1.120rem/1.400 var(--text); }
+.os-list footer { min-height: 2.300em; padding: 9px 0 0; border-top: 1px solid #1d1a1766; font: 650 1rem/1.300 var(--text); }
+.os-glitter { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* The door stands at an angle, so whatever hangs on it does as well. */
+.os-door { width: 100px; } .os-pic { display: block; transform: rotate(-7deg); transform-origin: 50% 4%; }
+.os-pic > i { display: block; width: 100px; height: 100px; overflow: hidden; background: #f3eee1; box-shadow: 0 2px 5px #0009; transform: skewY(-7deg); filter: brightness(.86) sepia(.12); } .os-pic img { display: block; width: 100%; height: 100%; object-fit: cover; } .os-child img { height: 145%; margin-top: -45%; }
+.os-pic::after { content: ""; position: absolute; left: 50%; top: -5px; width: 26px; height: 9px; margin-left: -13px; background: #e9dfa8b0; transform: skewY(-7deg) rotate(-3deg); }
+@media (max-width: 859px) {
+  .os-list { left: 12px; right: 12px; width: auto; top: 58cqh; padding: 12px 18px 38px; } .os-list header { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px; } .os-list header b { font-size: 1.100rem; } .os-list header span { font-size: .88rem; } .os-list footer { min-height: 0; padding-top: 6px; font-size: .92rem; } .os-list .os-last { padding-top: 6px; } .os-last b { font-size: 1.300rem; }
+}

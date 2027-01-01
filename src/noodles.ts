@@ -66,8 +66,16 @@ export class Noodles {
   cutAll() {
     for (const r of this.ropes) r.free ||= 0.01
   }
+  /** Noodles live at 60 steps a second, whatever the screen does. */
+  private owed = 0
   step(dt: number) {
-    if (!this.ropes.length) return
+    if (!this.ropes.length || (this.owed += dt) < 0.0125) return
+    const n = Math.min(3, Math.max(1, Math.round(this.owed * 60)))
+    for (let k = 0; k < n; k++) this.move(this.owed / n)
+    this.owed = 0
+    this.draw()
+  }
+  private move(dt: number) {
     const m = this.mouse
     for (const r of this.ropes) {
       if (r.free) r.free += dt
@@ -122,7 +130,6 @@ export class Noodles {
     m.vy *= 0.8
     const gone = this.ropes.filter((r) => r.free && r.dots.every((d) => d.y > this.h + 40))
     if (gone.length) this.ropes = this.ropes.filter((r) => !gone.includes(r))
-    this.draw()
   }
   private draw() {
     const g = this.g

@@ -1,0 +1,20 @@
+keller-aus | die Hauptsicherung fliegt raus: harter Schlag, alle Lüfter laufen in 2 Sekunden aus, dann Stille | 2,5 s
+keller-dose | Stecker rutscht in eine alte Steckdose, kurzes Britzeln, die Dose atmet einmal auf | 1 s
+keller-hamster | Hamsterrad kommt in Fahrt, quietscht im Takt, dazu ein winziges Schnaufen | 1,8 s
+keller-nachbar | Kabeltrommel rollt über Pflaster, hinter der Hecke murmelt jemand | 1,6 s
+keller-windrad | drei sehr große Arme schwingen vorbei und klatschen einmal in die Hände | 1,8 s
+keller-see | großer Schwall Wasser läuft in ein Becken, eine Ente beschwert sich | 2 s
+keller-kohle | drei riesige Nasen schnauben nacheinander Dampf aus | 2 s
+keller-atom | tiefes Brummen fährt hoch, am Ende ein sehr kleiner Küchenwecker | 2,2 s
+keller-gletscher | Eis knackt lang und tief, ein Pinguin watschelt weg | 2 s
+keller-mond | ein Stecker geht in Stein, danach zieht sich leise das Meer zurück | 2,5 s
+keller-sonne | jemand knipst die Sonne an einen Zwischenstecker: Klick, warmes Dröhnen, Kette rasselt | 2,8 s
+keller-fenster | klemmendes Kellerfenster geht mit Ruck auf, kalte Luft zieht herein, Straße klingt kurz lauter | 1,2 s
+keller-wasser | ein See wird durchs Kellerfenster gekippt, Schwall, dann Plätschern | 2 s
+keller-pusten | jemand pustet lange auf etwas Heißes, am Ende zischt es zufrieden | 1 s
+keller-zug | Modelleisenbahn pfeift einmal dünn und beschleunigt auf Blechschienen | 1,4 s
+keller-ratte | Quieken, ein Bauhelm fällt und kreiselt auf Beton aus | 1,2 s
+keller-rohr | Paket rumpelt durch ein Heizungsrohr nach unten und landet auf Holz | 1,1 s
+keller-glocke | Dorfkirche läutet zweimal, beim zweiten Mal klingt sie wie ein Lüfter | 2,5 s
+keller-mikrowelle | Mikrowelle läuft kurz an, Pling, Tür geht auf | 1,4 s
+/music/keller.mp3 | ruhiger Kellergroove aus Lüfterbrummen, gezupftem Bass, tropfendem Rohr und Summen, warm, nahtlose Schleife | 60 s

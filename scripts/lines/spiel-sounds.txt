@@ -1,0 +1,3 @@
+sp-start | Münze fällt in einen Automaten, der Automat rülpst kurz und zufrieden | 1 s
+sp-schneller | Trillerpfeife, die schneller wird, dazu ein Finger-Trommelwirbel auf Holz | 1 s
+sp-early | Kleine Blaskapelle spielt eine Siegesfanfare und bricht in der Mitte ab, jemand hustet | 2 s

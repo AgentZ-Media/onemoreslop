@@ -1,0 +1,2 @@
+.so-clock { display: flex; align-items: baseline; gap: 14px; font-size: 1.15rem; font-weight: 600; color: #d9d3c6; } .so-clock b { font: 400 2.2rem/1 var(--fat); color: #ffd400; font-variant-numeric: tabular-nums; min-width: 2.4em; text-align: left; }
+.so-ray { position: absolute; transform-origin: 50% 100%; margin: 0; translate: -50% -100%; filter: sepia(1) saturate(4) hue-rotate(-20deg) brightness(.98) contrast(1.15); mask: linear-gradient(#000 72%, #0000 88%); pointer-events: none; }

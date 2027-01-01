@@ -2,7 +2,7 @@
 // node scripts/voice.mjs            German, into public/say
 // SLOP_LANG=en node scripts/voice.mjs   English, into public/say/en
 import { execFile, execFileSync, spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
@@ -15,13 +15,22 @@ const cli = join(process.env.APPDATA ?? homedir(), 'npm/node_modules/@higgsfield
 const pics = Object.values(eras).flat()
 const voice = { ...narrator, ...Object.fromEntries(spoken.map((n) => ['bild-' + n, pics.find((p) => p.src.endsWith(`/${n}.webp`)).reply])) }
 for (const id in lines) if (lines[id][+en]) voice[id] = lines[id][+en]
+// Everything written since lives next to the part of the game it belongs to. The other characters have voices of their own.
+for (const f of readdirSync('scripts/lines').filter((f) => f.endsWith('.json')))
+  for (const [id, l] of Object.entries(JSON.parse(readFileSync(`scripts/lines/${f}`, 'utf8')))) if (l.who === 'kai') voice[id] = l[en ? 'en' : 'de']
 // Only lines without a clip are recorded. Move a clip out of the folder to record it again.
 const todo = Object.keys(voice).filter((id) => !existsSync(`${dir}/${id}.mp3`))
 mkdirSync(dir, { recursive: true })
+if (process.argv.includes('--list')) {
+  for (const id of todo) console.log(id, '|', voice[id])
+  process.exit()
+}
 async function record(ids) {
   const raw = `.media/voice-${en ? 'en-' : ''}${ids[0]}-${ids.length}.wav`
   if (!existsSync(raw)) {
-    const prompt = ids.map((id) => voice[id]).join(' <break time="2s"/> ')
+    // What the voice gets wrong when it is spelled correctly. Long numbers are written out.
+    const loud = (t) => (en ? t.replace('648,211', 'six hundred forty-eight thousand, two hundred eleven') : t.replace('Cyan', 'Zyan').replace('Probemonat', 'Probe-Monat').replace('648.211', 'sechshundertachtundvierzigtausend zweihundertelf').replace('28:97 Uhr', 'achtundzwanzig Uhr siebenundneunzig').replace('212 Zähne', 'zweihundertzwölf Zähne'))
+    const prompt = ids.map((id) => loud(voice[id])).join(' <break time="2s"/> ')
     const { stdout } = await promisify(execFile)(process.execPath, [cli, 'generate', 'create', 'inworld_text_to_speech', '--prompt', prompt, '--voice', en ? 'Victoria (en)' : 'Johanna (de)', '--wait', '--json'], { encoding: 'utf8' })
     writeFileSync(raw, Buffer.from(await (await fetch(stdout.match(/"result_url":\s*"([^"]+)"/)[1])).arrayBuffer()))
   }

@@ -1,0 +1,35 @@
+tuer-gut | dumpf durch eine Holztür: Bleistift kratzt über Papier, Radiergummi, Krümel werden weggepustet | 4 s
+tuer-viel | dumpf durch eine Tür: hundert Dinge gleichzeitig, Musik, Stimmen, Hupen, dazwischen eine Katze | 4 s
+tuer-kai | dumpf durch eine Tür: eine Kirchenorgel übt und verspielt sich | 4 s
+tuer-weg | dumpf durch eine Tür: ein Mausklick, sehr regelmäßig, alle 0,6 Sekunden, sonst Stille | 4 s
+tuer-horst | dumpf durch eine Tür: ruhiger See, leises Plätschern, nach 3 Sekunden räuspert sich ein alter Mann | 4 s
+tuer-boerse | dumpf durch eine Tür: Börsensaal, Rufe, dann ein ganz kleines Plopp | 4 s
+tuer-strom | dumpf durch eine Tür: Trafobrummen, das lauter wird | 4 s
+tuer-sonne | dumpf durch eine Tür: tiefes, warmes Rauschen wie ein riesiges Feuer | 4 s
+tuer-kollaps | dumpf durch eine Tür: zäher Pudding, der langsam blubbert | 4 s
+tuer-toaster | dumpf durch eine Tür: Küchenwecker tickt, jemand summt leise | 4 s
+tuer-gericht | dumpf durch eine Tür: Richterhammer, 3 Schläge, Gemurmel | 4 s
+tuer-streik | dumpf durch eine Tür: Trillerpfeifen und Sprechchor aus kleinen Stimmen | 4 s
+tuer-rekursion | dumpf durch eine Tür: jemand atmet und lauscht, Holz knarzt ganz nah | 4 s
+tuer-oscar | dumpf durch eine Tür: Applaus in einem großen Saal, der nicht aufhört | 4 s
+tuer-aus | dumpf durch eine Tür: Vögel, ein Rasenmäher weit weg, Kinder rufen | 4 s
+tuer-damals | dumpf durch eine Tür: Küchenuhr tickt, ein Stuhl wird zurückgezogen | 4 s
+see | Morgen an einem stillen See, Schilf, ein Wasservogel weit weg, sehr leise | 12 s
+stuhl | jemand setzt sich in einen Klappstuhl aus Stoff und Metall | 1 s
+auftauchen | ein sehr großer Fisch hebt langsam den Kopf aus dem Wasser, Wasser läuft ab | 2,5 s
+psst | viele Menschen machen gleichzeitig ganz sanft „Psst“ | 1,5 s
+boerse | Börsensaal, aufgeregte Rufe, Telefone, eine Eröffnungsglocke am Anfang | 8 s
+pusten | jemand bläst lange Luft in einen Kaugummi, Gummi quietscht leicht | 2 s
+plopp | eine winzige Kaugummiblase platzt, trocken, in völliger Stille | 0,3 s
+brummen | Trafo und viele Lüfter brummen, werden langsam lauter | 8 s
+streichholz | ein Streichholz wird angerissen und flammt auf | 1,2 s
+strom-an | Strom kommt zurück: Klacken, Neonröhren flackern an, Kühlschränke springen an | 2 s
+sonne | tiefes Tosen der Sonne, wie ein Orkan aus Feuer | 10 s
+klack | eine riesige Metallplatte rastet ein, Hall in einem leeren Raum, dann nichts | 2,5 s
+meer | Strand am Mittag, sanfte Wellen, Kinder weit weg | 8 s
+laden | elektrisches Aufladen, das immer höher wird und kurz vor dem Ende abreißt | 4,6 s
+pudding | ein großer Schwall Pudding klatscht langsam herunter | 2 s
+voegel | Morgen in einer Küche, Vögel vor dem offenen Fenster | 8 s
+schnipp | eine Schere schneidet eine Paketschnur durch | 0,3 s
+ding | das helle Ping eines alten Toasters, das Brot springt hoch | 0,8 s
+fruehstueck | Familie am Frühstückstisch lacht herzlich, Tassen und Besteck | 6 s

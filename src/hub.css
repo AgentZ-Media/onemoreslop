@@ -1,0 +1,58 @@
+/* The areas and what hangs above all of them. Calm, white, always the same place. */
+#top { position: fixed; z-index: 8; top: 52px; left: 50%; translate: -50% 0; display: grid; justify-items: center; gap: 3px; pointer-events: none; }
+#top .per { font: 750 .95rem/1 var(--text); background: #fff; border-radius: 99px; padding: 5px 12px 6px; box-shadow: var(--shadow); } #top .per:empty { display: none; }
+#top .likes { margin: 0; }
+.is-viral #top .per { background: var(--heart); color: #fff; } .is-viral #top .per::after { content: " · viral ×2"; } .patient #top .per { background: var(--sun); }
+.started #machine { padding-top: 92px; }
+.showing #top, .cr-on #top, .en-on #top, .in-film #top { visibility: hidden; }
+
+/* Doors hang from the strip like labels. On phones they stand at the bottom. */
+#doors { position: fixed; z-index: 9; top: 0; left: 50%; translate: -50% 0; display: none; gap: 6px; } #doors.on { display: flex; }
+#doors button { position: relative; display: flex; align-items: center; gap: 7px; height: 42px; padding: 0 14px 0 8px; background: #fff; color: var(--ink); border-radius: 0 0 14px 14px; box-shadow: var(--shadow); font: 750 1rem/1 var(--text); transition: height .18s cubic-bezier(.2, 1.500, .4, 1); }
+#doors button:hover { height: 46px; } #doors button.here { background: var(--sun); } #doors img { height: 30px; width: 34px; object-fit: contain; }
+#doors i { font-style: normal; } #doors .calls::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 14px; height: 14px; border-radius: 50%; background: var(--heart); box-shadow: 0 0 0 3px #fff; }
+#doors [data-to=kai].calls::after { display: none; } #doors [data-to=kai].calls i { min-width: 24px; height: 24px; padding: 0 7px; border-radius: 99px; background: var(--heart); color: #fff; display: grid; place-items: center; font-weight: 850; font-size: .9rem; }
+/* Six or seven doors must not stand in front of the people counter. */
+@media (min-width: 860px) and (max-width: 1560px) { #doors.many { gap: 3px; } #doors.many button { padding: 0 9px 0 6px; gap: 4px; font-size: .88rem; } #doors.many img { width: 26px; height: 26px; } }
+@media (min-width: 860px) and (max-width: 1400px) { #doors.many button:not(.here) img { display: none; } #doors.many button:not(.here) { padding: 0 9px; } }
+@media (min-width: 860px) and (max-width: 1240px) { #doors { gap: 3px; } #doors button { padding: 0 9px; font-size: .88rem; } #doors button img { display: none; } }
+#doors .fresh { animation: door .7s cubic-bezier(.2, 1.600, .4, 1); } @keyframes door { from { transform: translateY(-60px) } }
+.showing #doors, .cr-on #doors, .en-on #doors, .in-film #doors { visibility: hidden; } .in-film main { visibility: hidden; } .in-film #ground { background: #0d0b09; }
+
+.area { position: fixed; z-index: 4; inset: 34px 0 0; display: none; background: #fff; } .area.on { display: block; }
+.elsewhere main, .elsewhere :is(#air, #pile, #noodles, #deko, #chats, #toast, #cr-crowd, #cr-talk), .elsewhere .seal { display: none; }
+
+.aha { position: fixed; z-index: 28; right: 22px; bottom: 62px; display: grid; grid-template-columns: 76px auto; column-gap: 14px; align-items: center; text-align: left; background: #fff; border-radius: var(--r); box-shadow: var(--shadow), 0 0 0 4px var(--sun); padding: 12px 20px 13px 12px; animation: card .3s steps(5); max-width: 330px; }
+@media (min-width: 860px) { .m-note .aha { bottom: 260px; } } .aha img { grid-row: 1 / 3; width: 80px; margin: -14px 0; } .aha b { font: 400 1.700rem/1 var(--fat); } .aha span { font-weight: 600; line-height: 1.200; } .aha.off { opacity: 0; transition: opacity .3s; }
+
+.grade { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; text-align: left; background: #fff; border-radius: var(--r); box-shadow: var(--shadow); padding: 11px 13px 12px 16px; }
+/* The value of now is always there, the next one only where there is room for it. */ .grade > span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 0; height: 1.400em; line-height: 1.400; overflow: hidden; } .grade > span > span { display: flex; align-items: baseline; max-width: 100%; } .grade > span b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 850; white-space: nowrap; } .grade em b { font-weight: 750; } .grade em i { font-style: normal; } .grade em { grid-row: 2; font-style: normal; font-weight: 600; font-size: .95rem; color: #5b5361; } .grade small { margin-left: 7px; font-size: .8rem; font-weight: 600; color: #5b5361; white-space: nowrap; } .grade .then { margin-left: 4px; }
+.grade strong { grid-column: 2; grid-row: 1 / 3; display: flex; align-items: center; gap: 5px; height: 34px; padding: 0 13px; border-radius: 99px; background: #ececef; font: 850 1.050rem/1 var(--text); white-space: nowrap; } .grade svg { width: 1em; color: var(--heart); } .grade u { text-decoration: none; }
+.grade.can strong { background: var(--heart); color: #fff; } .grade.can svg { color: #fff; } .grade.no { animation: no .24s steps(4); } .grade.got { animation: grade .2s steps(3); } @keyframes grade { 50% { transform: scale(1.030) } }
+
+/* A purchase nobody has to watch. */
+.stamped { position: fixed; z-index: 31; translate: -50% -50%; width: 300px; display: grid; justify-items: center; text-align: center; gap: 4px; background: var(--g); border-radius: var(--r); padding: 16px 18px 18px; box-shadow: 0 0 0 6px #fff, var(--shadow); rotate: -4deg; animation: stamped 4.300s forwards; pointer-events: none; }
+.stamped img { height: 92px; margin-top: -48px; } .stamped b { font: 400 1.700rem/1 var(--fat); } .stamped em { font-style: normal; font-weight: 700; } .stamped p { font-size: .95rem; line-height: 1.250; margin-top: 5px; } .stamped u { text-decoration: none; font-weight: 850; color: var(--red-d); }
+@keyframes stamped { 0% { transform: scale(2.200); opacity: 0; animation-timing-function: cubic-bezier(.3, 1.300, .5, 1) } 5% { transform: none; opacity: 1 } 90% { transform: none; opacity: 1 } to { transform: translateY(30px); opacity: 0 } }
+
+.report { position: fixed; z-index: 40; inset: 0; display: grid; place-items: center; background: #17131a99; animation: fade .2s; } .report.off { opacity: 0; transition: opacity .25s; }
+.report > div { display: grid; justify-items: center; gap: 12px; text-align: center; background: #fff; border-radius: calc(var(--r) * 1.500); padding: 34px 38px 32px; width: min(440px, 92vw); }
+.report small { font-weight: 700; color: #5b5361; font-size: 1rem; } .report b { display: flex; align-items: center; gap: .15em; font: 900 3.400rem/1 var(--text); letter-spacing: -.035em; } .report b svg { width: .8em; color: var(--heart); } .report p { font-size: 1.150rem; font-weight: 600; line-height: 1.300; text-wrap: balance; } .report em { font-style: normal; color: #5b5361; text-wrap: balance; }
+.report button { background: var(--red); color: #fff; border-radius: 99px; font: 400 1.500rem/1 var(--fat); padding: 14px 34px 17px; box-shadow: 0 7px 0 var(--red-d); margin-top: 6px; } .report button:active { transform: translateY(6px); box-shadow: 0 1px 0 var(--red-d); }
+
+@media (max-width: 859px) {
+  #top { top: 40px; } #top .per { font-size: .8rem; padding: 3px 9px 4px; } .started #machine { padding-top: 66px; }
+  #doors { top: auto; bottom: 0; left: 0; right: 0; translate: none; gap: 0; height: 60px; background: #fff; box-shadow: 0 -2px 12px #17131a24; z-index: 61; padding-bottom: env(safe-area-inset-bottom); box-sizing: content-box; }
+  #doors button { flex: 1; flex-direction: column; justify-content: center; gap: 2px; height: 60px; padding: 0; border-radius: 0; box-shadow: none; font-size: .7rem; } #doors button:hover { height: 60px; } #doors img { height: 28px; }
+  #doors .calls::after { right: 50%; margin-right: -24px; top: 6px; bottom: auto; width: 11px; height: 11px; } #doors [data-to=kai].calls i { position: absolute; top: 3px; left: 50%; margin-left: 9px; min-width: 19px; height: 19px; padding: 0 5px; font-size: .72rem; }
+  .has-doors #brand { bottom: calc(60px + env(safe-area-inset-bottom)); } .has-doors main { padding-bottom: 106px; } .has-doors { --frame: max(150px, min(100svh - 474px, 76vw, 330px)); } .has-doors.u-zwei { --frame: max(150px, min(100svh - 440px, 60vw)); } .has-doors.u-vier { --frame: max(150px, min(100svh - 440px, 92vw, 350px)); } .area { inset: 28px 0 60px; }
+  body.m-aha #brand { visibility: hidden; } /* The two share one line, and Kai has only learned something for a moment. */
+  .aha { right: 6px; bottom: 66px; grid-template-columns: 30px auto auto; column-gap: 7px; padding: 6px 13px 7px 7px; max-width: calc(100vw - 12px); border-radius: 99px; } .aha img { grid-row: 1; width: 34px; margin: -6px 0; } .aha b { font-size: 1.05rem; } .aha span { font-size: .86rem; white-space: nowrap; } .stamped { left: 50% !important; top: 42% !important; width: 270px; }
+}
+@media (max-width: 859px) {
+  /* One offer, and the small upgrade down between the name and the way to the code. */
+  .has-doors .deal:nth-of-type(n + 2) { display: none; }
+  .has-doors #shop .grade { position: fixed; right: 38px; bottom: calc(65px + env(safe-area-inset-bottom)); grid-template-columns: auto auto auto; column-gap: 5px; height: 34px; padding: 0 3px 0 10px; border-radius: 99px; } .has-doors #shop .grade small { display: none; } .has-doors #shop .grade > span { height: auto; } .has-doors #shop .grade.now > span > span b { display: none; } .has-doors #shop .grade.now > span > span small { display: block; margin: 0; font-size: .82rem; font-weight: 850; color: inherit; } .has-doors #shop .grade em { grid-row: 1; grid-column: 2; font-size: .8rem; white-space: nowrap; } .has-doors #shop .grade em i { display: none; } .has-doors #shop .grade b { font-size: .82rem; } .has-doors #shop .grade strong { grid-row: 1; grid-column: 3; height: 28px; padding: 0 9px; font-size: .88rem; }
+}
+@media (max-width: 859px) and (min-height: 880px) { .has-doors .deal:nth-of-type(2) { display: grid; } }
+@media (max-width: 859px) and (max-height: 760px) { .has-doors { --frame: max(130px, min(100svh - 530px, 76vw)); } .has-doors:is(.u-zwei, .u-vier) { --frame: max(130px, min(100svh - 500px, 60vw)); } .has-doors.m-many:not(#_) { --frame: max(150px, min(100svh - 482px, 92vw)); } .has-doors #stage:is(.n4, .n6) .slot { --cap: 6px; width: calc(var(--frame) * .5 - 9px); padding: 5px 5px 0; } .has-doors #stage:is(.n4, .n6) .cap { display: none; } }

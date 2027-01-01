@@ -1,0 +1,19 @@
+/* One like. prefix da-. Everything is as it was before the game: black, white, and written by hand. */
+.da .bu-view { container-type: size; }
+.da .bu-line { font: 400 clamp(1.700rem, 2.700vw, 2.600rem)/1.150 "Grand Hotel", cursive; color: #fff6e2; } .da .bu-line b { font: 650 1rem/1.200 var(--text); color: #d9ccb0; }
+.da .bu-cue { font: 400 clamp(1.500rem, 2.200vw, 2.100rem)/1.150 "Grand Hotel", cursive; color: #efe6d2; }
+.da .bu-main { background: #efe6d2; color: #17130f; border-radius: 6px; padding: 9px 32px 12px; font: 400 1.750rem/1 "Grand Hotel", cursive; } .da .bu-main:hover { background: #fff; }
+.da :focus-visible { outline-color: #efe6d2; }
+.da-card { position: absolute; z-index: 8; inset: 0; display: grid; place-items: center; background: #0b0a0c; color: #fff6e2; } .da-card::before { content: ""; position: absolute; inset: 5vmin; border: 3px double #d9ccb0; } .da-card h2 { font: 400 clamp(4rem, 11vw, 9rem)/1 "Grand Hotel", cursive; }
+.da-old { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 3cqw; padding: 0 5cqw; background: #0b0a0cb8; }
+.da-old figure { margin: 0; width: min(27cqw, 58cqh); padding: 12px 12px 0; background: #e9e4d8; box-shadow: 0 16px 40px #000a; transform: rotate(var(--r)); filter: grayscale(1); } .da-old img { display: block; width: 100%; aspect-ratio: 1; } .da-old figcaption { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 0 10px; font: 750 1.250rem/1 var(--text); color: #1b1713; } .da-old figcaption i { width: 22px; height: 22px; } .da-old svg { width: 100%; }
+/* He sits lower than he is tall: the edge of the picture hides the rest of him. */
+.da-seat { position: absolute; z-index: 1; right: 2cqw; bottom: -46cqh; height: 104cqh; --rise: -42cqh; filter: grayscale(1) brightness(.86) contrast(1.050); pointer-events: none; }
+.da-desk { position: absolute; z-index: 2; left: calc(50% - 46cqh); top: 0; bottom: 0; display: grid; place-items: center; color: #efe6d2; filter: grayscale(1); } .da-desk .pd { --side: min(77cqh, 58cqw); gap: 8px; }
+.da-post { position: absolute; z-index: 2; left: calc(50% - 42cqh); top: 4cqh; width: 70cqh; background: #e9e9e9; box-shadow: 0 18px 50px #000b; padding: 2cqh 2cqh 0; } .da-frame { position: relative; aspect-ratio: 1; } .da-frame > * { position: absolute; inset: 0; width: 100%; height: 100%; } .da-frame > img { filter: grayscale(1); }
+.da-like { position: relative; display: flex; align-items: center; gap: 9px; height: 13cqh; min-height: 48px; padding: 0 12px; color: #1b1713; font: 800 1.700rem/1 var(--text); } .da-like i { width: 34px; height: 34px; } .da-like svg { width: 100%; fill: none; stroke: #1b1713; stroke-width: 2; overflow: visible; } .da-like svg * { fill: none; stroke: #1b1713; stroke-width: 2; } .da-like.da-liked svg * { fill: #1b1713; } .da-like:disabled { opacity: 1; cursor: default; }
+.da-hung { width: 1000px; height: 667px; pointer-events: none; } .da-hung img { position: absolute; left: 35%; top: 12.500%; width: 54.170%; height: 69.500%; } .da-hung i { mix-blend-mode: multiply; position: absolute; left: 0; top: 0; transform-origin: 0 0; } .da-hung canvas { width: 100%; height: 100%; }
+@media (max-width: 859px) {
+  .da-desk { left: 0; right: 0; place-items: end center; padding-bottom: 6px; } .da-desk .pd { --side: min(64cqh, 88cqw); }
+  .da-seat { right: 50%; translate: 50% 0; bottom: auto; top: 7cqh; height: 58cqh; --rise: -5cqh; } .da-post { left: calc(50% - 30cqh); width: 60cqh; top: auto; bottom: 2cqh; transform-origin: 50% 100%; }
+}

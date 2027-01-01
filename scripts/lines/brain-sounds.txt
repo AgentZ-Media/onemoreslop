@@ -1,0 +1,4 @@
+stretch-wet | feuchtes, langsames Dehnen von Haut, am Ende ein kleiner Plopp, wenn ein neues Körperteil anwächst | 1 s
+scale | altes Federwerk einer Personenwaage, Zeiger schwingt schwer hin und her und kommt zur Ruhe | 2,5 s
+iron | eine Langhantel, die auf Gummiboden abgesetzt wird | 0,8 s
+box-open | Karton wird von innen aufgerissen | 0,9 s

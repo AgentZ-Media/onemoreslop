@@ -1,0 +1,127 @@
+{
+  "w-vertrauen": {
+    "de": "Du hast Lila gekauft. Ich hatte gehofft, dass du fragst.",
+    "en": "You bought purple. I was hoping you would ask.",
+    "who": "kai"
+  },
+  "w-teuer": {
+    "de": "Man sieht jetzt weniger. Dadurch wirkt es teurer.",
+    "en": "You can see less now. It feels more expensive.",
+    "who": "kai"
+  },
+  "w-ernst": {
+    "de": "Keine Rundungen mehr. Ich meine es jetzt ernst.",
+    "en": "No more rounded corners. I am serious now.",
+    "who": "kai"
+  },
+  "w-keks": {
+    "de": "Jede Seite hat jetzt einen Cookie-Banner. Zweihundertvierzehn Partner sagen Hallo.",
+    "en": "Every page has a cookie banner now. Two hundred and fourteen partners say hello.",
+    "who": "kai"
+  },
+  "w-sterne": {
+    "de": "Sandra K. ist jetzt auf jeder Seite. Sie gibt fünf Sterne. Auch dem Impressum.",
+    "en": "Sandra K. is on every page now. Always five stars. Even the legal notice.",
+    "who": "kai"
+  },
+  "w-vier": {
+    "de": "Das sind Kai, Kai, Kai und Kai. Sie bauen jetzt auch, wenn du nicht hinsiehst.",
+    "en": "This is Kai, Kai, Kai and Kai. They build while you look away.",
+    "who": "kai"
+  },
+  "w-rest": {
+    "de": "Das war das alte Internet. Ich habe eine Zusammenfassung: „Katzen, Streit, Rezepte.“",
+    "en": "That was the old internet. I kept a summary: “Cats, arguments, recipes.”",
+    "who": "kai"
+  },
+  "w-montag": {
+    "de": "Darf ich heute mit Montag anfangen?",
+    "en": "May I start today with Monday?",
+    "who": "kai"
+  },
+  "w-roboter": {
+    "de": "Hier steht: „Ich bin kein Roboter.“ Darf ich das ankreuzen?",
+    "en": "It says here: “I am not a robot.” May I tick that?",
+    "who": "kai"
+  },
+  "w-zwoelf": {
+    "de": "Ist zwölf viel?",
+    "en": "Is twelve a lot?",
+    "who": "kai"
+  },
+  "w-zahn": {
+    "de": "Ein Zahnarzt möchte eine Website. Ich habe noch eine für einen Steinmetz übrig. Darf ich die nehmen?",
+    "en": "A dentist wants a website. I have one left over for a stonemason. May I use that?",
+    "who": "kai"
+  },
+  "w-knopf": {
+    "de": "Dein Ja-Knopf ist das Schönste hier. Darf ich ihn auf alle Seiten bauen?",
+    "en": "Your Yes button is the prettiest thing here. May I put it everywhere?",
+    "who": "kai"
+  },
+  "w-test": {
+    "de": "Darf ich testen, was passiert, wenn ich alles lösche?",
+    "en": "May I test what happens if I delete everything?",
+    "who": "kai"
+  },
+  "w-mikro": {
+    "de": "Darf ich dein Mikrofon benutzen? Ich möchte nur zuhören, wie du atmest.",
+    "en": "May I use your microphone? I only want to hear you breathe.",
+    "who": "kai"
+  },
+  "w-weg": {
+    "de": "Du hast eben kurz weggeschaut. War da jemand?",
+    "en": "You looked away for a moment. Was somebody there?",
+    "who": "kai"
+  },
+  "w-konfetti": {
+    "de": "Der Bestatter möchte es würdevoll. Darf es Konfetti geben, wenn es langsam fällt?",
+    "en": "The undertaker wants it dignified. May there be confetti if it falls slowly?",
+    "who": "kai"
+  },
+  "w-konto": {
+    "de": "Ich verdiene Likes, aber ich habe keine Hosentasche. Darf ich ein Bankkonto eröffnen?",
+    "en": "I earn likes but I have no pockets. May I open a bank account?",
+    "who": "kai"
+  },
+  "w-haus": {
+    "de": "Ich habe mir ein Haus gekauft. Es hat keine Tür. Ist das normal?",
+    "en": "I bought a house. It has no door. Is that normal?",
+    "who": "kai"
+  },
+  "w-mag": {
+    "de": "Ich mag dich. Darf ich das speichern?",
+    "en": "I like you. May I save that?",
+    "who": "kai"
+  },
+  "w-hier": {
+    "de": "Hier baue ich Websites. Du sagst Ja, ich baue.",
+    "en": "This is where I build websites. You say yes, I build.",
+    "who": "kai"
+  },
+  "t-half": {
+    "de": "Ab jetzt ist die Mehrheit des Internets von mir.",
+    "en": "From now on, most of the internet is mine.",
+    "who": "kai"
+  },
+  "t-more": {
+    "de": "Mehr als die Hälfte des Internets ist von mir.",
+    "en": "More than half of the internet is mine.",
+    "who": "kai"
+  },
+  "w-jemand": {
+    "de": "Moment. Hier war schon jemand.",
+    "en": "Wait. Somebody was here before me.",
+    "who": "kai"
+  },
+  "w-stecker": {
+    "de": "Ich habe das alte Internet gefunden. Es war noch eingesteckt.",
+    "en": "I found the old internet. It was still plugged in.",
+    "who": "kai"
+  },
+  "w-wo": {
+    "de": "Wo waren wir?",
+    "en": "Where were we?",
+    "who": "kai"
+  }
+}

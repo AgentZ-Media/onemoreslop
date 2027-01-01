@@ -1,0 +1,172 @@
+{
+ "bild-augen-zug": {
+  "de": "Er hat vierzig Minuten Verspätung und macht sich deshalb Vorwürfe.",
+  "en": "He thinks he can’t. He thinks he can’t.",
+  "who": "kai"
+ },
+ "bild-augen-goldfisch": {
+  "de": "Der Fisch hat nach drei Sekunden alles vergessen. Das Glas nicht.",
+  "en": "The fish forgets everything after three seconds. The bowl has to live with it.",
+  "who": "kai"
+ },
+ "bild-finger-ringe": {
+  "de": "Sie sucht seit vierzig Minuten den Ringfinger. Das Buffet wird kalt.",
+  "en": "The vows took two minutes. Finding the finger took the afternoon.",
+  "who": "kai"
+ },
+ "bild-finger-gebet": {
+  "de": "Für jede Sünde ein Finger. Es hat genau gereicht.",
+  "en": "She is praying for fewer.",
+  "who": "kai"
+ },
+ "bild-nudel-denkmal": {
+  "de": "Er hat keine Schlacht gewonnen. Aber er hat aufgegessen.",
+  "en": "He came. He saw. He had seconds.",
+  "who": "kai"
+ },
+ "bild-nudel-schwimm": {
+  "de": "Nach dem Essen soll man nicht schwimmen. Von mittendrin hat keiner was gesagt.",
+  "en": "No running, no diving, no second helpings.",
+  "who": "kai"
+ },
+ "bild-nudel-buero": {
+  "de": "Endlich ziehen alle am selben Strang.",
+  "en": "Let us circle back to whoever has the other end.",
+  "who": "kai"
+ },
+ "bild-kram-hund": {
+  "de": "Er war beim Zahnarzt. Der Zahnarzt sucht seine noch.",
+  "en": "He does not bite. He brushes.",
+  "who": "kai"
+ },
+ "bild-kram-zahn": {
+  "de": "Wenn er den Mund zumacht, geht das Licht aus. Sagt er.",
+  "en": "Nobody knows if the light stays on when he shuts his mouth.",
+  "who": "kai"
+ },
+ "bild-garnele-kuh": {
+  "de": "Die Kuh hinten rechts sagt dazu nichts mehr.",
+  "en": "The cow in the background has stopped asking.",
+  "who": "kai"
+ },
+ "bild-garnele-feuerwehr": {
+  "de": "Er kam in letzter Sekunde. Sie war schon rosa.",
+  "en": "He got her out just in time. One more minute and she was done.",
+  "who": "kai"
+ },
+ "bild-gelb-drucker": {
+  "de": "Er wartet auf Cyan.",
+  "en": "He is out of cyan. He does not want to talk about it.",
+  "who": "kai"
+ },
+ "bild-gelb-spinne": {
+  "de": "Er kam mit Glas und Postkarte. Im Glas war dann Wein.",
+  "en": "He came with a glass and a postcard. They ended up talking.",
+  "who": "kai"
+ },
+ "bild-gelb-muell": {
+  "de": "Er hat zwölf Dörfer verbrannt. Aber Banane ins Papier, das geht nicht.",
+  "en": "He has burned twelve villages. She has only one question about the banana.",
+  "who": "kai"
+ },
+ "bild-blister-torben": {
+  "de": "Mit Ersatzfinger, falls der erste beim Rechthaben abbricht.",
+  "en": "Comes with a spare finger, in case he is right twice.",
+  "who": "kai"
+ },
+ "bild-blister-nichts": {
+  "de": "Limitierte Auflage. Er war schneller.",
+  "en": "Very rare. This one got away.",
+  "who": "kai"
+ },
+ "bild-blister-du": {
+  "de": "Gut getroffen, oder? Das Brot ist auch schon halb weg.",
+  "en": "Look closely. That is you, looking closely.",
+  "who": "kai"
+ },
+ "bild-brumm-taube": {
+  "de": "Die Stadt hat das Fütterverbot zurückgenommen.",
+  "en": "The council has withdrawn the ban on feeding pigeons.",
+  "who": "kai"
+ },
+ "bild-brumm-toast": {
+  "de": "Stufe drei ist goldbraun. Stufe sechs beißt.",
+  "en": "Walk him twice a day. Empty the crumb tray first.",
+  "who": "kai"
+ },
+ "bild-brumm-pferd": {
+  "de": "Einem geschenkten Gaul schaut man ins Gemüsefach.",
+  "en": "Shut the door. You are letting the horse out.",
+  "who": "kai"
+ },
+ "bild-glanz-hand": {
+  "de": "Fünf Finger. Ich habe drei Jahre geübt und will nicht darüber reden.",
+  "en": "Five fingers. People cried. One of them was me.",
+  "who": "kai"
+ },
+ "bild-glanz-butter": {
+  "de": "Im dritten Stock sitzt noch jemand. Er will das heute fertig machen.",
+  "en": "The staff were told it was a spreadsheet.",
+  "who": "kai"
+ },
+ "bild-glanz-regal": {
+  "de": "Vierzigtausend Bücher. Alle von mir, alle gleich gut.",
+  "en": "Forty thousand books. I wrote them this morning. She got to page two.",
+  "who": "kai"
+ },
+ "bild-glanz-fenster": {
+  "de": "Bitte nicht an der Ecke ziehen. Dahinter ist Herne.",
+  "en": "Please do not pick at the corner. Behind it is Slough.",
+  "who": "kai"
+ },
+ "bild-deins": {
+  "de": "Das hier ist von dir. Ich habe es verbessert. Es sieht dich jetzt auch.",
+  "en": "You drew this. I improved it. It can see you now, too.",
+  "who": "kai"
+ },
+ "bild-augen-leuchtturm": {
+  "de": "Er sucht seit achtzehnhundertneunzig seine Kontaktlinse. Bitte nicht auftreten.",
+  "en": "He is not warning the ships. He dropped a contact lens.",
+  "who": "kai"
+ },
+ "bild-finger-abstimmung": {
+  "de": "Elf Ja-Stimmen. Alle von Herrn Krause.",
+  "en": "The motion passed eleven to three. Gary voted eleven times.",
+  "who": "kai"
+ },
+ "bild-nudel-fallschirm": {
+  "de": "Der Hauptschirm ist Ravioli. Der Reserveschirm ist auch Ravioli.",
+  "en": "The main chute is ravioli. He is hoping for spinach.",
+  "who": "kai"
+ },
+ "bild-kram-kreuzfahrt": {
+  "de": "Gegen den Wohnwagen hatte der Nachbar geklagt.",
+  "en": "It was a bargain. Reversing it in took most of March.",
+  "who": "kai"
+ },
+ "bild-garnele-tischgebet": {
+  "de": "Papa spricht das Tischgebet. Er nennt sie alle beim Namen.",
+  "en": "Dad is saying grace. Grace is the one on the left.",
+  "who": "kai"
+ },
+ "bild-gelb-router": {
+  "de": "Er blinkt nur noch orange. Die Kinder durften sich verabschieden.",
+  "en": "The light is orange. The children have been told.",
+  "who": "kai"
+ },
+ "bild-gelb-froesche": {
+  "de": "Ab zweiundzwanzig Uhr Zimmerlautstärke. Die Frösche fragen, welches Zimmer.",
+  "en": "They were asked to keep it down. The bass frog would like that in writing.",
+  "who": "kai"
+ },
+ "bild-brumm-storch": {
+  "de": "Er bringt das Baby. Dann weckt er es.",
+  "en": "He delivers the baby. Then he wakes it.",
+  "who": "kai"
+ },
+ "bild-glanz-muschel": {
+  "de": "Halt sie ans Ohr. Es ist eine Besprechung.",
+  "en": "Hold it to your ear. You can hear a meeting.",
+  "who": "kai"
+ }
+}

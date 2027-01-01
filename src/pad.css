@@ -1,0 +1,18 @@
+/* prefix pd-. Paper, pencil, eraser. The colour of the table belongs to whoever puts the paper on it. */
+.pd { --side: 420px; position: relative; width: var(--side); display: grid; gap: 14px; justify-items: center; user-select: none; -webkit-user-select: none; }
+.pd-sheet { position: relative; z-index: 1; width: 100%; aspect-ratio: 1; background: #f3eee1; box-shadow: 0 1px 0 #fff8 inset, 0 2px 3px #0006, 0 18px 40px #0007; border-radius: 2px; }
+/* Fibres. Nobody sees them, everybody would miss them. */
+.pd-sheet::before { content: ""; position: absolute; inset: 0; opacity: .5; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .55' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .5 -.16'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E"); pointer-events: none; }
+.pd-sheet canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.pd-held canvas { cursor: none; }
+.pd-hand { position: absolute; z-index: 3; left: 0; top: 0; width: calc(var(--side) * .62); max-width: none; margin: calc(var(--side) * -.315) 0 0 calc(var(--side) * -.008); pointer-events: none; opacity: 0; filter: drop-shadow(-10px 16px 10px #0005); } .pd-held .pd-hand { opacity: 1; } .pd-rubbing .pd-hand { opacity: 0; } .pd-rubbing canvas { cursor: grab; }
+.pd-sheet.pd-fresh { animation: pd-fresh .34s cubic-bezier(.2, .9, .3, 1); } @keyframes pd-fresh { from { transform: translateY(-40px) rotate(2deg); opacity: 0 } }
+.pd-floor { position: absolute; inset: 0; pointer-events: none; }
+.pd-ball { position: absolute; left: var(--x); top: var(--y); width: 15%; rotate: var(--t); filter: drop-shadow(0 6px 5px #0006); animation: pd-toss .4s cubic-bezier(.3, .2, .5, 1); } @keyframes pd-toss { from { transform: translate(calc((50% - var(--x)) * 2), -160px) rotate(240deg) scale(2.4) } }
+.pd-tools { display: flex; justify-content: center; gap: 10px; }
+.pd-tools button { display: flex; align-items: center; gap: 9px; height: 44px; padding: 0 14px 0 10px; border-radius: 10px; font: 700 1rem/1 var(--text); white-space: nowrap; color: inherit; } .pd-tools button:hover { background: #ffffff1c; } .pd-tools button:disabled { opacity: .75; cursor: default; }
+.pd-tools svg { width: 30px; height: 28px; }
+.pd-rub i { display: grid; place-items: center start; width: 42px; height: 24px; } .pd-rub u { width: calc(8px + 34px * var(--left, 1)); height: 22px; border-radius: 4px 7px 7px 4px; background: linear-gradient(90deg, #6f6a62 42%, #d8d2c4 42%); box-shadow: 0 2px 3px #0005; transition: width .1s; } .pd-rub:disabled u { width: 0; }
+.pd-rubbing .pd-rub { background: #f3eee1 !important; color: #17130f; }
+@media (max-width: 859px) { .pd-tools button { font-size: .92rem; padding: 0 10px 0 6px; } }
+@media (prefers-reduced-motion: reduce) { .pd-ball, .pd-sheet.pd-fresh { animation: none; } }

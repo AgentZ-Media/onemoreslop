@@ -1,6 +1,6 @@
 // The body lives here: a mouth that eats and fingers that get bored.
 import { burp, crack, drum, plop, pop, slurp } from './audio'
-import { $, any, bump, game, gift, has, html, rnd, speed, wait } from './kit'
+import { $, any, bump, first, game, gift, has, html, rnd, speed, wait } from './kit'
 import { tr } from './lang'
 import type { Pile } from './pile'
 
@@ -63,7 +63,7 @@ export async function snack(pile: Pile) {
   await tongue(p)
   p.remove()
   game.earn(gift(3), mouth.getBoundingClientRect())
-  if (!eaten++) game.say('zunge')
+  if (!eaten++ && first('zunge')) game.say('zunge')
   else game.tell(any(meals), 1800)
 }
 

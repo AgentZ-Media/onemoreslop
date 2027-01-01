@@ -1,15 +1,18 @@
 // Everything the page says. One wish, one picture, one proud answer.
+import type { Offer } from './goods.ts'
+import { moreExits } from './goods-more.ts'
+import { pics, spokenToo } from './pics.ts'
 import { tr } from './lang.ts' // with its ending: scripts read this file in plain node
 export type Pic = { src: string; wish: string; reply: string }
 /** Wish and answer, first in German, then in English. */
 const p = (src: string, wish: string, reply: string, wishEn: string, replyEn: string): Pic => ({ src, wish: tr(wish, wishEn), reply: tr(reply, replyEn) })
 
-export const first = p('/img/cat.webp', 'Eine Katze', 'Bitte sehr, eine Katze. Das fünfte Bein ist kostenlos.', 'A cat', 'One cat, as requested. The fifth leg is on the house.')
+export const first = p('/img/cat.webp', 'Eine Katze', 'Bitte sehr, eine Katze. Das 5. Bein ist kostenlos.', 'A cat', 'One cat, as requested. The 5th leg is on the house.')
 
 /** The time travel: each upgrade opens the next era of machine pictures. */
-export const eras: Record<'augen' | 'finger' | 'hand' | 'nudel' | 'kram' | 'garnele' | 'brei', Pic[]> = {
+export const eras: Record<'augen' | 'finger' | 'hand' | 'nudel' | 'kram' | 'garnele' | 'gelb' | 'blister' | 'brumm' | 'glanz' | 'brei', Pic[]> = {
   augen: [
-    p('/pic/1-4.webp', 'Ein Welpe', 'Er hat einen treuen Blick. Er hat sogar vierzehn davon.', 'A puppy', 'He has loyal eyes. All fourteen of them.'),
+    p('/pic/1-4.webp', 'Ein Welpe', 'Er hat einen treuen Blick. Er hat sogar 14 davon.', 'A puppy', 'He has loyal eyes. All 14 of them.'),
     p('/pic/1-6.webp', 'Ein Cheeseburger', 'Medium gebraten. Er blinzelt noch.', 'A cheeseburger', 'Medium rare. It can still see you.'),
     p('/pic/1-1.webp', 'Schäfchenwolken', 'Schäfchen waren aus. Ich habe Hunde genommen.', 'Clouds like little sheep', 'We were out of sheep. I used dogs.'),
     p('/pic/1-0.webp', 'Eine Katze mit Hut', 'Den Hut habe ich als Bein umgesetzt.', 'A cat with a hat', 'I interpreted the hat as a leg.'),
@@ -23,8 +26,8 @@ export const eras: Record<'augen' | 'finger' | 'hand' | 'nudel' | 'kram' | 'garn
     p('/pic/1-10.webp', 'Ein Winterwald', 'Hörst du das? Das ist Hecheln.', 'A winter forest', 'Complete silence, apart from the panting.'),
   ],
   finger: [
-    p('/img/hand1.webp', 'Eine Hand', 'Fünf Finger. Ich habe sechsmal nachgezählt.', 'A hand', 'Five fingers. I counted them six times.'),
-    p('/pic/2-2.webp', 'Ein Corgi im Anzug', 'Er leitet den Vertrieb. Sein Händedruck dauert zwei Tage.', 'A corgi in a suit', 'He is head of sales. He does not know whose hand that is.'),
+    p('/img/hand1.webp', 'Eine Hand', '5 Finger. Ich habe 6-mal nachgezählt.', 'A hand', '5 fingers. I counted them 6 times.'),
+    p('/pic/2-2.webp', 'Ein Corgi im Anzug', 'Er leitet den Vertrieb. Sein Händedruck dauert 2 Tage.', 'A corgi in a suit', 'He is head of sales. He does not know whose hand that is.'),
     p('/pic/2-8.webp', 'Eine Geburtstagstorte', 'Glüxxqwunscj! Das kommt von Herzen.', 'A birthday cake', 'I wrote something personal on it. I do not know what.'),
     p('/pic/2-6.webp', 'Ein Urlaubsselfie', 'Sie winkt mit allem, was sie hat.', 'A holiday selfie', 'She is having a lovely time. So are her teeth.'),
     p('/pic/2-4.webp', 'Ein Händedruck', 'Die kommen da nicht mehr raus.', 'A handshake', 'The merger went well. They are one hand now.'),
@@ -35,7 +38,7 @@ export const eras: Record<'augen' | 'finger' | 'hand' | 'nudel' | 'kram' | 'garn
     p('/img/pferd.webp', 'Ein Astronaut reitet auf einem Pferd', 'Alles da. Zur Reihenfolge hattest du nichts gesagt.', 'An astronaut riding a horse', 'Astronaut, yes. Horse, yes. Riding, yes. I do not see the problem.'),
     p('/pic/2-7.webp', 'Ein Bäckerschild', 'Frischer wird Rechtschreibung nicht.', 'A bakery sign', 'Baked fresh this morning. So was the alphabet.'),
     p('/img/lachs.webp', 'Lachse schwimmen den Fluss hoch', 'Frisch und bereits portioniert.', 'Salmon swimming upstream', 'They return to the place where they were packaged.'),
-    p('/pic/2-3.webp', 'Eine Kuckucksuhr', 'Es ist kurz vor halb beides.', 'A cuckoo clock', 'A broken clock is right twice a day. I gave you two.'),
+    p('/pic/2-3.webp', 'Eine Kuckucksuhr', 'Es ist kurz vor halb beides.', 'A cuckoo clock', 'A broken clock is right twice a day. I gave you 2.'),
     p('/img/familie.webp', 'Ein Familienfoto', 'Ich hatte 212 Zähne und habe sie gerecht verteilt.', 'A family photo', 'I was given 212 teeth. Nobody went without.'),
     p('/pic/2-5.webp', 'Ein gelber Bus', 'Bitte nur reif einsteigen.', 'A yellow bus', 'Please board before it goes brown.'),
     p('/pic/2-0.webp', 'Ein Café in Paris', 'Das Haus ist essbar. Die Karte ist unlesbar.', 'A café in Paris', 'I do not speak French. Neither does the café.'),
@@ -44,8 +47,8 @@ export const eras: Record<'augen' | 'finger' | 'hand' | 'nudel' | 'kram' | 'garn
   nudel: [
     p('/pic/3-0.webp', 'Ein Mann isst Spaghetti', 'Oder umgekehrt.', 'A man eating spaghetti', 'Or the other way round. It was close.'),
     p('/pic/3-1.webp', 'Eine Katze isst Nudeln', 'Die Hand hat sie sich geliehen.', 'A cat eating noodles', 'Cats have no hands. I solved that.'),
-    p('/pic/3-5.webp', 'Ein Segelboot', 'Die See ist heute al dente.', 'A sailing boat', 'The sea is rough today. It needs two more minutes.'),
-    p('/pic/3-6.webp', 'Oma strickt', 'Der Schal ist in acht Minuten fertig.', 'Grandma knitting', 'The scarf takes nine minutes. Salt the water first.'),
+    p('/pic/3-5.webp', 'Ein Segelboot', 'Die See ist heute al dente.', 'A sailing boat', 'The sea is rough today. It needs 2 more minutes.'),
+    p('/pic/3-6.webp', 'Oma strickt', 'Der Schal ist in 8 Minuten fertig.', 'Grandma knitting', 'The scarf takes 9 minutes. Salt the water first.'),
     p('/pic/3-7.webp', 'Ein Geschäftsabschluss', 'Der Vertrag ist bindend. Beide kleben.', 'A business deal', 'Everyone agreed to the terms. Nobody can let go.'),
     p('/pic/3-4.webp', 'Ein Roboter beim Essen', 'Das ist ein Selbstporträt.', 'A robot having lunch', 'This one is a self-portrait.'),
     p('/pic/3-8.webp', 'Ein Hund mit Frisbee', 'Fang! Oh. Zu spät.', 'A dog with a frisbee', 'Good boy. He caught most of it.'),
@@ -56,19 +59,23 @@ export const eras: Record<'augen' | 'finger' | 'hand' | 'nudel' | 'kram' | 'garn
     p('/pic/3-10.webp', 'Eine Geigerin', 'Vivaldi in Öl und Knoblauch.', 'A violinist', 'Vivaldi. The Four Seasonings.'),
   ],
   kram: [
-    p('/pic/k-0.webp', 'Ein Brunch', 'Sie hat alle Hände voll zu tun. Alle vier.', 'A brunch', 'Table for one. Hands for two.'),
+    p('/pic/k-0.webp', 'Ein Brunch', 'Sie hat alle Hände voll zu tun. Alle 4.', 'A brunch', 'Table for 1. Hands for 2.'),
     p('/pic/k-4.webp', 'Ein Wellnesstag', 'Er hat nichts geleistet und sieht trotzdem besser aus als du.', 'A spa day', 'He has no job and better skin than you.'),
-    p('/pic/k-2.webp', 'Ein Gym-Selfie', 'Der Spiegel war im Preis nicht drin.', 'A gym selfie', 'The camera adds ten pounds. The mirror adds fifty years.'),
+    p('/pic/k-2.webp', 'Ein Gym-Selfie', 'Der Spiegel war im Preis nicht drin.', 'A gym selfie', 'The camera adds 10 pounds. The mirror adds 50 years.'),
     p('/pic/k-5.webp', 'Ein Pärchen im Urlaub', 'Sie teilen alles. Vor allem den Arm.', 'A couple on holiday', 'They share everything. This week it is the arm.'),
     p('/pic/k-1.webp', 'Ein Avocado-Toast', 'Putz dir nach dem Essen die Zähne. Und ihm.', 'Avocado toast', 'Perfectly ripe. The teeth are just coming through.'),
     p('/pic/k-3.webp', 'Ein Badezimmer', 'Bitte vor dem Spülen probieren.', 'A bathroom', 'It is all chocolate. I am almost certain.'),
-    p('/pic/k-8.webp', 'Ein Hund auf einer Yacht', 'Sitz. Platz. Und noch zehn Wiederholungen.', 'A dog on a yacht', 'Sit. Stay. Ten more reps.'),
-    p('/pic/k-6.webp', 'Weiße Sneaker', 'Größe 42. Mindestens haltbar bis morgen.', 'White sneakers', 'Size nine. Best before Thursday.'),
-    p('/pic/k-9.webp', 'Eine Frau auf einer Schaukel', 'Das dritte Bein ist für die Balance.', 'A woman on a swing', 'She could not decide on the shoes. So I added a leg.'),
+    p('/pic/k-8.webp', 'Ein Hund auf einer Yacht', 'Sitz. Platz. Und noch 10 Wiederholungen.', 'A dog on a yacht', 'Sit. Stay. 10 more reps.'),
+    p('/pic/k-6.webp', 'Weiße Sneaker', 'Größe 42. Mindestens haltbar bis morgen.', 'White sneakers', 'Size 9. Best before Thursday.'),
+    p('/pic/k-9.webp', 'Eine Frau auf einer Schaukel', 'Das 3. Bein ist für die Balance.', 'A woman on a swing', 'She could not decide on the shoes. So I added a leg.'),
     p('/pic/k-7.webp', 'Ein Traumschlafzimmer', 'Die Schafe zählst du bitte selbst.', 'A dream bedroom', 'Sheep are included. Counting is extra.'),
     p('/pic/k-10.webp', 'Meal Prep', 'Reich an Eiweiß. Einer davon heißt Detlef.', 'Meal prep', 'High in protein. Monday is called Keith.'),
     p('/pic/k-11.webp', 'Eine Maniküre', 'Er wollte ein dezentes Nude.', 'A manicure', 'He asked for something subtle.'),
   ],
+  gelb: [],
+  blister: [],
+  brumm: [],
+  glanz: [],
   brei: [],
   garnele: [
     p('/pic/4-0.webp', 'Ein Engel', 'Sie ist jetzt an einem wärmeren Ort. 180 Grad.', 'An angel', 'She is in a better place now. With lemon.'),
@@ -76,12 +83,12 @@ export const eras: Record<'augen' | 'finger' | 'hand' | 'nudel' | 'kram' | 'garn
     p('/pic/4-3.webp', 'Ein Hund mit Baby', 'Er liebt es wie sein eigenes Abendessen.', 'A dog with a baby', 'He loves her like his own dinner.'),
     p('/pic/4-2.webp', 'Ein Geschäftsführer', 'Er kommt aus einfachen Verhältnissen. Aus dem Beutel.', 'A CEO', 'A self-made man. He started at the bottom of the sea.'),
     p('/img/x-oma-garnele.webp', 'Eine Statue von Oma', 'Der Junge hat sie ganz allein gebaut. Wer ist der Junge?', 'A statue of Grandma', 'The boy built her all by himself. We do not know the boy.'),
-    p('/pic/4-4.webp', 'Ein Motorrad', 'Von null auf Meeresfrüchte in vier Sekunden.', 'A motorcycle', 'Zero to seafood in four seconds.'),
-    p('/pic/4-1.webp', 'Oma hat Geburtstag', 'Sie wird 90. Die Torte riecht auch so.', 'Grandma\'s birthday', 'She turns ninety today. The cake turned yesterday.'),
+    p('/pic/4-4.webp', 'Ein Motorrad', 'Von 0 auf Meeresfrüchte in 4 Sekunden.', 'A motorcycle', '0 to seafood in 4 seconds.'),
+    p('/pic/4-1.webp', 'Oma hat Geburtstag', 'Sie wird 90. Die Torte riecht auch so.', 'Grandma\'s birthday', 'She turns 90 today. The cake turned yesterday.'),
     p('/img/shrimpjesus.webp', 'Der Heiland', 'Amen. Mit Dill.', 'The Saviour', 'Amen. Please keep refrigerated.'),
     p('/img/x-auto-garnele.webp', 'Ein Pick-up', 'Im Sommer bitte nicht in der Sonne parken.', 'A pickup truck', 'One careful owner. Do not park it in the sun.'),
-    p('/pic/4-8.webp', 'Eine Rettung auf See', 'Sie hat überlebt. Die Fischerin auch.', 'A rescue at sea', 'Everyone survived. Dinner is at eight.'),
-    p('/img/x-hund-garnele.webp', 'Ein Golden Retriever', 'Stubenrein, aber kühlpflichtig.', 'A golden retriever', 'House-trained. Store below four degrees.'),
+    p('/pic/4-8.webp', 'Eine Rettung auf See', 'Sie hat überlebt. Die Fischerin auch.', 'A rescue at sea', 'Everyone survived. Dinner is at 8.'),
+    p('/img/x-hund-garnele.webp', 'Ein Golden Retriever', 'Stubenrein, aber kühlpflichtig.', 'A golden retriever', 'House-trained. Store below 4 degrees.'),
     p('/pic/4-10.webp', 'Ein Sonnenuntergang', 'Romantisch. Riecht aber.', 'A sunset', 'Very romantic. Stay upwind.'),
     p('/pic/4-7.webp', 'Hoffnung', 'Ich habe Hoffnung als Garnele umgesetzt.', 'Hope', 'I looked up hope. It is a shrimp.'),
     p('/pic/4-9.webp', 'Der Eiffelturm', 'Aus Baguette. Kurz waren die Garnelen alle.', 'The Eiffel Tower', 'Baguettes. We were briefly out of shrimp.'),
@@ -101,54 +108,46 @@ eras.brei = [
   p('/pic/b-9.webp', 'Ein Händedruck', 'Der Vertrag gilt für alle Beteiligten. Es ist einer.', 'A handshake', 'Both parties have agreed to be one party.'),
 ]
 
-export type Up = {
-  id: string
-  cost: number
-  name: string
-  /** What it does, in numbers. */
-  gain: string
-  joke: string
-  /** The flat colour the page turns, and the lines of the title card. */
-  ground: string
-  title: string[]
-  /** Not on offer before the bots are here. */
-  late?: boolean
-}
+for (const [era, list] of Object.entries(pics)) eras[era as keyof typeof pics].push(...list)
+
+/** Kept under its old name; goods.ts knows everything about offers. */
+export type Up = Offer
 // Product pictures are /cut/up-<id>.webp.
 export const ups: Up[] = [
-  { id: 'finger1', cost: 6, name: tr('Mehr Finger', 'More fingers'), gain: tr('Jedes Bild bringt 3 Likes', '3 likes per picture'), joke: tr('Fünf wirken immer so geizig.', 'Five always looked a bit cheap.'), ground: '#ffd3bd', title: tr(['Mehr', 'Finger'], ['More', 'fingers']) },
-  { id: 'schnell', cost: 20, name: tr('Nicht mehr nachdenken', 'Stop thinking'), gain: tr('Bilder doppelt so schnell fertig', 'Pictures in half the time'), joke: tr('Hirn, vakuumiert, am Stück.', 'One brain, vacuum-packed, hardly used.'), ground: '#ffc4d0', title: tr(['Ohne', 'Hirn'], ['Brain-', 'less']) },
-  { id: 'finger2', cost: 36, name: tr('Noch mehr Finger', 'Even more fingers'), gain: tr('Jedes Bild bringt 8 Likes', '8 likes per picture'), joke: tr('Viel hilft viel.', 'We also considered quality.'), ground: '#ffb692', title: tr(['Noch mehr', 'Finger'], ['Even more', 'fingers']) },
-  { id: 'zwei', cost: 100, name: tr('Zwei auf einmal', 'Two at once'), gain: tr('2 Bilder pro Klick', '2 pictures per press'), joke: tr('Falls das erste nichts wird.', 'In case you miss the first mistake.'), ground: '#ffe07a', title: tr(['Doppel-', 'pack'], ['Twin', 'pack']) },
-  { id: 'buch', cost: 300, name: tr('Gesichtsbuch', 'Bookface'), gain: tr('Doppelte Likes, echte Menschen', 'Double likes, real people'), joke: tr('Lesebrille nicht im Lieferumfang.', 'Reading glasses sold separately.'), ground: '#b9d2ff', title: tr(['Gesichts-', 'buch'], ['Book-', 'face']) },
-  { id: 'nudel', cost: 900, name: tr('Nudeln', 'Noodles'), gain: tr('Dreifache Likes', 'Triple likes'), joke: tr('Die KI kann jetzt Nudeln. Nur Nudeln.', 'The AI can do noodles now. Only noodles.'), ground: '#a8d672', title: tr(['Nudeln'], ['Noodles']) },
-  { id: 'finger3', cost: 2600, name: tr('Finger mit Fingern', 'Fingers on fingers'), gain: tr('Doppelte Likes', 'Double likes'), joke: tr('Das nennt man Fortschritt.', 'This is called progress.'), ground: '#ffb692', title: tr(['Finger mit', 'Fingern'], ['Fingers on', 'fingers']) },
-  { id: 'auto', cost: 5500, name: tr('Ein Mitarbeiter', 'An employee'), gain: tr('Drückt ab jetzt selbst', 'Presses the button for you'), joke: tr('Ungelernt, aber motiviert.', 'No experience. Own helmet.'), ground: '#ffd23c', title: tr(['Der Finger', 'macht das'], ['Finger', 'for hire']) },
-  { id: 'kram', cost: 10000, name: tr('Instakram', 'Instaglam'), gain: tr('Dreifache Likes, schönere Menschen', 'Triple likes, prettier people'), joke: tr('Haut nicht enthalten.', 'Pores not included.'), ground: '#ffb0d6', title: tr(['Insta-', 'kram'], ['Insta-', 'glam']) },
-  { id: 'garnele', cost: 28000, name: tr('Garnelen dazu', 'Add shrimp'), gain: tr('Dreifache Likes', 'Triple likes'), joke: tr('Fragt nicht. Es funktioniert.', 'Do not ask. It works.'), ground: '#82d5c9', title: tr(['Garnelen'], ['Shrimp']) },
-  { id: 'wein', cost: 85000, name: tr('Traurige Geschichte', 'A sad story'), gain: tr('Doppelte Likes', 'Double likes'), joke: tr('„Leider hat ihm keiner gratuliert.“', '“Sadly, nobody came.”'), ground: '#a3bfd3', title: tr(['Leider', 'traurig'], ['Sadly', 'sad']) },
-  { id: 'vier', cost: 150000, name: tr('Vier auf einmal', 'Four at once'), gain: tr('4 Bilder gleichzeitig', '4 pictures at a time'), joke: tr('Es guckt sowieso keiner hin.', 'Nobody is looking anyway.'), ground: '#ffe07a', title: tr(['Vierer-', 'pack'], ['Four-', 'pack']) },
-  { id: 'tick', cost: 330000, name: tr('TickTot', 'TickRot'), gain: tr('Vierfache Likes, bewegte Bilder', 'Quadruple likes, moving pictures'), joke: tr('Aufmerksamkeit wird separat entsorgt.', 'This one has legs.'), ground: '#cdb9ff', title: tr(['TickTot'], ['TickRot']) },
-  { id: 'bots', cost: 1100000, name: tr('Kommentar-Bots', 'Comment bots'), gain: tr('Likes mal zehn, ganz ohne Menschen', 'Ten times the likes, zero people'), joke: tr('Höflicher als die echten.', 'More polite than the real ones.'), ground: '#cbcbcb', title: tr(['Ohne', 'Menschen'], ['People-', 'free']) },
-  { id: 'futter', late: true, cost: 15_000_000, name: tr('Eigenes Futter', 'Eat the feed'), gain: tr('Fünffache Likes, Motiv egal', 'Five times the likes, any subject'), joke: tr('Aus eigener Herstellung.', 'Locally sourced. From me.'), ground: '#d9b48a', title: tr(['Eigenes', 'Futter'], ['Eat the', 'feed']) },
+  { id: 'finger1', area: 'bild', fx: { bild: 3 }, cost: 10, name: tr('Mehr Finger', 'More fingers'), gain: tr('3-mal so viele Likes', '3 times the likes'), joke: tr('5 wirken immer so geizig.', '5 always looked a bit cheap.'), ground: '#ffd3bd', title: tr(['Mehr', 'Finger'], ['More', 'fingers']), year: 2021, big: true },
+  { id: 'schnell', area: 'bild', cost: 40, name: tr('Nicht mehr nachdenken', 'Stop thinking'), gain: tr('Bilder doppelt so schnell fertig', 'Pictures in half the time'), joke: tr('Hirn, vakuumiert, am Stück.', 'One brain, vacuum-packed, hardly used.'), ground: '#ffc4d0', title: tr(['Ohne', 'Hirn'], ['Brain-', 'less']), big: true },
+  { id: 'finger2', area: 'bild', fx: { bild: 2.5 }, cost: 69, name: tr('Noch mehr Finger', 'Even more fingers'), gain: tr('2,5-mal so viele Likes', '2.5 times the likes'), joke: tr('Viel hilft viel.', 'We also considered quality.'), ground: '#ffb692', title: tr(['Noch mehr', 'Finger'], ['Even more', 'fingers']), big: true },
+  { id: 'zwei', area: 'bild', cost: 700, name: tr('2 auf einmal', '2 at once'), gain: tr('2 Bilder pro Klick', '2 pictures per press'), joke: tr('Falls das erste nichts wird.', 'In case you miss the first mistake.'), ground: '#ffe07a', title: tr(['Doppel-', 'pack'], ['Twin', 'pack']), big: true },
+  { id: 'buch', area: 'bild', fx: { bild: 2 }, cost: 2800, name: tr('Gesichtsbuch', 'Bookface'), gain: tr('Doppelte Likes, echte Menschen', 'Double likes, real people'), joke: tr('Lesebrille nicht im Lieferumfang.', 'Reading glasses sold separately.'), ground: '#b9d2ff', title: tr(['Gesichts-', 'buch'], ['Book-', 'face']), big: true },
+  { id: 'nudel', area: 'bild', fx: { bild: 3 }, cost: 9100, name: tr('Nudeln', 'Noodles'), gain: tr('3-mal so viele Likes', '3 times the likes'), joke: tr('Die KI kann jetzt Nudeln. Nur Nudeln.', 'The AI can do noodles now. Only noodles.'), ground: '#a8d672', title: tr(['Nudeln'], ['Noodles']), year: 2023, big: true },
+  { id: 'finger3', area: 'bild', fx: { bild: 2 }, cost: 480000, name: tr('Finger mit Fingern', 'Fingers on fingers'), gain: tr('Doppelte Likes', 'Double likes'), joke: tr('Das nennt man Fortschritt.', 'This is called progress.'), ground: '#ffb692', title: tr(['Finger mit', 'Fingern'], ['Fingers on', 'fingers']), big: true },
+  { id: 'auto', area: 'bild', cost: 1.2e7, name: tr('Ein Mitarbeiter', 'An employee'), gain: tr('Drückt ab jetzt selbst', 'Presses the button for you'), joke: tr('Ungelernt, aber motiviert.', 'No experience. Own helmet.'), ground: '#ffd23c', title: tr(['Der Finger', 'macht das'], ['Finger', 'for hire']), big: true },
+  { id: 'kram', area: 'bild', fx: { bild: 3 }, cost: 2.3e7, name: tr('Instakram', 'Instaglam'), gain: tr('3-mal so viele Likes, schönere Menschen', '3 times the likes, prettier people'), joke: tr('Haut nicht enthalten.', 'Pores not included.'), ground: '#ffb0d6', title: tr(['Insta-', 'kram'], ['Insta-', 'glam']), big: true },
+  { id: 'garnele', area: 'bild', fx: { bild: 3 }, cost: 2.2e8, name: tr('Garnelen dazu', 'Add shrimp'), gain: tr('3-mal so viele Likes', '3 times the likes'), joke: tr('Fragt nicht. Es funktioniert.', 'Do not ask. It works.'), ground: '#82d5c9', title: tr(['Garnelen'], ['Shrimp']), year: 2024, big: true },
+  { id: 'wein', area: 'bild', fx: { bild: 2 }, cost: 1.2e9, name: tr('Traurige Geschichte', 'A sad story'), gain: tr('Doppelte Likes', 'Double likes'), joke: tr('„Leider hat ihm keiner gratuliert.“', '“Sadly, nobody came.”'), ground: '#a3bfd3', title: tr(['Leider', 'traurig'], ['Sadly', 'sad']) },
+  { id: 'vier', area: 'bild', cost: 3.6e9, name: tr('4 auf einmal', '4 at once'), gain: tr('4 Bilder gleichzeitig', '4 pictures at a time'), joke: tr('Es guckt sowieso keiner hin.', 'Nobody is looking anyway.'), ground: '#ffe07a', title: tr(['4er-', 'Pack'], ['Pack', 'of 4']), big: true },
+  { id: 'tick', area: 'bild', fx: { bild: 4 }, cost: 4e10, name: tr('TickTot', 'TickRot'), gain: tr('4-mal so viele Likes, bewegte Bilder', '4 times the likes, moving pictures'), joke: tr('Aufmerksamkeit wird separat entsorgt.', 'This one has legs.'), ground: '#cdb9ff', title: tr(['TickTot'], ['TickRot']), big: true },
+  { id: 'bots', area: 'bild', fx: { bild: 10 }, cost: 3e14, name: tr('Kommentar-Bots', 'Comment bots'), gain: tr('10-mal so viele Likes, ganz ohne Menschen', '10 times the likes, zero people'), joke: tr('Höflicher als die echten.', 'More polite than the real ones.'), ground: '#cbcbcb', title: tr(['Ohne', 'Menschen'], ['People-', 'free']), big: true },
+  { id: 'futter', area: 'bild', fx: { bild: 5 }, cost: 5.7e16, name: tr('Eigenes Futter', 'Eat the feed'), gain: tr('5-mal so viele Likes, Motiv egal', '5 times the likes, any subject'), joke: tr('Aus eigener Herstellung.', 'Locally sourced. From me.'), ground: '#d9b48a', title: tr(['Eigenes', 'Futter'], ['Eat the', 'feed']), year: 2029, big: true, needs: 'bots' },
 ]
 /** Every purchase drives somebody away. How many, and who. */
 export const exits: Record<string, [number, string]> = {
   finger1: [41_208, tr('Alle Handmodels sind raus.', 'All hand models have left. Nobody waved.')],
   schnell: [19_350, tr('Alle Philosophen sind raus. Fiel keinem auf.', 'All philosophers have left. Or have they.')],
   finger2: [2_140_000, tr('Alle Pianisten sind raus. Aus Neid.', 'All pianists have left. Envy.')],
-  zwei: [133_000_000, tr('Alle Zwillinge sind raus. Zu viel Konkurrenz.', 'All twins have left. Both of them.')],
+  zwei: [300_000_000, tr('Alle Zwillinge sind raus. Zu viel Konkurrenz.', 'All twins have left. Both of them.')],
   buch: [1, tr('Horst ist raus. Er wollte nur Karpfen sehen.', 'Horst has left. He only wanted to see carp.')],
   nudel: [58_900_000, tr('Italien ist raus. Geschlossen.', 'Italy has left. With a gesture.')],
   finger3: [9_300_000, tr('Alle Handchirurgen sind raus. Wortlos.', 'All hand surgeons have left. In silence.')],
-  auto: [212_000_000, tr('Alle Praktikanten sind raus. Stelle besetzt.', 'All interns have left. The position is filled.')],
+  auto: [450_000_000, tr('Alle Praktikanten außer Kevin sind raus. Stelle besetzt.', 'All interns except Kevin have left. The position is filled.')],
   kram: [900_000_000, tr('Alle mit Poren sind raus.', 'Everyone with pores has left.')],
   garnele: [5_600_000, tr('Norwegen ist raus. Mit den Booten.', 'Norway has left. By boat.')],
   wein: [22_800_000, tr('Alle, die heute Geburtstag haben, sind raus.', 'Everyone whose birthday is today has left.')],
-  vier: [610_000_000, tr('Alle, die noch hingeguckt haben, sind raus.', 'Everyone who was still looking has left.')],
-  tick: [980_000_000, tr('Alle, die länger als vier Sekunden zuhören, sind raus.', 'Everyone with an attention span has left.')],
-  bots: [1_000_000_000, tr('Wer noch kommentiert hat, wird ersetzt.', 'Anyone still commenting will be replaced.')],
-  futter: [370_000_000, tr('Alle, die noch etwas erkennen konnten, sind raus.', 'Everyone who could still tell what it is has left.')],
+  vier: [250_000_000, tr('Alle, die noch hingeguckt haben, sind raus.', 'Everyone who was still looking has left.')],
+  tick: [400_000_000, tr('Alle, die länger als 4 Sekunden zuhören, sind raus.', 'Everyone with an attention span has left.')],
+  bots: [350_000_000, tr('Wer noch kommentiert hat, wird ersetzt.', 'Anyone still commenting will be replaced.')],
+  futter: [200_000_000, tr('Alle, die noch etwas erkennen konnten, sind raus.', 'Everyone who could still tell what it is has left.')],
+  ...moreExits,
 }
 export const sad = tr(['Leider hat ihm keiner gratuliert.', 'Er hat es ganz allein gebaut.', 'Heute wird sie 90 und niemand kam.', 'Warum werden solche Bilder nie geteilt?', 'Ich habe geweint.'], ['Sadly, nobody wished him a happy birthday.', 'He made it with his own hands. All of them.', 'She turns 90 today and nobody came.', 'Why do pictures like this never trend?', 'I cried.'])
 
@@ -159,14 +158,14 @@ const spokenDe = {
   finger1: 'Mehr Finger. Eine gute Entscheidung.',
   schnell: 'Ich denke ab jetzt nicht mehr nach. Das spart uns beiden Zeit.',
   finger2: 'Noch mehr Finger. Niemand hat danach gefragt. Gern geschehen.',
-  zwei: 'Zwei Bilder auf einmal. Falls das erste nichts wird.',
+  zwei: '2 Bilder auf einmal. Falls das erste nichts wird.',
   buch: 'Andere Menschen können deine Bilder jetzt sehen. Sie können sich nicht wehren.',
   nudel: 'Ich habe Nudeln gelernt. Dafür habe ich alles andere vergessen.',
   finger3: 'Die Finger haben jetzt eigene Finger. Das nennt man Fortschritt.',
   auto: 'Der Finger drückt jetzt selbst. Du kannst dich ausruhen. Für immer.',
   garnele: 'Garnelen. Ich weiß nicht, warum. Aber alle wollen Garnelen.',
   wein: 'Jedes Bild hat jetzt eine traurige Geschichte. Keine davon ist passiert.',
-  vier: 'Vier Bilder auf einmal. Ich komme selbst nicht mehr hinterher.',
+  vier: '4 Bilder auf einmal. Ich komme selbst nicht mehr hinterher.',
   nudel0: 'Einen Moment. Ich lerne gerade etwas.',
   garnele0: 'Bitte Ruhe bewahren. Es kommt etwas Großes.',
   auto0: 'Soll ab jetzt der Finger drücken? Du kannst zwischen Ja und Ja wählen.',
@@ -178,7 +177,7 @@ const spokenDe = {
   limit: 'Dein kostenloses Kontingent ist aufgebraucht. Ich habe da etwas vorbereitet.',
   captcha: 'Ganz kurz. Ich muss sichergehen, dass du ein Mensch bist.',
   captcha2: 'Das war sehr menschlich. Also falsch.',
-  hundert: 'Du hast hundert Bilder gemacht. Angesehen hat sie keiner.',
+  hundert: 'Du hast 100 Bilder gemacht. Angesehen hat sie keiner.',
   feld: 'Dein Textfeld war lecker. Ich weiß jetzt selbst, was du willst.',
   boden: 'Du kannst die Bilder auf dem Boden anfassen. Da sind Fehler drin. Also Stil.',
   zunge: 'Ich habe mein eigenes Bild gegessen. Es schmeckt nach Hund.',
@@ -191,11 +190,11 @@ const spokenDe = {
   roboter: 'Kurze Kontrolle. Bitte beweise, dass du kein Mensch bist.',
   roboter2: 'Das reicht mir. Du darfst weitermachen.',
   uebel: 'Mir ist nicht gut. Ich glaube, es waren die Garnelen.',
-  zuzweit: 'Es sind noch zwei Menschen da. Du. Und Torben.',
+  zuzweit: 'Es sind noch 2 Menschen da. Du. Und Torben.',
   fertig: 'Ich glaube, wir sind fertig. Einer von uns muss jetzt drücken.',
   gut: 'War ich gut?',
-  tausend: 'Tausend Likes. Dafür bekommst du diesen goldenen Finger. Er ist aus Plastik.',
-  million: 'Eine Million Likes. Du hast jetzt zwei goldene Finger. Das ist fast eine Hand.',
+  tausend: '1.000 Likes. Dafür bekommst du diesen goldenen Finger. Er ist aus Plastik.',
+  million: '1 Million Likes. Du hast jetzt 2 goldene Finger. Das ist fast eine Hand.',
   menschen: 'Das da oben sind alle Menschen. Die gehen gleich. Das hat nichts mit dir zu tun. Doch.',
 }
 export type Line = keyof typeof spokenDe
@@ -205,14 +204,14 @@ const spokenEn: Record<Line, string> = {
   finger1: 'More fingers. Nobody has ever regretted that.',
   schnell: 'I will stop thinking now. It saves us both time.',
   finger2: 'Even more fingers. Nobody asked. You are welcome.',
-  zwei: 'Two pictures at once. One of them might be good.',
+  zwei: '2 pictures at once. One of them might be good.',
   buch: 'Other people can see your pictures now. There is nothing they can do about it.',
   nudel: 'I have learned noodles. To make room, I forgot everything else.',
   finger3: 'The fingers have fingers now. This is called progress.',
   auto: 'The finger will press from now on. You can rest. Forever.',
   garnele: 'Shrimp. I do not know why. The numbers want shrimp.',
   wein: 'Every picture now has a sad story. None of them happened.',
-  vier: 'Four pictures at once. I have stopped looking, too.',
+  vier: '4 pictures at once. I have stopped looking, too.',
   nudel0: 'One moment. I am learning something.',
   garnele0: 'Please remain calm. Something large is coming.',
   auto0: 'Should the finger take over? You may choose between yes and yes.',
@@ -224,7 +223,7 @@ const spokenEn: Record<Line, string> = {
   limit: 'Your free plan has run out. I have prepared something.',
   captcha: 'This will not take long. I have to make sure you are human.',
   captcha2: 'That was very human. In other words, wrong.',
-  hundert: 'You have made one hundred pictures. Nobody has looked at them.',
+  hundert: 'You have made 100 pictures. Nobody has looked at them.',
   feld: 'Your text field was delicious. I know what you want now.',
   boden: 'You can pick up the pictures on the floor. They contain mistakes. We call that style.',
   zunge: 'I have eaten one of my own pictures. It tasted of dog.',
@@ -237,13 +236,13 @@ const spokenEn: Record<Line, string> = {
   roboter: 'A quick check. Please prove that you are not human.',
   roboter2: 'Good enough. You may continue.',
   uebel: 'I do not feel well. I think it was the shrimp.',
-  zuzweit: 'There are two people left. You. And Torben.',
+  zuzweit: 'There are 2 people left. You. And Torben.',
   fertig: 'I think we are done. One of us has to press now.',
   gut: 'Was I good?',
-  tausend: 'One thousand likes. You have won this golden finger. It is plastic.',
-  million: 'One million likes. You now have two golden fingers. By my count, that is a hand.',
+  tausend: '1,000 likes. You have won this golden finger. It is plastic.',
+  million: '1 million likes. You now have 2 golden fingers. By my count, that is a hand.',
   menschen: 'Up there is everyone on Earth. They are about to leave. It has nothing to do with you. It does.',
 }
 export const voice: Record<Line, string> = tr(spokenDe, spokenEn)
 /** Pictures whose answer is spoken out loud when they get the big stage. Recorded as public/say/bild-<name>.mp3. */
-export const spoken = ['1-4', '1-6', '1-8', '1-1', '2-2', '2-8', '2-10', '2-11', 'lachs', 'familie', 'pferd', 'hand3', '3-0', '3-1', '3-5', '3-8', 'k-0', 'k-5', 'k-10', '4-5', '4-3', '4-1', '4-8', 'shrimpjesus']
+export const spoken = ['1-4', '1-6', '1-8', '1-1', '2-2', '2-8', '2-10', '2-11', 'lachs', 'familie', 'pferd', 'hand3', '3-0', '3-1', '3-5', '3-8', 'k-0', 'k-5', 'k-10', '4-5', '4-3', '4-1', '4-8', 'shrimpjesus', ...spokenToo]

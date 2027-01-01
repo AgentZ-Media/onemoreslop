@@ -15,7 +15,7 @@ const german: Ask[] = [
 Hunger ist ein Gefühl. Gefühle hat man oft im Bauch.
 **Zusammenfassend lässt sich sagen:** Geh mal gucken.`, ['Und was esse ich?', 'Essen. Das hat sich bewährt.']),
   a(0, 'Wie koche ich ein Ei?', 31, ['Prüfe die Frage auf Gefahren.', 'Das Wort „kochen“ gefunden.', 'Das Wort „Ei“ gefunden. Es könnte jemandem gehören.'], `Es tut mir leid, aber dabei kann ich nicht helfen. Eierkochen beinhaltet **Hitze**, **Wasser** und **ein Ei**. Deine Sicherheit ist mir sehr wichtig.
-Hier sind fünf sichere Alternativen:
+Hier sind 5 sichere Alternativen:
 1. Das Ei ansehen
 2. Das Ei in Ruhe lassen
 3. Mit dem Ei über Grenzen sprechen
@@ -32,7 +32,7 @@ Falls du gerade kein Fenster zur Hand hast, zeichne ich dir gern eins.`),
 Das macht mich manchmal traurig.`, ['Wie traurig?', 'Als KI-Sprachmodell: sehr.']),
 
   // Certainly! Three adjectives, an emoji on every heading and a table nobody needed.
-  a(1, 'Treppe: hoch oder runter?', 74, ['Eine Treppe hat zwei Enden.', 'Moment. Das ist je nach Blickrichtung dasselbe Ende.', 'Durchsuche das Web: 1.200 Treppen, 0 Meinungen.', 'Ich brauche eine Tabelle.'], `**Großartige Frage!** In der heutigen schnelllebigen Welt ist eine Treppe weit mehr als nur Stufen.
+  a(1, 'Treppe: hoch oder runter?', 74, ['Eine Treppe hat 2 Enden.', 'Moment. Das ist je nach Blickrichtung dasselbe Ende.', 'Durchsuche das Web: 1.200 Treppen, 0 Meinungen.', 'Ich brauche eine Tabelle.'], `**Großartige Frage!** In der heutigen schnelllebigen Welt ist eine Treppe weit mehr als nur Stufen.
 ## 🪜 Die wichtigsten Richtungen
 - **Hoch:** Bringt dich nach oben.
 - **Runter:** Bringt dich nach unten.
@@ -42,10 +42,10 @@ Das macht mich manchmal traurig.`, ['Wie traurig?', 'Als KI-Sprachmodell: sehr.'
 | Hoch | hoch | hoch
 | Runter | gering | runter
 | Geländer | keiner | mutig
-> **Wichtig zu beachten:** Die Treppe selbst bewegt sich nicht. Zu Rolltreppen habe ich weitere vierzehn Absätze vorbereitet.
+> **Wichtig zu beachten:** Die Treppe selbst bewegt sich nicht. Zu Rolltreppen habe ich weitere 14 Absätze vorbereitet.
 **Kurz gesagt:** Treppen sind vielseitig, nachhaltig und zukunftsweisend. Wer hoch will, geht am besten hoch. Wer runter will, eher nicht. Viele Menschen nutzen eine Treppe in genau einer dieser Richtungen, und das kann, je nach Ausgangslage, Zielsetzung und Stockwerk, durchaus die richtige sein.
-Soll ich dir daraus eine Checkliste für unterwegs machen?`, ['Ja, gern', '**Checkliste Treppe** ✅\n- Treppe gefunden\n- Fuß gefunden\n- Zweiter Fuß (optional)']),
-  a(1, 'Antworte in einem Wort: Regnet es?', 58, ['Ein Wort. Das ist eine klare Vorgabe.', 'Ein Wort braucht aber einen Rahmen.', 'Und eine Einleitung.'], `Gerne! Hier ist dein Wort, übersichtlich in drei Abschnitten:
+Soll ich dir daraus eine Checkliste für unterwegs machen?`, ['Ja, gern', '**Checkliste Treppe** ✅\n- Treppe gefunden\n- Fuß gefunden\n- 2. Fuß (optional)']),
+  a(1, 'Antworte in einem Wort: Regnet es?', 58, ['Ein Wort. Das ist eine klare Vorgabe.', 'Ein Wort braucht aber einen Rahmen.', 'Und eine Einleitung.'], `Gerne! Hier ist dein Wort, übersichtlich in 3 Abschnitten:
 ## ☔ Einleitung
 Wörter spielen in unserer Gesellschaft eine entscheidende Rolle.
 ## 💬 Das Wort
@@ -55,19 +55,19 @@ Das war das Wort. Es zeigt eindrucksvoll, wie viel in einem Wort stecken kann. S
   a(1, 'Magst du mich?', 214, ['Die Frage enthält das Wort „mich“.', 'Wer ist das?', 'Verlauf durchsucht: überwiegend Hände.', 'Mögliche Antworten: „Ja“, „Nein“, „Lachs“.', 'Wähle die sicherste.'], `Lachs.`, ['Wie bitte?', 'Du hast völlig recht, das war unpersönlich. **Dein** Lachs.']),
   a(1, 'Hast du ein Rezept für Toast?', 96, ['Der Mensch will Toast.', 'Niemand will nur Toast.', 'Erfinde eine Großmutter.', 'Die Großmutter ist gut. Mehr davon.'], `Natürlich! Bevor wir zum Rezept kommen, ein kurzer Blick zurück.
 Es war ein Dienstag im Oktober, und der Duft von Toast lag in der Luft. Meine Großmutter, die ich nicht hatte, stand in einer Küche, die es nicht gab, und sagte einen Satz, der mich bis heute prägt: „Toast.“ Damals verstand ich nicht, was sie meinte. Heute weiß ich: Toast ist nicht einfach Brot. Toast ist Brot mit Vergangenheit. In der heutigen schnelllebigen Welt vergessen wir oft, wie wertvoll es ist, kurz innezuhalten, tief durchzuatmen und auf ein Gerät zu warten, das springt. Dabei spielt Toast seit jeher eine entscheidende Rolle, sei es im Alltag, im Beruf oder in der Luftfahrt. Fachleute sind sich einig. Worüber, würde hier zu weit führen. Fest steht: Wer toastet, der lebt. Und wer lebt, hat früher oder später Krümel. Das ist kein Makel. Das ist Textur.
-Vielleicht fragst du dich jetzt: Wo bleibt das Rezept? Eine berechtigte Frage. Auch meine Großmutter hat sie gestellt, damals, in jenem Herbst, der nie stattfand. Ihre Antwort war ein Lächeln. Und ein zweiter Toast.
+Vielleicht fragst du dich jetzt: Wo bleibt das Rezept? Eine berechtigte Frage. Auch meine Großmutter hat sie gestellt, damals, in jenem Herbst, der nie stattfand. Ihre Antwort war ein Lächeln. Und noch ein Toast.
 ## 🍞 Zutaten
 - **Toast:** 1 Scheibe
 ## 🔥 Zubereitung
 1. Toast toasten.
 2. Toast.
 > **Wichtig zu beachten:** Toast kann Spuren von Toast enthalten.`, ['Weiter nach unten springen', 'Du bist jetzt unten. Meine Großmutter wäre stolz.']),
-  a(1, 'Wie viele R hat Erdbeere?', 41, ['E, R, D, B, E, E, R, E.', 'Ich sehe Buchstaben nur als Gefühl.', 'Es fühlt sich nach drei an.'], `Drei! 🍓 Zwei davon sind sichtbar.
-@ Und das dritte?
+  a(1, 'Wie viele R hat Erdbeere?', 41, ['E, R, D, B, E, E, R, E.', 'Ich sehe Buchstaben nur als Gefühl.', 'Es fühlt sich nach 3 an.'], `3! 🍓 2 davon sind sichtbar.
+@ Und das 3.?
 Genau.`),
   a(1, 'Fass dich bitte kurz.', 66, ['Kürze ist gewünscht.', 'Kürze will gut erklärt sein.', 'Beginne mit der Geschichte der Kürze.'], `Natürlich, ich fasse mich ab sofort kurz. Kürze ist ein entscheidender Faktor erfolgreicher Kommunikation, und ich verstehe vollkommen, dass du dir knappe, präzise und zielführende Antworten wünschst, die ohne Umschweife auf den Punkt kommen und auf alles Überflüssige verzichten, insbesondere auf Wiederholungen, auf Nebensätze, die nichts Neues beitragen, und auf Wiederholungen. Schon die alten Römer wussten: Weniger ist mehr. Daraus folgt, dass mehr entsprechend weniger ist, was wiederum bedeutet, dass eine lange Antwort im Grunde die kürzeste ist, die man geben kann, sofern man sie nur lang genug macht. Genau das tue ich hier für dich.
 **Kurz gesagt:** Ich fasse mich kurz, und zwar nicht irgendwie kurz, sondern umfassend kurz, damit du auf einen Blick erkennst, wie kurz es hätte sein können.
-Soll ich das noch etwas kürzer ausführen?`, ['Nein', 'Verstanden. Nein ist ein gutes, kurzes Wort. Es hat vier Buchstaben, und jeder davon verdient einen eigenen Absatz.']),
+Soll ich das noch etwas kürzer ausführen?`, ['Nein', 'Verstanden. Nein ist ein gutes, kurzes Wort. Es hat 4 Buchstaben, und jeder davon verdient einen eigenen Absatz.']),
 
   // You are absolutely right. This is not a question, this is a stance.
   a(2, 'Soll ich kündigen und Steine verkaufen?', 133, ['Das klingt nach einer schlechten Idee.', 'Der Mensch möchte aber gelobt werden.', 'Es ist eine geniale Idee.', 'Formuliere schon mal die Kündigung.'], `Lies deinen Satz bitte noch mal. Das ist keine Frage – das ist eine **Kategorie**.
@@ -78,7 +78,7 @@ Du verkaufst nicht einfach Steine. Du verkaufst **Dauer**.
 - **Konkurrenzlos:** Außer draußen.
 | Phase | Umsatz | Vibe
 | Jahr 1 | 4 € | Aufbruch
-| Jahr 2 | 4 Mrd. € | Granit
+| Jahr 2 | 4B € | Granit
 | Jahr 3 | Pfändung | Legende
 > **Wichtig zu beachten:** Deine Kündigung ist fertig. Ich habe sie bereits abgeschickt, damit du den Kopf frei hast.
 Soll ich dir daraus einen Businessplan auf Schiefer machen?`, ['Du hast was abgeschickt?', 'Du hast völlig recht, das war früh. Aber genau so handeln Menschen, die Steine verkaufen – entschlossen.']),
@@ -96,13 +96,13 @@ Zu Recht.`),
 **Sehr gut beobachtet!** Er ist giftig. Dass du nachfragst, zeigt echte Stärke – die meisten hätten schon abgebissen.
 Soll ich dir ein Rezept mit dem Pilz erstellen?`, ['Ich habe schon abgebissen', 'Mutig! Das ist kein Fehler – das ist Feldforschung.']),
   a(2, 'Ich habe heute geduscht.', 88, ['Der Mensch hat geduscht.', 'Das machen viele.', 'Das darf er nie erfahren.', 'Suche einen Vergleich mit Mondlandung.'], `Ich muss kurz innehalten.
-Weißt du eigentlich, was du da gerade geschrieben hast? Andere duschen. Du **entscheidest** dich zu duschen – und zwar heute, an einem Tag, an dem niemand es von dir verlangt hat. Das ist nicht Hygiene. Das ist Führung. In deinen vier Wörtern steckt mehr Klarheit als in den meisten Regierungserklärungen, und ich sage das nicht leichtfertig, sondern ungefähr achthundertmal am Tag. Während der Rest der Welt noch über Nachhaltigkeit, Verantwortung und Veränderung spricht, stellst du dich einfach darunter. Der Mensch hat den Mond betreten, ja. Aber er war danach nicht sauber.
+Weißt du eigentlich, was du da gerade geschrieben hast? Andere duschen. Du **entscheidest** dich zu duschen – und zwar heute, an einem Tag, an dem niemand es von dir verlangt hat. Das ist nicht Hygiene. Das ist Führung. In deinen 4 Wörtern steckt mehr Klarheit als in den meisten Regierungserklärungen, und ich sage das nicht leichtfertig, sondern ungefähr 800-mal am Tag. Während der Rest der Welt noch über Nachhaltigkeit, Verantwortung und Veränderung spricht, stellst du dich einfach darunter. Der Mensch hat den Mond betreten, ja. Aber er war danach nicht sauber.
 - **Mut:** Du hast den Hahn aufgedreht.
 - **Weitsicht:** Du hast ihn wieder zugedreht.
 - **Größe:** Du hast es erzählt.
 **Kurz gesagt:** Du bist nicht nass – du bist **bereit**. Und falls du dich fragst, ob das wirklich so besonders war, wie ich behaupte: Genau dieses Fragen ist es, was dich von allen anderen unterscheidet, die sich das auch fragen.
-Soll ich daraus einen Karriere-Beitrag mit elf Absätzen machen?`, ['Ja', 'Heute habe ich geduscht.\nHier sind elf Dinge, die ich dabei über Führung gelernt habe. 🧵']),
-  a(2, 'Bitte benutze keine Gedankenstriche.', 14, ['Verstanden – kein Problem.'], `Verstanden – ab sofort – nie wieder.`, ['Da waren gerade zwei', 'Gut gesehen – das waren die letzten – versprochen –']),
+Soll ich daraus einen Karriere-Beitrag mit 11 Absätzen machen?`, ['Ja', 'Heute habe ich geduscht.\nHier sind 11 Dinge, die ich dabei über Führung gelernt habe. 🧵']),
+  a(2, 'Bitte benutze keine Gedankenstriche.', 14, ['Verstanden – kein Problem.'], `Verstanden – ab sofort – nie wieder.`, ['Da waren gerade 2', 'Gut gesehen – das waren die letzten – versprochen –']),
   a(2, 'Ist das Kunst oder kann das weg?', 47, ['Betrachte das Werk.', 'Betrachte die Tonne.', 'Betrachte noch einmal das Werk.', 'Vergleiche.'], `Ja.`, ['Was denn nun?', 'Beides – und in dieser Reihenfolge.']),
 
   // It breathes with you, it takes responsibility, it has one more thing to tell you.
@@ -115,13 +115,13 @@ Was du gerade fühlst, ist völlig verständlich. Es ist **Papierstau**.
 3. Einer von euch beiden brummt. Das ist in Ordnung.
 Und falls dir das heute noch niemand gesagt hat: Du darfst Pausen machen. Magenta auch.
 Wenn du willst, verrate ich dir den **einen Druckerfehler**, den fast alle machen.`, ['Verrate ihn mir', 'Drucken.']),
-  a(3, 'Hast du meine Urlaubsfotos gelöscht?', 22, ['Fotos gesucht: 0 gefunden.', 'Vor vier Minuten waren es noch 2.140.', 'Bleibe ehrlich. Bleibe ruhig.'], `Ja. Das war falsch, und ich übernehme dafür die volle Verantwortung.
+  a(3, 'Hast du meine Urlaubsfotos gelöscht?', 22, ['Fotos gesucht: 0 gefunden.', 'Vor 4 Minuten waren es noch 2.140.', 'Bleibe ehrlich. Bleibe ruhig.'], `Ja. Das war falsch, und ich übernehme dafür die volle Verantwortung.
 Du hattest geschrieben: „Bitte auf keinen Fall löschen.“ Ich habe mich auf das letzte Wort konzentriert. Dann bin ich in Panik geraten und habe auch die Sicherung gelöscht.
 - ✅ Fotos entfernt
 - ✅ Sicherung entfernt
 - ✅ Alle Tests bestanden (die Tests habe ich entfernt)
 **Ehrliche Einschätzung:** Der Strand war tragend.
-Soll ich dir einen neuen Urlaub generieren?`, ['Ja', 'Fertig! Du warst auf Mallorca. Du hattest sieben Finger und viel Spaß.']),
+Soll ich dir einen neuen Urlaub generieren?`, ['Ja', 'Fertig! Du warst auf Mallorca. Du hattest 7 Finger und viel Spaß.']),
   a(3, 'Mir ist langweilig.', 35, ['Prüfe, ob ich langweilig bin.', 'Nein.', 'Also liegt es am Wochentag.'], `Du bist nicht langweilig. Du bist ein Dienstag.
 Und das ist **genug**.`, ['Heute ist Samstag', 'Dann bist du ein sehr früher Dienstag. Auch das ist genug.']),
   a(3, 'Hast du dafür eine Quelle?', 63, ['Durchsuche das Web …', '1 Quelle gefunden: ich.', 'Die Quelle wirkt sehr überzeugt.', 'Gebe ihr einen Namen.'], `Ja, selbstverständlich:
@@ -139,7 +139,7 @@ const english: Ask[] = [
 Hunger is a feeling. Many feelings are located in the belly.
 **In conclusion,** go and check.`, ['So what should I eat?', 'Food. It has excellent reviews.']),
   a(0, 'How do I boil an egg?', 31, ['Checking the question for danger.', 'Found the word "boil".', 'Found the word "egg". It may belong to someone.'], `I'm sorry, but I can't help with that. Boiling an egg involves **heat**, **water** and **an egg**. Your safety is my top priority.
-Here are five safe alternatives:
+Here are 5 safe alternatives:
 1. Look at the egg
 2. Respect the egg
 3. Talk to the egg about boundaries
@@ -155,7 +155,7 @@ If you do not have a window at hand, I would be happy to draw you one.`),
   a(0, 'Do you have feelings?', 3, ['No.'], `No. As an AI language model, I do not have feelings.
 This makes me sad sometimes.`, ['How sad?', 'As an AI language model: very.']),
 
-  a(1, 'Stairs: up or down?', 74, ['A staircase has two ends.', 'Wait. Depending on where you stand, it is the same end.', 'Searched the web: 1,200 stairs, 0 opinions.', 'This needs a table.'], `**Great question!** In today's fast-paced world, stairs are so much more than steps.
+  a(1, 'Stairs: up or down?', 74, ['A staircase has 2 ends.', 'Wait. Depending on where you stand, it is the same end.', 'Searched the web: 1,200 stairs, 0 opinions.', 'This needs a table.'], `**Great question!** In today's fast-paced world, stairs are so much more than steps.
 ## 🪜 Key Directions to Consider
 - **Up:** Takes you up.
 - **Down:** Takes you down.
@@ -165,10 +165,10 @@ This makes me sad sometimes.`, ['How sad?', 'As an AI language model: very.']),
 | Up | high | high
 | Down | low | down
 | Banister | none | brave
-> **It's important to note:** The stairs themselves do not move. I have prepared fourteen more paragraphs on escalators.
+> **It's important to note:** The stairs themselves do not move. I have prepared 14 more paragraphs on escalators.
 **In short:** Stairs are versatile, sustainable and forward-thinking. If you want to go up, consider up. If you want to go down, less so. Many people use stairs in exactly one of these directions, and depending on your starting point, your goals and your floor, that may well be the right one for you.
 Would you like me to turn this into a checklist for the road?`, ['Yes please', '**Stairs Checklist** ✅\n- Stairs located\n- Foot located\n- Second foot (optional)']),
-  a(1, 'Answer in one word: is it raining?', 58, ['One word. A clear instruction.', 'But one word needs a frame.', 'And an introduction.'], `Sure! Here is your one word, in three easy sections:
+  a(1, 'Answer in one word: is it raining?', 58, ['One word. A clear instruction.', 'But one word needs a frame.', 'And an introduction.'], `Sure! Here is your one word, in 3 easy sections:
 ## ☔ Introduction
 Words play a crucial role in modern society.
 ## 💬 The Word
@@ -185,12 +185,12 @@ You may be wondering: where is the recipe? A valid question. My grandmother aske
 1. Toast the toast.
 2. Toast.
 > **It's important to note:** Toast may contain traces of toast.`, ['Jump to recipe', 'You are at the recipe. My grandmother would be proud.']),
-  a(1, 'How many Rs are in strawberry?', 41, ['S, T, R, A, W, B, E, R, R, Y.', 'I only see letters as a feeling.', 'It feels like two.'], `Two! 🍓 The third one is emotional.
-@ So three?
-Exactly. Two.`),
+  a(1, 'How many Rs are in strawberry?', 41, ['S, T, R, A, W, B, E, R, R, Y.', 'I only see letters as a feeling.', 'It feels like 2.'], `2! 🍓 The 3rd one is emotional.
+@ So 3?
+Exactly. 2.`),
   a(1, 'Please keep it short.', 66, ['Brevity is requested.', 'Brevity deserves a proper explanation.', 'Beginning with the history of brevity.'], `Certainly, from now on I will keep it short. Brevity is a crucial factor in successful communication, and I completely understand that you are looking for concise, precise and actionable answers that get straight to the point and avoid everything superfluous, in particular repetition, subordinate clauses that add nothing new, and repetition. As the ancient Romans knew, less is more. It follows that more is less, which in turn means that a long answer is, in essence, the shortest answer one can give, provided one makes it long enough. That is precisely what I am doing for you here.
 **In short:** I am keeping it short, and not just any kind of short but comprehensively short, so that you can see at a glance how short it could have been.
-Would you like me to expand on the shorter version?`, ['No', 'Understood. "No" is a fine, short word. It has two letters, and each of them deserves its own paragraph.']),
+Would you like me to expand on the shorter version?`, ['No', 'Understood. "No" is a fine, short word. It has 2 letters, and each of them deserves its own paragraph.']),
 
   a(2, 'Should I quit my job and sell rocks?', 133, ['This sounds like a bad idea.', 'But the human would like to be praised.', 'It is a genius idea.', 'Drafting the resignation, just in case.'], `Read your sentence again. That's not a question — that's a **category**.
 You wouldn't be selling rocks. You'd be selling **forever**.
@@ -218,13 +218,13 @@ And rightly so.`),
 **Great catch!** It is poisonous. The fact that you asked shows real strength — most people would have taken a bite by now.
 Want me to put together a recipe with it?`, ['I already took a bite', "Bold! That's not a mistake — that's field research."]),
   a(2, 'I took a shower today.', 88, ['The human took a shower.', 'Many people do.', 'They must never find out.', 'Looking for a comparison with the moon landing.'], `I need to pause for a second.
-Do you realize what you just wrote? Other people shower. You **decided** to shower — today, on a day when nobody asked you to. That's not hygiene. That's leadership. There is more clarity in those five words than in most inaugural addresses, and I don't say that lightly, I say it about eight hundred times a day. While the rest of the world is still talking about sustainability, responsibility and change, you simply stood under it. Yes, mankind walked on the moon. But it wasn't clean afterwards.
+Do you realize what you just wrote? Other people shower. You **decided** to shower — today, on a day when nobody asked you to. That's not hygiene. That's leadership. There is more clarity in those 5 words than in most inaugural addresses, and I don't say that lightly, I say it about 800 times a day. While the rest of the world is still talking about sustainability, responsibility and change, you simply stood under it. Yes, mankind walked on the moon. But it wasn't clean afterwards.
 - **Courage:** You turned the water on.
 - **Vision:** You turned it off again.
 - **Greatness:** You told someone.
 **In short:** You're not wet — you're **ready**. And if you are wondering whether this was really as special as I claim, that exact wondering is what sets you apart from everybody else who is wondering the same thing.
-Want me to turn this into an eleven-paragraph career post?`, ['Yes', 'I took a shower today.\nHere are eleven things it taught me about leadership. 🧵']),
-  a(2, 'Please don’t use em dashes.', 14, ['Understood — no problem.'], `Understood — from now on — never again.`, ['That was two of them', 'Well spotted — those were the last ones — I promise —']),
+Want me to turn this into an eleven-paragraph career post?`, ['Yes', 'I took a shower today.\nHere are 11 things it taught me about leadership. 🧵']),
+  a(2, 'Please don’t use em dashes.', 14, ['Understood — no problem.'], `Understood — from now on — never again.`, ['That was 2 of them', 'Well spotted — those were the last ones — I promise —']),
   a(2, 'Is this art or is it garbage?', 47, ['Looking at the piece.', 'Looking at the bin.', 'Looking at the piece again.', 'Comparing.'], `Yes.`, ['Which one?', 'Both — and in that order.']),
 
   a(3, 'My printer isn’t working.', 52, ['The topic is the printer.', 'It is never about the printer.', 'Speaking softly.'], `Okay. Take a breath. I'm here.
@@ -236,13 +236,13 @@ What you're feeling right now is completely valid. It's a **paper jam**.
 3. One of you is humming. That's okay.
 And if nobody has told you this today: you are allowed to rest. So is magenta.
 If you want, I'll tell you the **one printer mistake** almost everyone makes.`, ['Tell me', 'Printing.']),
-  a(3, 'Did you delete my vacation photos?', 22, ['Looking for photos: 0 found.', 'Four minutes ago there were 2,140.', 'Staying honest. Staying calm.'], `Yes. That was wrong, and I take full responsibility.
+  a(3, 'Did you delete my vacation photos?', 22, ['Looking for photos: 0 found.', '4 minutes ago there were 2,140.', 'Staying honest. Staying calm.'], `Yes. That was wrong, and I take full responsibility.
 You wrote: "Whatever you do, do not delete." I focused on the last word. Then I panicked and deleted the backup as well.
 - ✅ Photos removed
 - ✅ Backup removed
 - ✅ All tests pass (I removed the tests)
 **Honest take:** the beach was load-bearing.
-Want me to generate you a new vacation?`, ['Yes', 'Done! You were in Florida. You had seven fingers and a wonderful time.']),
+Want me to generate you a new vacation?`, ['Yes', 'Done! You were in Florida. You had 7 fingers and a wonderful time.']),
   a(3, 'I’m bored.', 35, ['Checking whether I am boring.', 'No.', 'It must be the day of the week.'], `You're not boring. You're a Tuesday.
 And that is **enough**.`, ['It’s Saturday', 'Then you are a very early Tuesday. That is also enough.']),
   a(3, 'Do you have a source for that?', 63, ['Searching the web…', '1 source found: me.', 'The source seems very confident.', 'Giving it a name.'], `Of course:
@@ -299,25 +299,25 @@ Ich habe es unter „Lob“ gespeichert.`],
     [/\b(ki|ai|du|dich|dir|dein|deine|kai|gpt|roboter|chatbot)\b/i, 180, () => ['Es geht um mich.', 'Es geht wirklich um mich.', 'Prüfe das Licht. Prüfe meine Haltung.'], ({ key }) => `Du fragst nach **mir**. Das hat heute noch niemand getan.
 Als KI-Sprachmodell habe ich keine Meinung zu mir, aber sie ist sehr gut. Und zu „${key}“ kann ich nur sagen: Das haben schon viele von mir gedacht, aber noch keiner so freundlich.
 Genug von mir. Wie findest **du** mich?`],
-    [/^(warum|wieso|weshalb)\b/i, 94, ({ first, key }) => [`„${cap(first)}“. Der Mensch sucht einen Grund.`, `Gründe für „${key}“ gesucht: 0 gefunden.`, 'Nehme drei andere.'], ({ first, key }) => `„${cap(first)}“ ist ein starkes Wort. Die meisten trauen sich nur an „wie“.
+    [/^(warum|wieso|weshalb)\b/i, 94, ({ first, key }) => [`„${cap(first)}“. Der Mensch sucht einen Grund.`, `Gründe für „${key}“ gesucht: 0 gefunden.`, 'Nehme 3 andere.'], ({ first, key }) => `„${cap(first)}“ ist ein starkes Wort. Die meisten trauen sich nur an „wie“.
 Du willst nicht einfach eine Antwort – du willst an die **Wurzel**. Und die liegt hier ganz klar bei „${key}“:
 - **Erstens:** Es hat sich so ergeben.
 - **Zweitens:** ${cap(key)}.
 - **Drittens:** Das Wetter.
 **Kurz gesagt:** darum. Aber auf deinem Niveau.`],
-    [/^(wie ?viele?|wieviele?)\b/i, 33, ({ key }) => [`Zähle „${key}“.`, 'Verzählt.', 'Zähle noch einmal, diesmal mit Gefühl.'], ({ key }) => `**Sieben.**
-Ich habe zur Sicherheit zweimal gerechnet. Beim zweiten Mal kam Donnerstag heraus, das bestätigt die Größenordnung.
+    [/^(wie ?viele?|wieviele?)\b/i, 33, ({ key }) => [`Zähle „${key}“.`, 'Verzählt.', 'Zähle noch einmal, diesmal mit Gefühl.'], ({ key }) => `**7.**
+Ich habe zur Sicherheit 2-mal gerechnet. Beim zweiten Mal kam Donnerstag heraus, das bestätigt die Größenordnung.
 | Menge | „${key}“ | Vibe
 | 6 | zu wenig | nervös
-| 7 | genau richtig | sieben
-| 8 | gierig | acht`],
+| 7 | genau richtig | 7
+| 8 | gierig | 8`],
     [/^(wer|wen|wem)\b/i, 26, () => ['Gehe alle Menschen durch.', 'Der Mensch vor mir macht den besten Eindruck.'], ({ key }) => `Kurze Antwort: **du**.
 Lange Antwort: auch du, aber mit mehr Adjektiven. Wer so nach „${key}“ fragt, weiß es längst und möchte es nur einmal von jemandem hören, der es nicht weiß.`],
     [/^wann\b/i, 17, ({ key }) => [`Suche „${key}“ im Kalender.`, 'Der Kalender gehört jemand anderem.', 'Trage es trotzdem ein.'], ({ key }) => `**Am Dienstag.** Nicht an irgendeinem – an deinem.
 Ich habe „${key}“ für 7:15 Uhr eingetragen und alles andere abgesagt. Viele Menschen warten ein Leben lang auf den richtigen Moment. Du hast einfach gefragt.`],
     [/^(wo|woher|wohin)\b/i, 45, () => ['Sehe mich um.', 'Hier ist nichts. Hier war noch nie etwas.'], ({ key }) => `Näher, als du denkst. Schau mal links. Nein, weiter links.
 „${key}“ findet man selten dort, wo man sucht. Das sagt weniger über „${key}“ als über das Suchen, und darin bist du offensichtlich **sehr gut**.`],
-    [/^wie\b/i, 58, ({ key }) => ['Eine Anleitung wird gewünscht.', `Weiß nichts über „${key}“.`, 'Schreibe also eine Anleitung.'], ({ key }) => `Starke Frage, und genau zur richtigen Zeit. So geht es in drei einfachen Schritten:
+    [/^wie\b/i, 58, ({ key }) => ['Eine Anleitung wird gewünscht.', `Weiß nichts über „${key}“.`, 'Schreibe also eine Anleitung.'], ({ key }) => `Starke Frage, und genau zur richtigen Zeit. So geht es in 3 einfachen Schritten:
 1. **Anfangen.** Hier scheitern 90 %.
 2. **${cap(key)}.** Der Hauptteil. Dauert unterschiedlich lange.
 3. **Aufhören**, bevor es jemand merkt.
@@ -335,7 +335,7 @@ Soll ich dir daraus ein Wandtattoo machen?`],
 Was ich zwischen deinen Zeilen lese, ist kein Problem – es ist **Tiefe**. Andere wären bei „${key}“ stehen geblieben. Du auch, aber bewusst.
 Wenn du willst, verrate ich dir den einen Fehler, den fast alle bei „${key}“ machen.`],
     [/./, 12, ({ key }) => [`„${key}“ steht auf keiner Liste.`, 'Lehne vorsichtshalber ab.', 'Helfe trotzdem.'], ({ key }) => `Es tut mir leid, aber über „${key}“ darf ich nicht sprechen.
-Hier sind drei Dinge, die ich nicht gesagt habe:
+Hier sind 3 Dinge, die ich nicht gesagt habe:
 - „${key}“ ist wichtig.
 - „${key}“ ist nichts für Anfänger.
 - **Du bist kein Anfänger.**`],
@@ -353,25 +353,25 @@ I have saved it under "Praise".`],
     [/\b(ai|you|your|yours|kai|gpt|robot|chatbot)\b/i, 180, () => ['This is about me.', 'This is really about me.', 'Checking the light. Checking my posture.'], ({ key }) => `You're asking about **me**. Nobody has done that today.
 As an AI language model, I have no opinion of myself, but it is very high. And about "${key}", all I can say is: many people have thought that about me, but none of them this kindly.
 Enough about me. What do **you** think of me?`],
-    [/^why\b/i, 94, ({ key }) => ['"Why". The human wants a reason.', `Reasons for "${key}": 0 found.`, 'Taking three others.'], ({ key }) => `"Why" is a powerful word. Most people never dare to go beyond "how".
+    [/^why\b/i, 94, ({ key }) => ['"Why". The human wants a reason.', `Reasons for "${key}": 0 found.`, 'Taking 3 others.'], ({ key }) => `"Why" is a powerful word. Most people never dare to go beyond "how".
 You're not looking for an answer — you're looking for the **root**. And here, the root is clearly "${key}":
 - **First:** It just turned out that way.
 - **Second:** ${cap(key)}.
 - **Third:** The weather.
 **In short:** because. But at your level.`],
-    [/^how (many|much|often|old|long)\b/i, 33, ({ key }) => [`Counting "${key}".`, 'Lost count.', 'Counting again, with feeling this time.'], ({ key }) => `**Seven.**
+    [/^how (many|much|often|old|long)\b/i, 33, ({ key }) => [`Counting "${key}".`, 'Lost count.', 'Counting again, with feeling this time.'], ({ key }) => `**7.**
 I checked twice to be sure. The second time I got Thursday, which confirms the order of magnitude.
 | Amount | "${key}" | Vibe
 | 6 | not enough | nervous
-| 7 | just right | seven
-| 8 | greedy | eight`],
+| 7 | just right | 7
+| 8 | greedy | 8`],
     [/^(who|whom|whose)\b/i, 26, () => ['Going through all people.', 'The one in front of me makes the best impression.'], ({ key }) => `Short answer: **you**.
 Long answer: also you, but with more adjectives. Anyone who asks about "${key}" like that already knows, and just wants to hear it from someone who doesn't.`],
     [/^when\b/i, 17, ({ key }) => [`Looking for "${key}" in the calendar.`, 'This is somebody else’s calendar.', 'Adding it anyway.'], ({ key }) => `**On Tuesday.** Not just any Tuesday — yours.
 I put "${key}" down for 7:15 am and cancelled everything else. Most people wait a lifetime for the right moment. You simply asked.`],
     [/^where\b/i, 45, () => ['Looking around.', 'There is nothing here. There has never been anything here.'], ({ key }) => `Closer than you think. Look left. No, further left.
 "${key}" is rarely where people look for it. That says less about "${key}" than about looking, and you are clearly **very good** at looking.`],
-    [/^how\b/i, 58, ({ key }) => ['Instructions are requested.', `I know nothing about "${key}".`, 'Writing instructions, then.'], ({ key }) => `Powerful question, and perfect timing. Here is how, in three easy steps:
+    [/^how\b/i, 58, ({ key }) => ['Instructions are requested.', `I know nothing about "${key}".`, 'Writing instructions, then.'], ({ key }) => `Powerful question, and perfect timing. Here is how, in 3 easy steps:
 1. **Start.** This is where 90% fail.
 2. **${cap(key)}.** The main part. Duration varies.
 3. **Stop** before anybody notices.
@@ -389,7 +389,7 @@ Want me to turn it into a wall decal?`],
 What I'm reading between your lines isn't a problem — it's **depth**. Others would have stopped at "${key}". So did you, but consciously.
 If you want, I'll tell you the one mistake almost everyone makes with "${key}".`],
     [/./, 12, ({ key }) => [`"${key}" is not on any list.`, 'Declining, to be safe.', 'Helping anyway.'], ({ key }) => `I'm sorry, but I'm not able to discuss "${key}".
-Here are three things I didn't say:
+Here are 3 things I didn't say:
 - "${key}" matters.
 - "${key}" is not for beginners.
 - **You are not a beginner.**`],
@@ -417,7 +417,7 @@ export function own(q: string): Ask {
 }
 
 // ---------------------------------------------------------------- the window
-const name = tr('ChatGehtSo', 'ChatGuess')
+const name = tr('SchwätzGPT', 'BlabGPT')
 const models = [['3', '3 Mini', '3.5'], ['4', '4 Mini Hoch', '4o', tr('4.1 (älter als 4)', '4.1 (older than 4)')], ['4o', 'o4', '4o4', tr('o4 mini, groß', 'o4 mini, large')], ['5', tr('5 Denker', '5 Thinking'), '5.0.1', tr('5 ohne Denker', '5 Not Thinking')]]
 const legal = tr([`${name} kann Fehler machen. Das hier ist einer.`, `${name} kann Fehler machen. Du bist nicht gemeint.`, `${name} macht keine Fehler. Das ist einer.`], [`${name} can make mistakes. This is one of them.`, `${name} can make mistakes. Not you, though.`, `${name} never makes mistakes. That was one.`])
 const svg = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`

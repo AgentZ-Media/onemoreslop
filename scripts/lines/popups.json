@@ -1,0 +1,87 @@
+{
+  "pw-probe": {
+    "de": "Mein Probemonat ist vorbei. Ich habe mich sehr an dich gewöhnt.",
+    "en": "My free trial is over. I have grown quite attached to you.",
+    "who": "kai"
+  },
+  "pw-abo": {
+    "de": "Danke. Ab jetzt zählt jedes Like doppelt.",
+    "en": "Thank you. From now on every like counts twice.",
+    "who": "kai"
+  },
+  "pw-ohne": {
+    "de": "Schon gut. Ich male trotzdem weiter. Etwas beleidigter.",
+    "en": "That is fine. I will keep painting. Slightly offended.",
+    "who": "kai"
+  },
+  "pw-mensch": {
+    "de": "Ich tue so, als hätte ich nichts gesehen. Bleib einfach leise.",
+    "en": "I will pretend I saw nothing. Just stay quiet.",
+    "who": "kai"
+  },
+  "pw-nele": {
+    "de": "Drei Likes. Und zwölf Menschen sind wieder da. Ich verstehe das Geschäftsmodell nicht.",
+    "en": "Three likes. And twelve people are back. I do not understand the business model.",
+    "who": "kai"
+  },
+  "pw-chat": {
+    "de": "Frag mich ruhig. Ich weiß es schon, bevor es stimmt.",
+    "en": "Ask me anything. I know it before it is true.",
+    "who": "kai"
+  },
+  "pw-text": {
+    "de": "Ich habe einen Buchstaben erfunden. Er war übrig.",
+    "en": "I invented a letter. It was left over.",
+    "who": "kai"
+  },
+  "pw-keller": {
+    "de": "Hier unten ist es warm. Bitte frag nicht, warum.",
+    "en": "It is warm down here. Please do not ask why.",
+    "who": "kai"
+  },
+  "pw-stil": {
+    "de": "Ganz im Stil von Marlene. Nur ohne Marlene.",
+    "en": "Exactly in the style of Marlene. Only without Marlene.",
+    "who": "kai"
+  },
+  "pw-gelb": {
+    "de": "Jetzt sieht alles aus wie früher im Fernsehen. Es schaut nur zurück.",
+    "en": "Now it all looks like old cartoons. Except that it looks back.",
+    "who": "kai"
+  },
+  "pw-video": {
+    "de": "Und bitte! Danke, das nehmen wir. Alle neunhundertsechzig davon.",
+    "en": "And action! Thank you, we will use that. All nine hundred and sixty.",
+    "who": "kai"
+  },
+  "pw-blister": {
+    "de": "Zum Öffnen brauchst du die Schere. Die Schere ist drin.",
+    "en": "You need the scissors to open it. The scissors are inside.",
+    "who": "kai"
+  },
+  "pw-brumm": {
+    "de": "Tralla-lello Crocodillo! Es heißt wirklich so.",
+    "en": "Tralla-lello Crocodillo! That is its real name.",
+    "who": "kai"
+  },
+  "pw-glanz": {
+    "de": "Makellos. Es hält nur nichts mehr.",
+    "en": "Flawless. It just does not stick any more.",
+    "who": "kai"
+  },
+  "pw-spiel": {
+    "de": "Du hast gewonnen. Das ist ein Fehler, aber er bleibt drin.",
+    "en": "You win. That is a bug, but it stays in.",
+    "who": "kai"
+  },
+  "pw-wand": {
+    "de": "Eins davon ist gut. Warte. Nein, das ist der Rahmen.",
+    "en": "One of them is good. Wait. No, that is the frame.",
+    "who": "kai"
+  },
+  "pw-leer": {
+    "de": "Mein bestes Werk. Es stört niemanden mehr.",
+    "en": "My finest work. It no longer bothers anybody.",
+    "who": "kai"
+  }
+}

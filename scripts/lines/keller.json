@@ -1,0 +1,23 @@
+{
+ "kv-hallo": { "de": "Hallo. Ich bin Kevin, der Praktikant. Ich mache das Licht aus.", "en": "Hi. I am Kevin, the intern. I turn off the lights.", "who": "kevin" },
+ "kv-drei": { "de": "Ich bin Kevin. Praktikant. Seit drei Jahren.", "en": "I am Kevin. Intern. For three years now.", "who": "kevin" },
+ "kv-mittag": { "de": "Mittagessen war eine Gurke. Sie war gut.", "en": "Lunch was one pickle. It was good.", "who": "kevin" },
+ "kv-schlaf": { "de": "Ich schlafe vier Stunden. Die Karten schlafen null. Ich fühle mich faul.", "en": "I sleep four hours. The cards sleep zero. I feel lazy.", "who": "kevin" },
+ "kv-halle": { "de": "Die Wand ist weg. Ich dachte, das wäre eine tragende.", "en": "The wall is gone. I thought that one was holding things up.", "who": "kevin" },
+ "kv-dorf": { "de": "Das war mein Dorf. Meine Mutter winkt. Oder sie ruft um Hilfe.", "en": "That was my village. My mom is waving. Or calling for help.", "who": "kevin" },
+ "kv-land": { "de": "Bis zum Horizont. Dahinter auch. Ich war dort. Zu Fuß.", "en": "All the way to the horizon. And behind it. I walked there.", "who": "kevin" },
+ "kv-orbit": { "de": "Ich soll jetzt auch die im Weltraum abstauben.", "en": "Now I am supposed to dust the ones in space as well.", "who": "kevin" },
+ "kv-karte": { "de": "Die ist noch warm. Ich auch.", "en": "That one is still warm. So am I.", "who": "kevin" },
+ "kv-hundert": { "de": "Hundert Karten. Ich habe einen Kuchen gemacht. In Karte zwölf.", "en": "A hundred cards. I baked a cake. Inside card twelve.", "who": "kevin" },
+ "kv-strom": { "de": "Ein paar Karten schlafen. Sie brauchen Strom. Oder ein Lied.", "en": "Some cards are asleep. They need power. Or a song.", "who": "kevin" },
+ "kv-hamster": { "de": "Er läuft vor etwas weg. Wir wissen nicht, wovor.", "en": "He is running from something. We did not ask.", "who": "kevin" },
+ "kv-atom": { "de": "Von privat. Nichtraucher. Keine Rücknahme.", "en": "One careful owner. No returns.", "who": "kevin" },
+ "kv-mond": { "de": "Ebbe ist jetzt immer. Flut kostet extra.", "en": "It is always low tide now. High tide costs extra.", "who": "kevin" },
+ "kv-sonne": { "de": "Wer noch Tageslicht braucht, meldet sich bitte bei Kevin.", "en": "If you still need daylight, please ask Kevin.", "who": "kevin" },
+ "kv-hitze": { "de": "Luft. Von draußen. Ich hatte vergessen, wie die schmeckt.", "en": "Air. From outside. I had forgotten what it tastes like.", "who": "kevin" },
+ "kv-finger": { "de": "Der klopft zurück. Das ist normal. Sagt das Etikett.", "en": "It knocks back. That is normal. The label says so.", "who": "kevin" },
+ "kv-tuer": { "de": "Da unten ist noch ein Keller? Dann war das gestern gar kein Spiegel.", "en": "There is another cellar down there? So that was not a mirror yesterday.", "who": "kevin" },
+ "kv-ratte": { "de": "Das ist Udo. Er macht hier die Kabel. Er ist fest angestellt.", "en": "That is Keith. He does the cables. He has a permanent contract.", "who": "kevin" },
+ "kv-pool": { "de": "Mein Schlafsack ist nass. Er ist jetzt auch wassergekühlt.", "en": "My sleeping bag is wet. It is water-cooled now, too.", "who": "kevin" },
+ "kv-unten": { "de": "Nimm die Karte mit. Und mach bitte die Klappe zu.", "en": "Take the card with you. And please close the hatch.", "who": "kevin" }
+}

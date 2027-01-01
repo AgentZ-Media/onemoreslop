@@ -1,10 +1,56 @@
 // Every picture is thrown somewhere on the page and stays lying there. All of them can be picked up, looked at and thrown again.
 import type { Info } from './facts'
+import { fetched, small } from './small'
 type Image = HTMLImageElement | HTMLCanvasElement
 export type Thing = { img: Image; info?: Info; x: number; y: number; w: number; h: number; turn: number; raw: boolean; keep: boolean; clean?: boolean }
 /** Something somebody has in the hand, or has just let go of. Speeds in pixels a second. */
 type Loose = { it: Thing; held: boolean; gx: number; gy: number; vx: number; vy: number; spin: number; lift: number; met: Set<Thing>; tries: number }
 type Flight = { it: Thing; t: number; x: number; y: number; w: number; spin: number }
+/** One picture as it is written into the save: file, place in shares of the page, width, turn, 1 = without paper, 2 = never falls off, 4 = clean; cutouts bring their words along. */
+export type Packed = [src: string, x: number, y: number, w: number, turn: number, flags: number, info?: Info]
+const mini = (img: Image): CanvasImageSource => (img instanceof HTMLImageElement && small(img.src)) || img
+/** White paper with its soft shadow. All cards have the same shape, so one sheet is enough. */
+const sheets = new Map<number, HTMLCanvasElement>()
+const PAPER = 160
+const EDGE = 12
+function sheet(k: number) {
+  let c = sheets.get(k)
+  if (c) return c
+  c = document.createElement('canvas')
+  const [w, h] = [PAPER, PAPER * 1.13]
+  c.width = (w + EDGE * 2) * k
+  c.height = (h + EDGE * 2) * k
+  const g = c.getContext('2d')!
+  g.scale(k, k)
+  g.shadowColor = '#17131a47'
+  g.shadowBlur = 5 * k
+  g.shadowOffsetY = 2 * k
+  g.fillStyle = '#fff'
+  g.beginPath()
+  g.roundRect(EDGE, EDGE, w, h, w * 0.06)
+  g.fill()
+  sheets.set(k, c)
+  return c
+}
+/** Cutouts have a shadow of their own shape. It is drawn once for each of them, in steps of 100 pixels. */
+const shaded = new WeakMap<Image, Map<number, HTMLCanvasElement>>()
+function cutout(img: Image, step: number, h: number, k: number) {
+  const of = shaded.get(img) ?? new Map<number, HTMLCanvasElement>()
+  shaded.set(img, of)
+  let c = of.get(step)
+  if (c) return c
+  c = document.createElement('canvas')
+  c.width = Math.ceil((step + EDGE * 2) * k)
+  c.height = Math.ceil((h + EDGE * 2) * k)
+  const g = c.getContext('2d')!
+  g.imageSmoothingQuality = 'high'
+  g.shadowColor = '#17131a47'
+  g.shadowBlur = 5 * k
+  g.shadowOffsetY = 2 * k
+  g.drawImage(img, EDGE * k, EDGE * k, step * k, h * k)
+  of.set(step, c)
+  return c
+}
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
 
 export class Pile {
@@ -18,6 +64,8 @@ export class Pile {
   /** What stands in front of the table, and what must stay readable. */
   front = (): DOMRect[] => []
   clear = (): DOMRect[] => []
+  /** From the last visit, still on their way out of the cache. */
+  waiting: Packed[] = []
   private flights: Flight[] = []
   private loose: Loose[] = []
   private trail: [number, number, number][] = []
@@ -85,6 +133,37 @@ export class Pile {
     const [px, py] = x === x ? [x, y] : this.place(w, h)
     const it: Thing = { img, info, x: px, y: py, w, h, raw, keep, clean, turn: (Math.random() - 0.5) * 0.9 }
     this.flights.push({ it, t: 0, x: from.left + from.width / 2, y: from.top + from.height / 2, w: from.width, spin: (Math.random() < 0.5 ? -1 : 1) * (2 + Math.random() * 4) })
+  }
+  /** Where everything lies, newest last. The files are on the site anyway, so this is all there is to remember. `name` may shorten an address or refuse it. */
+  pack(max: number, name: (src: string) => string | undefined): Packed[] {
+    const all = [...this.things, ...this.loose.map((l) => l.it), ...this.flights.map((f) => f.it)].flatMap((t): Packed[] => {
+      const src = t.img instanceof HTMLImageElement ? name(t.img.src) : undefined
+      if (!src) return []
+      const p: Packed = [src, +(t.x / this.w).toFixed(3), +(t.y / this.h).toFixed(3), Math.round(t.w), +t.turn.toFixed(2), (t.raw ? 1 : 0) + (t.keep ? 2 : 0) + (t.clean ? 4 : 0)]
+      if (t.raw && t.info) p.push(t.info)
+      return [p]
+    })
+    const list = [...this.waiting, ...all]
+    let over = list.length - max
+    return list.filter((p) => p[5] & 2 || over-- <= 0)
+  }
+  /** Puts them back without a show, the ones on top first. Whatever is made in the meantime lands above them. */
+  async unpack(list: Packed[], load: (src: string) => HTMLImageElement | undefined, info: (p: Packed) => Info | undefined) {
+    this.waiting = list
+    while (this.waiting.length) {
+      const some = this.waiting.slice(-10)
+      const imgs = some.map((p) => load(p[0]))
+      await Promise.allSettled(imgs.map((i, k) => (some[k][5] & 1 ? i?.decode() : i && Promise.all([fetched(i.src), i.complete || i.decode()]))))
+      if (!this.waiting.includes(some[0])) return // The table has been cleared since.
+      this.waiting = this.waiting.slice(0, -some.length)
+      this.things.unshift(...some.flatMap((p, i): Thing[] => {
+        const img = imgs[i]
+        if (!img?.naturalWidth) return []
+        const raw = !!(p[5] & 1)
+        return [{ img, info: info(p), x: p[1] * this.w, y: p[2] * this.h, w: p[3], h: p[3] * (raw ? img.naturalHeight / img.naturalWidth : 1.13), turn: p[4], raw, keep: !!(p[5] & 2), clean: !!(p[5] & 4) }]
+      }))
+      this.lay()
+    }
   }
   /** The topmost thing at a point of the page. */
   hit(x: number, y: number) {
@@ -226,6 +305,7 @@ export class Pile {
   /** Every picture on the table disappears into one point. */
   suck(x: number, y: number) {
     this.calm()
+    this.waiting = []
     const go = this.things.filter((t) => !t.keep)
     this.things = this.things.filter((t) => t.keep)
     this.sucked.push(...go.map((it, i) => ({ it, t: -i * 0.045, x, y })))
@@ -234,6 +314,7 @@ export class Pile {
   /** The table is tipped over. */
   tip() {
     this.calm()
+    this.waiting = []
     this.leaving.push(...this.things.map((it) => ({ it, t: -Math.random() * 0.9 })))
     this.things = []
     this.flights = []
@@ -257,18 +338,32 @@ export class Pile {
     g.save()
     g.setTransform(this.dpr, 0, 0, this.dpr, x * this.dpr, y * this.dpr)
     g.rotate(turn)
-    g.shadowColor = '#17131a47'
-    g.shadowBlur = (5 + lift * 16) * this.dpr
-    g.shadowOffsetY = (2 + lift * 16) * this.dpr
-    if (t.raw) g.drawImage(t.img, -w / 2, -h / 2, w, h)
-    else {
+    const k = this.dpr
+    if (lift > 0.02) {
+      g.shadowColor = '#17131a47'
+      g.shadowBlur = (5 + lift * 16) * k
+      g.shadowOffsetY = (2 + lift * 16) * k
+    }
+    if (t.raw) {
+      const step = Math.ceil(t.w / 100) * 100
+      const e = (EDGE * w) / step
+      const ready = lift <= 0.02 && (t.img instanceof HTMLCanvasElement || t.img.naturalWidth > 0)
+      if (ready) g.drawImage(cutout(t.img, step, (t.h * step) / t.w, k), -w / 2 - e, -h / 2 - e, w + e * 2, h + e * 2)
+      else g.drawImage(t.img, -w / 2, -h / 2, w, h)
+    } else {
       const m = w * 0.055
-      g.fillStyle = '#fff'
-      g.beginPath()
-      g.roundRect(-w / 2, -h / 2, w, h, w * 0.06)
-      g.fill()
-      g.shadowColor = 'transparent'
-      g.drawImage(t.img, -w / 2 + m, -h / 2 + m, w - 2 * m, w - 2 * m)
+      if (lift > 0.02) {
+        g.fillStyle = '#fff'
+        g.beginPath()
+        g.roundRect(-w / 2, -h / 2, w, h, w * 0.06)
+        g.fill()
+        g.shadowColor = 'transparent'
+      } else {
+        const e = (EDGE * w) / PAPER
+        g.drawImage(sheet(k), -w / 2 - e, -h / 2 - e, w + e * 2, h + e * 2)
+      }
+      const inner = w - 2 * m
+      g.drawImage(mini(t.img), -w / 2 + m, -h / 2 + m, inner, inner)
     }
     g.restore()
   }

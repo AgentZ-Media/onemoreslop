@@ -1,0 +1,92 @@
+{
+ "v-hook0": {
+  "de": "Warte bis zum Ende.",
+  "en": "Wait for the end.",
+  "who": "kai"
+ },
+ "v-hook1": {
+  "de": "Das Ende wird dich verändern.",
+  "en": "The ending will change you.",
+  "who": "kai"
+ },
+ "v-hook2": {
+  "de": "Niemand war darauf vorbereitet.",
+  "en": "Nobody was ready for this.",
+  "who": "kai"
+ },
+ "v-hook3": {
+  "de": "Das ist wirklich passiert. Irgendwo.",
+  "en": "This really happened. Somewhere.",
+  "who": "kai"
+ },
+ "v-hook4": {
+  "de": "Fast alle scrollen hier weiter.",
+  "en": "Most people scroll past this.",
+  "who": "kai"
+ },
+ "v-hook5": {
+  "de": "Achte auf die Hände.",
+  "en": "Keep an eye on the hands.",
+  "who": "kai"
+ },
+ "v-hook6": {
+  "de": "Ärzte sehen das nicht gern.",
+  "en": "Doctors would rather you did not watch.",
+  "who": "kai"
+ },
+ "v-hook7": {
+  "de": "Teile das, bevor es weg ist.",
+  "en": "Share this before it is gone.",
+  "who": "kai"
+ },
+ "v-hook8": {
+  "de": "Ich habe geweint. Ich habe keine Augen.",
+  "en": "I cried. I do not have eyes.",
+  "who": "kai"
+ },
+ "v-hook9": {
+  "de": "Bitte nicht nachmachen. Außer du bist eine Garnele.",
+  "en": "Do not try this. Unless you are a shrimp.",
+  "who": "kai"
+ },
+ "v-horst0": {
+  "de": "Das ist ein Spiegelkarpfen. Mindestens vierzehn Kilo.",
+  "en": "That is a mirror carp. Thirty pounds at least.",
+  "who": "horst"
+ },
+ "v-horst1": {
+  "de": "So hält man den nicht! Unter dem Bauch!",
+  "en": "You do not hold him like that! Support the belly!",
+  "who": "horst"
+ },
+ "v-horst2": {
+  "de": "Den kenne ich. Das ist der Dieter.",
+  "en": "I know him. That is Dieter.",
+  "who": "horst"
+ },
+ "v-horst3": {
+  "de": "Bester Film, den ich je gesehen habe.",
+  "en": "Best film I have ever seen.",
+  "who": "horst"
+ },
+ "v-regie0": {
+  "de": "Und noch mal. Aber trauriger.",
+  "en": "Once more. But sadder.",
+  "who": "kai"
+ },
+ "v-regie1": {
+  "de": "Weniger Hände. Nein. Mehr.",
+  "en": "Fewer hands. No. More.",
+  "who": "kai"
+ },
+ "v-regie2": {
+  "de": "Kann der Hintergrund bitte auch spielen?",
+  "en": "Could the background act as well, please?",
+  "who": "kai"
+ },
+ "v-regie3": {
+  "de": "Mehr Licht. Ich will jede Pore sehen. Die gibt es nicht? Gut.",
+  "en": "More light. I want to see every pore. There are none? Good.",
+  "who": "kai"
+ }
+}
